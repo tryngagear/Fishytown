@@ -1,0 +1,42 @@
+#include "core/Window.h"
+
+using namespace Settlement::Core;
+
+Window::Window()
+{
+	title = "Settlement";
+
+	width = 800;
+	height = 600;
+
+	x = SDL_WINDOWPOS_UNDEFINED;
+	y = SDL_WINDOWPOS_UNDEFINED;
+
+	flags = SDL_WINDOW_SHOWN;
+
+	window = nullptr;
+}
+
+Window::~Window()
+{
+	Destroy();
+}
+
+bool Window::Initialize()
+{
+	window = SDL_CreateWindow(title, x, y, width, height, flags);
+	if (!window)
+	{
+		//ADD LOG HERE
+		return false;
+	}
+
+
+
+	return true;
+}
+
+void Window::Destroy()
+{
+	SDL_DestroyWindow(window);
+}
