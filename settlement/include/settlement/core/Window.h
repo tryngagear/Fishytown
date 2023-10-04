@@ -5,7 +5,7 @@
 
 #include "SDL.h"
 
-#include "common.h"
+#include "settlement/common.h"
 
 namespace Settlement
 {

@@ -7,8 +7,12 @@ cmake_minimum_required (VERSION 3.26)
 project (game)
 
 # Add source to this project's executable.
-add_executable (game "src/main.cpp")
+add_executable (game WIN32 "src/main.cpp")
+
+target_link_libraries(game PRIVATE SDL2::SDL2 SDL2::SDL2main SDL2::SDL2-static)
 
 target_link_libraries(game PRIVATE settlement)
+
+
 
 # TODO: Add tests and install targets if needed.

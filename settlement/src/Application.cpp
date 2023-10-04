@@ -1,6 +1,6 @@
-#include "Application.h"
+#include "core/Application.h"
 
-using namespace Settlement;
+using namespace Settlement::Core;
 
 Application::Application()
 {

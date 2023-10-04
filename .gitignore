@@ -33,9 +33,9 @@
 *.app
 
 # Folders
-out
-build
-vcpkg_installed
+out/
+build/
+vcpkg_installed/
 
 #Visual Studio
 .vs
