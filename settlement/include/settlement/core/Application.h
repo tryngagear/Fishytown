@@ -7,7 +7,8 @@
 #include "SDL.h"
 
 #include "settlement/common.h"
-#include "settlement/ITask.h"
+#include "settlement/Tasks/ITask.h"
+#include "settlement/tasks/RenderTask.h"
 
 #include "Window.h"
 
@@ -33,7 +34,7 @@ namespace Settlement
 			std::unique_ptr<Core::Window> window;
 			
 			//Save all tasks in a vector smart pointer
-			std::vector<TaskPtr> tasks;
+			std::vector<Task::TaskPtr> tasks;
 
 		public:
 			Application();
@@ -44,7 +45,7 @@ namespace Settlement
 			void HandleEvents();
 			void Terminate();
 
-			bool AddTask(TaskPtr task);
+			bool AddTask(Task::ITaskConfig& config, Task::TaskPtr task);
 
 			s32 GetExitCode() const { return exitCode; }
 

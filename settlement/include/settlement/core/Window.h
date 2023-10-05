@@ -4,6 +4,7 @@
 #include <memory>
 
 #include "SDL.h"
+#include "SDL_syswm.h"
 
 #include "settlement/common.h"
 
@@ -40,6 +41,13 @@ namespace Settlement
 
 			bool IsInitialized() const { return window != nullptr; }
 			SDL_Window* GetWindow() const { return window; }
+
+			HWND GetNativeHandle() const;
+			const char* GetTitle() const { return title; }
+			s32 GetPositionX() const { return x; }
+			s32 GetPositionY() const { return y; }
+			s32 GetWidth() const { return width; }
+			s32 GetHeight() const { return height; }
 		};
 	}
 }

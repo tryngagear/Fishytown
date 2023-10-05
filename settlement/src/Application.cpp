@@ -26,6 +26,16 @@ bool Application::Initialize()
 	window = std::make_unique<Core::Window>();
 	window->Initialize();
 
+	//Create render task
+	auto renderTask = std::make_shared<Task::RenderTask>();
+	auto renderConfig = Task::RenderTaskConfig{};
+	renderConfig.nativeHandle = window->GetNativeHandle();
+	renderConfig.width = window->GetWidth();
+	renderConfig.height = window->GetHeight();
+
+
+	AddTask(renderConfig, renderTask);
+
 
 	//Logger::info("Application initialized");
 
@@ -70,6 +80,11 @@ void Application::Terminate()
 {
 	//Shuting down must be done in reverse order of initialization
 
+	//Terminate tasks
+	for (const auto& task : tasks)
+		task->Terminate();
+
+
 	//Terminate window
 	window->Destroy();
 
@@ -77,6 +92,15 @@ void Application::Terminate()
 	SDL_Quit();
 
 	state = ApplicationState::Terminated;
+}
+
+bool Application::AddTask(Task::ITaskConfig& config, Task::TaskPtr task)
+{
+	if (!task->Initialize(config))
+		return false;
+
+	tasks.push_back(task);
+	return true;
 }
 
 
