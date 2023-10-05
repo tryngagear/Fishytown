@@ -26,6 +26,7 @@ Time Timer::Tick()
 	time.currentTime = currentTime;
 	time.deltaTime = deltaTime;
 
+	lastTime = currentTime;
 	return time;
 }
 
