@@ -7,8 +7,8 @@
 #include "SDL.h"
 
 #include "settlement/common.h"
-#include "settlement/Tasks/ITask.h"
-#include "settlement/tasks/RenderTask.h"
+#include "settlement/task/ITask.h"
+#include "settlement/task/RenderTask.h"
 
 #include "Window.h"
 
