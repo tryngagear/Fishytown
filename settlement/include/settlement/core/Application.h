@@ -2,8 +2,12 @@
 #define APPLICATION_H
 
 #include <memory>
+#include <vector>
 
 #include "SDL.h"
+
+#include "settlement/common.h"
+#include "settlement/ITask.h"
 
 #include "Window.h"
 
@@ -21,12 +25,15 @@ namespace Settlement
 		class Application
 		{
 			ApplicationState state;
-			int exitCode;
+			s32 exitCode;
 
 			bool requestedExit = false;
 
 			//Member objects
 			std::unique_ptr<Core::Window> window;
+			
+			//Save all tasks in a vector smart pointer
+			std::vector<TaskPtr> tasks;
 
 		public:
 			Application();
@@ -37,7 +44,9 @@ namespace Settlement
 			void HandleEvents();
 			void Terminate();
 
-			int GetExitCode() const { return exitCode; }
+			bool AddTask(TaskPtr task);
+
+			s32 GetExitCode() const { return exitCode; }
 
 			//Don't pass ownership of the window, return a reference
 			Core::Window& GetWindow() const { return *window; }

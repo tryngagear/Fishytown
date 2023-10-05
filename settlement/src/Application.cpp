@@ -42,12 +42,28 @@ void Application::Run()
 		}
 
 		HandleEvents();
+
+		for(const auto& task : tasks)
+			task->Run();
 	}
 }
 
 void Application::HandleEvents()
 {
+	SDL_Event event;
+	while (SDL_PollEvent(&event))
+	{
+		switch (event.type)
+		{
+			case SDL_QUIT:
+				requestedExit = true;
+				break;
 
+			case SDL_WINDOWEVENT:
+				window->OnEvent(event);
+				break;
+		}
+	}
 }
 
 void Application::Terminate()
@@ -62,3 +78,6 @@ void Application::Terminate()
 
 	state = ApplicationState::Terminated;
 }
+
+
+

@@ -7,7 +7,7 @@ cmake_minimum_required (VERSION 3.26)
 project (settlement)
 
 # Add source to this project's executable.
-add_library (settlement STATIC "src/Application.cpp" "include/settlement/core/Application.h" "include/settlement/core/Window.h" "include/settlement/common.h" "src/Window.cpp" "include/settlement/logging.h" "include/settlement/ITask.h" "include/settlement/tasks/RenderTask.h" "src/RenderTask.cpp")
+add_library (settlement STATIC "src/Application.cpp" "include/settlement/core/Application.h" "include/settlement/core/Window.h" "include/settlement/common.h" "src/Window.cpp" "include/settlement/logging.h" "include/settlement/ITask.h" "include/settlement/tasks/RenderTask.h" "src/RenderTask.cpp" )
 
 #Add include folder to project
 include_directories(${PROJECT_SOURCE_DIR}/include/settlement)

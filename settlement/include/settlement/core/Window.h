@@ -19,8 +19,8 @@ namespace Settlement
 		{
 			const char* title;
 
-			int x, y;
-			int width, height;
+			s32 x, y;
+			s32 width, height;
 			SDL_WindowFlags flags;
 
 			SDL_Window* window;
@@ -32,9 +32,11 @@ namespace Settlement
 			bool Initialize();
 			void Destroy();
 
+			void OnEvent(SDL_Event& event);
+
 			void SetTitle(const char* title) { this->title = title; }
-			void SetPosition(int x, int y) { this->x = x; this->y = y; }
-			void SetSize(int w, int h) { width = w; height = h; }
+			void SetPosition(s32 x, s32 y) { this->x = x; this->y = y; }
+			void SetSize(s32 w, s32 h) { width = w; height = h; }
 
 			bool IsInitialized() const { return window != nullptr; }
 			SDL_Window* GetWindow() const { return window; }

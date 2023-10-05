@@ -40,3 +40,8 @@ void Window::Destroy()
 {
 	SDL_DestroyWindow(window);
 }
+
+void Window::OnEvent(SDL_Event& event)
+{
+
+}
