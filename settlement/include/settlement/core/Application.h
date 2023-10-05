@@ -14,7 +14,6 @@ namespace Settlement
 		enum class ApplicationState
 		{
 			Standby,
-			Initialized,
 			Running,
 			Terminated
 		};
@@ -35,6 +34,7 @@ namespace Settlement
 
 			bool Initialize();
 			void Run();
+			void HandleEvents();
 			void Terminate();
 
 			int GetExitCode() const { return exitCode; }

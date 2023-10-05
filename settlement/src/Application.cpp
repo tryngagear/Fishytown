@@ -15,8 +15,9 @@ Application::~Application()
 
 bool Application::Initialize()
 {
-	if (!SDL_Init(SDL_INIT_EVERYTHING))
+	if (SDL_Init(SDL_INIT_EVERYTHING) < 0)
 	{
+		auto error = SDL_GetError();
 		return false;
 	}
 
@@ -27,10 +28,24 @@ bool Application::Initialize()
 
 
 	//Logger::info("Application initialized");
+
+	state = ApplicationState::Running;
 	return true;
 }
 
 void Application::Run()
+{
+	while(state == ApplicationState::Running)
+	{
+		if (requestedExit) {
+			break;
+		}
+
+		HandleEvents();
+	}
+}
+
+void Application::HandleEvents()
 {
 
 }
