@@ -9,17 +9,27 @@ if (POLICY CMP0141)
   set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "$<IF:$<AND:$<C_COMPILER_ID:MSVC>,$<CXX_COMPILER_ID:MSVC>>,$<$<CONFIG:Debug,RelWithDebInfo>:EditAndContinue>,$<$<CONFIG:Debug,RelWithDebInfo>:ProgramDatabase>>")
 endif()
 
-project ("fishytown")
+project (fishytown)
 
 set (CMAKE_CXX_STANDARD 17)
 set (VCPKG_MANIFEST_MODE ON CACHE STRING "")
 set (VCPKG_HOST_TRIPLET x64-windows CACHE STRING "")
 set (VCPKG_TARGET_TRIPLET x64-windows CACHE STRING "")
 
+# Set startup project
+set_property (DIRECTORY PROPERTY VS_STARTUP_PROJECT "game")
+
+# Setup package dependencies because bgfx lacks proper CMake support.
+set (miniz_DIR "${CMAKE_SOURCE_DIR}/vcpkg_installed/x64-windows-static/share/miniz")
+set (unofficial-libsquish_DIR "${CMAKE_SOURCE_DIR}/vcpkg_installed/x64-windows-static/share/unofficial-libsquish")
+set (tinyexr_DIR "${CMAKE_SOURCE_DIR}/vcpkg_installed/x64-windows-static/share/tinyexr")
+
 set (SDL2_DIR "${CMAKE_SOURCE_DIR}/vcpkg_installed/x64-windows-static/share/sdl2")
+set (bgfx_DIR "${CMAKE_SOURCE_DIR}/vcpkg_installed/x64-windows-static/share/bgfx")
 
 # Include vcpkg packages
 find_package (SDL2 CONFIG REQUIRED)
+find_package (bgfx CONFIG REQUIRED)
 
 # Include sub-projects.
 add_subdirectory ("settlement")
