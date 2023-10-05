@@ -40,3 +40,17 @@ void Window::Destroy()
 {
 	SDL_DestroyWindow(window);
 }
+
+void Window::OnEvent(SDL_Event& event)
+{
+
+}
+
+HWND Window::GetNativeHandle() const
+{
+	SDL_SysWMinfo wmInfo;
+	SDL_VERSION(&wmInfo.version);
+	SDL_GetWindowWMInfo(window, &wmInfo);
+
+	return wmInfo.info.win.window;
+}
