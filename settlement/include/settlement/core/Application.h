@@ -54,6 +54,20 @@ namespace Settlement
 
 			bool AddTask(Task::ITaskConfig& config, Task::TaskPtr task);
 
+			template<typename T>
+			Task::TaskPtr GetTask()
+			{
+				for (const auto& task : tasks)
+				{
+					if (dynamic_cast<T*>(task.get()) == nullptr)
+						continue;
+
+					return task;
+				}
+
+				return nullptr;
+			}
+
 			s32 GetExitCode() const { return exitCode; }
 
 			//Don't pass ownership of the window, return a reference
