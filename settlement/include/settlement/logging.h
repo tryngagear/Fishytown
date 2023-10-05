@@ -32,7 +32,9 @@ namespace Settlement
 			spdlog::critical(fmt, args...);
 		}
 
-		//DEBUG STUFF
+		/*
+		* Debug functions
+		*/
 
 		template<typename... Args>
 		void debug(const char* fmt, Args&&... args)
@@ -41,7 +43,7 @@ namespace Settlement
 		}
 
 		template<typename... Args>
-		void engine_assert(bool condition)
+		void settlement_assert(bool condition)
 		{
 			if (condition)
 				return;
@@ -50,7 +52,7 @@ namespace Settlement
 		}
 
 		template<typename... Args>
-		void engine_assert(bool condition, const char* fmt, Args&&... args)
+		void settlement_assert(bool condition, const char* fmt, Args&&... args)
 		{
 			if (condition)
 				return;
