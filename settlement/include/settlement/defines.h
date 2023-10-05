@@ -17,5 +17,6 @@
 	#define SDL_ASSERT_LEVEL 2
 #endif
 
-
+// Clock
+#define SETTLEMENT_TARGET_FPS 60
 

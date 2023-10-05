@@ -27,7 +27,7 @@ bool RenderTask::Initialize(ITaskConfig& config)
 	return true;
 }
 
-void RenderTask::Run()
+void RenderTask::Update(Core::Time time)
 {
 	bgfx::setViewRect(0, 0, 0, uint16_t(800), uint16_t(600));
 	bgfx::touch(0);

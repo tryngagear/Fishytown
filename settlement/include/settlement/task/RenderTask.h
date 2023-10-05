@@ -8,6 +8,7 @@
 #include "bgfx/platform.h"
 
 #include "settlement/common.h"
+#include "settlement/core/Timer.h"
 #include "ITask.h"
 
 namespace Settlement
@@ -27,7 +28,7 @@ namespace Settlement
 			~RenderTask() {};
 
 			bool Initialize(ITaskConfig& config);
-			void Run();
+			void Update(Core::Time time);
 			void Terminate();
 		};
 	}

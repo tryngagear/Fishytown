@@ -2,10 +2,27 @@
 
 using namespace Settlement::Core;
 
+void Application::CreateDefaultTasks()
+{
+	//Create render task
+	auto renderTask = std::make_shared<Task::RenderTask>();
+
+	auto renderConfig = Task::RenderTaskConfig{};
+	renderConfig.nativeHandle = window->GetNativeHandle();
+	renderConfig.width = window->GetWidth();
+	renderConfig.height = window->GetHeight();
+
+	AddTask(renderConfig, renderTask);
+}
+
 Application::Application()
 {
 	state = ApplicationState::Standby;
 	exitCode = 0;
+
+	//Objects should be created but initialized later
+	window = std::make_unique<Core::Window>();
+	timer = std::make_unique<Core::Timer>();
 }
 
 Application::~Application()
@@ -21,9 +38,7 @@ bool Application::Initialize(ApplicationConfig& config)
 		return false;
 	}
 
-
-	//Create window
-	window = std::make_unique<Core::Window>();
+	//Initialize window
 	window->SetTitle(config.title);
 	window->SetSize(config.width, config.height);
 	window->Initialize();
@@ -35,16 +50,14 @@ bool Application::Initialize(ApplicationConfig& config)
 	freopen("CONOUT$", "w", stderr);
 #endif
 
-	//Create render task
-	auto renderTask = std::make_shared<Task::RenderTask>();
-	auto renderConfig = Task::RenderTaskConfig{};
-	renderConfig.nativeHandle = window->GetNativeHandle();
-	renderConfig.width = window->GetWidth();
-	renderConfig.height = window->GetHeight();
+	//Initialize timer
+	if (!timer->Initialize()) {
+		Logger::critical("Failed to initialize timer");
+		return false;
+	}
 
-
-	AddTask(renderConfig, renderTask);
-
+	//Create default tasks
+	CreateDefaultTasks();
 
 	Logger::info("Engine initialized");
 
@@ -60,14 +73,16 @@ void Application::Run()
 			break;
 		}
 
-		HandleEvents();
+		auto time = timer->Tick();
+
+		HandleEvents(time);
 
 		for(const auto& task : tasks)
-			task->Run();
+			task->Update(time);
 	}
 }
 
-void Application::HandleEvents()
+void Application::HandleEvents(Time time)
 {
 	SDL_Event event;
 	while (SDL_PollEvent(&event))

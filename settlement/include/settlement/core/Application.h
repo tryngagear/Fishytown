@@ -11,6 +11,7 @@
 #include "settlement/task/RenderTask.h"
 
 #include "Window.h"
+#include "Timer.h"
 
 namespace Settlement
 {
@@ -39,17 +40,19 @@ namespace Settlement
 
 			//Member objects
 			std::unique_ptr<Core::Window> window;
+			std::unique_ptr<Core::Timer> timer;
 			
 			//Save all tasks in a vector smart pointer
 			std::vector<Task::TaskPtr> tasks;
 
+			void CreateDefaultTasks();
 		public:
 			Application();
 			~Application();
 
 			bool Initialize(ApplicationConfig& config);
 			void Run();
-			void HandleEvents();
+			void HandleEvents(Time time);
 			void Terminate();
 
 			bool AddTask(Task::ITaskConfig& config, Task::TaskPtr task);
