@@ -23,6 +23,13 @@ namespace Settlement
 			Terminated
 		};
 
+		struct ApplicationConfig
+		{
+			const char* title;
+			s32 width;
+			s32 height;
+		};
+
 		class Application
 		{
 			ApplicationState state;
@@ -40,7 +47,7 @@ namespace Settlement
 			Application();
 			~Application();
 
-			bool Initialize();
+			bool Initialize(ApplicationConfig& config);
 			void Run();
 			void HandleEvents();
 			void Terminate();

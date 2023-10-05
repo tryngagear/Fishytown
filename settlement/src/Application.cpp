@@ -13,7 +13,7 @@ Application::~Application()
 
 }
 
-bool Application::Initialize()
+bool Application::Initialize(ApplicationConfig& config)
 {
 	if (SDL_Init(SDL_INIT_EVERYTHING) < 0)
 	{
@@ -24,6 +24,8 @@ bool Application::Initialize()
 
 	//Create window
 	window = std::make_unique<Core::Window>();
+	window->SetTitle(config.title);
+	window->SetSize(config.width, config.height);
 	window->Initialize();
 
 	//Create render task

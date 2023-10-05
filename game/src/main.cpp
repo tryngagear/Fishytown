@@ -12,7 +12,13 @@ std::unique_ptr<Core::Application> app;
 int main(int argc, char* argv[])
 {
 	app = std::make_unique<Core::Application>();
-	if (app->Initialize())
+
+	Core::ApplicationConfig config{};
+	config.title = "Fishy Town";
+	config.width = 800;
+	config.height = 600;
+
+	if (app->Initialize(config))
 	{
 		app->Run();
 		app->Terminate();
