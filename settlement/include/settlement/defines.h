@@ -17,6 +17,7 @@
 	#define SDL_ASSERT_LEVEL 2
 #endif
 
-// Clock
+// Timing
 #define SETTLEMENT_TARGET_FPS 60
+#define SETTLEMENT_MAX_NUMBER_CLOCKS 100
 
