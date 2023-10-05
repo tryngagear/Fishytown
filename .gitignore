@@ -35,6 +35,7 @@
 # Folders
 out/
 build/
+vcpkg/
 vcpkg_installed/
 
 #Visual Studio
