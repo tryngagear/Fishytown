@@ -41,3 +41,6 @@ find_package (spdlog CONFIG REQUIRED)
 # Include sub-projects.
 add_subdirectory ("settlement")
 add_subdirectory ("game")
+
+# Test projects
+add_subdirectory ("tests/viewer")
