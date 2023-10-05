@@ -3,7 +3,6 @@
 
 #include <cmath>
 #include <cassert>
-#include <iostream>
 
 using std::sqrt;
 using std::fabs;
@@ -149,9 +148,7 @@ namespace Settlement
                  + u[1] * u[1];
         }
         template<typename T>
-        inline Vec3<T> unit_vector(Vec3<T> v){
-            return v / v.length();
-        }
+        inline Vec2<T> unit_vector(Vec2<T> v){ return v / v.length(); }
 
         template<typename T>
         inline T dot(const Vec3<T> &u, const Vec3<T> &v){
@@ -172,9 +169,7 @@ namespace Settlement
                         u[0]*v[1] - u[1]*v[0]);
         }
         template<typename T>
-        inline Vec3<T> unit_vector(Vec3<T> v){
-            return v / v.length();
-        }
+        inline Vec3<T> unit_vector(Vec3<T> v){ return v / v.length(); }
 
         template<typename T>
         inline T dot(const Vec4<T> &u, const Vec4<T> &v){
@@ -191,9 +186,7 @@ namespace Settlement
                  + u[3] * u[3];
         }
         template<typename T>
-        inline Vec4<T> unit_vector(Vec4<T> v){
-            return v / v.length();
-        }
+        inline Vec4<T> unit_vector(Vec4<T> v){ return v / v.length(); }
     }
 }
 
