@@ -23,7 +23,4 @@ typedef double f64;
 typedef char c8;
 typedef wchar_t c16;
 
-//Boolean type
-typedef bool b8;
-
 #endif // !TYPES_H
