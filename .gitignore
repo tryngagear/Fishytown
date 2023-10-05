@@ -41,6 +41,9 @@ vcpkg_installed/
 #Visual Studio
 .vs
 
+#VScode
+.vscode/
+
 # CMAKE
 CMakeLists.txt.user
 CMakeCache.txt
