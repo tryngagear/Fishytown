@@ -13,7 +13,7 @@
 // Logging
 #define SDL_ASSERT_LEVEL 0
 
-#ifdef _DEBUG
+#ifdef SETTLEMENT_DEBUG
 	#define SDL_ASSERT_LEVEL 2
 #endif
 

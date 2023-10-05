@@ -29,7 +29,7 @@ bool Application::Initialize(ApplicationConfig& config)
 	window->Initialize();
 
 	//Create console if debug
-#ifdef SETTLEMENT_DEBUG
+#if SETTLEMENT_DEBUG
 	AllocConsole();
 	freopen("CONOUT$", "w", stdout);
 	freopen("CONOUT$", "w", stderr);
@@ -88,7 +88,7 @@ void Application::HandleEvents()
 void Application::Terminate()
 {
 	//Shuting down must be done in reverse order of initialization
-#ifdef SETTLEMENT_DEBUG
+#if SETTLEMENT_DEBUG
 	FreeConsole();
 #endif // SETTLEMENT_DEBUG
 
