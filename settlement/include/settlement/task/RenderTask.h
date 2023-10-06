@@ -23,13 +23,20 @@ namespace Settlement
 
 		class RenderTask : public ITask
 		{
+			u16 viewWidth, viewHeight;
+
+			HWND nativeHandle;
+			bgfx::ViewId mainView;
+
 		public:
-			RenderTask() {};
+			RenderTask();
 			~RenderTask() {};
 
 			bool Initialize(ITaskConfig& config);
 			void Update(Core::Time time);
 			void Terminate();
+
+			void OnViewSizeChanged(s32 width, s32 height);
 		};
 	}
 }

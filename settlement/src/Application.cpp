@@ -12,7 +12,11 @@ void Application::CreateDefaultTasks()
 	renderConfig.width = window->GetWidth();
 	renderConfig.height = window->GetHeight();
 
-	AddTask(renderConfig, renderTask);
+	if(!AddTask(renderConfig, renderTask))
+		Logger::critical("Failed to create render task");
+
+	//Assign render task to window
+	window->SetRenderTask(renderTask);
 }
 
 Application::Application()
