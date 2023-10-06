@@ -7,6 +7,7 @@
 #include "SDL_syswm.h"
 
 #include "settlement/common.h"
+#include "settlement/task/RenderTask.h"
 
 namespace Settlement
 {
@@ -25,6 +26,7 @@ namespace Settlement
 			SDL_WindowFlags flags;
 
 			SDL_Window* window;
+			Task::TaskPtr renderTask;
 
 		public:
 			Window();
@@ -38,6 +40,8 @@ namespace Settlement
 			void SetTitle(const char* title) { this->title = title; }
 			void SetPosition(s32 x, s32 y) { this->x = x; this->y = y; }
 			void SetSize(s32 w, s32 h) { width = w; height = h; }
+
+			void SetRenderTask(Task::TaskPtr renderTask) { this->renderTask = renderTask; }
 
 			bool IsInitialized() const { return window != nullptr; }
 			SDL_Window* GetWindow() const { return window; }

@@ -11,8 +11,13 @@ void Application::CreateDefaultTasks()
 	renderConfig.nativeHandle = window->GetNativeHandle();
 	renderConfig.width = window->GetWidth();
 	renderConfig.height = window->GetHeight();
+	renderConfig.rendererBackend = bgfx::RendererType::Direct3D11;
 
-	AddTask(renderConfig, renderTask);
+	if(!AddTask(renderConfig, renderTask))
+		Logger::critical("Failed to create render task");
+
+	//Assign render task to window
+	window->SetRenderTask(renderTask);
 }
 
 Application::Application()

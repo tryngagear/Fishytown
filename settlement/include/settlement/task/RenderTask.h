@@ -6,6 +6,7 @@
 
 #include "bgfx/bgfx.h"
 #include "bgfx/platform.h"
+#include "imgui.h"
 
 #include "settlement/common.h"
 #include "settlement/core/Timer.h"
@@ -19,17 +20,25 @@ namespace Settlement
 		{
 			HWND nativeHandle;
 			s32 width, height;
+			bgfx::RendererType::Enum rendererBackend;
 		};
 
 		class RenderTask : public ITask
 		{
+			u16 viewWidth, viewHeight;
+
+			HWND nativeHandle;
+			bgfx::ViewId mainView;
+
 		public:
-			RenderTask() {};
+			RenderTask();
 			~RenderTask() {};
 
 			bool Initialize(ITaskConfig& config);
 			void Update(Core::Time time);
 			void Terminate();
+
+			void OnViewSizeChanged(s32 width, s32 height);
 		};
 	}
 }
