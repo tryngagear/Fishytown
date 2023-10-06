@@ -19,6 +19,7 @@ namespace Settlement
 		{
 			HWND nativeHandle;
 			s32 width, height;
+			bgfx::RendererType::Enum rendererBackend;
 		};
 
 		class RenderTask : public ITask

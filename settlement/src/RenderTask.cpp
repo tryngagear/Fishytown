@@ -21,6 +21,7 @@ bool RenderTask::Initialize(ITaskConfig& config)
 	init.resolution.width = renderConfig.width;
 	init.resolution.height = renderConfig.height;
 	init.resolution.reset = BGFX_RESET_VSYNC;
+	init.type = renderConfig.rendererBackend;
 
 	nativeHandle = renderConfig.nativeHandle;
 	viewWidth = renderConfig.width;
@@ -28,7 +29,7 @@ bool RenderTask::Initialize(ITaskConfig& config)
 
 	if (!bgfx::init(init))
 	{
-		//ADD LOG HERE
+		Logger::critical("Failed to initialize bgfx");
 		return false;
 	}
 
