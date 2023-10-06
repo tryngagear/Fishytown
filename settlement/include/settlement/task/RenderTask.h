@@ -6,6 +6,7 @@
 
 #include "bgfx/bgfx.h"
 #include "bgfx/platform.h"
+#include "imgui.h"
 
 #include "settlement/common.h"
 #include "settlement/core/Timer.h"
