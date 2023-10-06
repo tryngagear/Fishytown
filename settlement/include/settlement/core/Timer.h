@@ -15,7 +15,7 @@ namespace Settlement
 		*/
 		struct Time
 		{
-			f64 currentTime; //Current time in milliseconds
+			u64 currentTime; //Current time in milliseconds
 			f64 deltaTime; //Time since last frame in milliseconds
 		};
 
@@ -25,7 +25,9 @@ namespace Settlement
 		*/
 		class Timer
 		{
-			f64 lastTime;
+			u64 lastTime;
+			f64 deltaTime;
+			f64 performanceFrequency;
 
 		public:
 			Timer();
@@ -34,7 +36,10 @@ namespace Settlement
 			bool Initialize();
 			Time Tick();
 
-			f64 GetTime() const { return lastTime; }
+			//Number of milliseconds since SDL was initialized
+			f64 GetTime() const { return SDL_GetTicks64(); }
+
+
 		};
 
 		/*

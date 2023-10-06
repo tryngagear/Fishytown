@@ -5,6 +5,8 @@ using namespace Settlement::Core;
 Timer::Timer()
 {
 	lastTime = 0;
+	deltaTime = 0;
+	performanceFrequency = (f64)SDL_GetPerformanceFrequency();
 }
 
 Timer::~Timer()
@@ -13,17 +15,17 @@ Timer::~Timer()
 
 bool Timer::Initialize()
 {
-	lastTime = SDL_GetTicks64();
+	lastTime = SDL_GetPerformanceCounter();
 	return true;
 }
 
 Time Timer::Tick()
 {
-	f64 currentTime = SDL_GetTicks64();
-	f64 deltaTime = currentTime - lastTime;
+	u64 currentTime = SDL_GetPerformanceCounter();
+	deltaTime = ((currentTime - lastTime) * 1000) / performanceFrequency;
 
 	Time time{};
-	time.currentTime = currentTime;
+	time.currentTime = SDL_GetTicks64();
 	time.deltaTime = deltaTime;
 
 	lastTime = currentTime;
