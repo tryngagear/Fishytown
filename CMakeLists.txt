@@ -37,7 +37,7 @@ find_package (SDL2 CONFIG REQUIRED)
 find_package (bgfx CONFIG REQUIRED)
 find_package (spdlog CONFIG REQUIRED)
 find_package (imgui CONFIG REQUIRED)
-find_package (flecs CONFIG REQUIRED))
+find_package (flecs CONFIG REQUIRED)
 
 # Include sub-projects.
 add_subdirectory ("settlement")

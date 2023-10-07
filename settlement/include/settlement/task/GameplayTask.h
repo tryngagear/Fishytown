@@ -1,7 +1,6 @@
 #ifndef GAMEPLAY_TASK_H
 #define GAMEPLAY_TASK_H
 
-
 #include "settlement/common.h"
 #include "ITask.h"
 
@@ -11,6 +10,7 @@ namespace Settlement
 	{
 		class GameplayTask : public ITask
 		{
+
 		public:
 			GameplayTask();
 			~GameplayTask() {};
