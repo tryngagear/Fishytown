@@ -19,9 +19,6 @@ set (VCPKG_TARGET_TRIPLET x64-windows CACHE STRING "")
 set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} /MTd")
 set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} /MT")
 
-# Set startup project
-set_property (DIRECTORY PROPERTY VS_STARTUP_PROJECT "game")
-
 # Setup package dependencies
 set (miniz_DIR "${CMAKE_SOURCE_DIR}/vcpkg_installed/x64-windows-static/share/miniz")
 set (unofficial-libsquish_DIR "${CMAKE_SOURCE_DIR}/vcpkg_installed/x64-windows-static/share/unofficial-libsquish")
@@ -33,12 +30,14 @@ set (SDL2_DIR "${CMAKE_SOURCE_DIR}/vcpkg_installed/x64-windows-static/share/sdl2
 set (bgfx_DIR "${CMAKE_SOURCE_DIR}/vcpkg_installed/x64-windows-static/share/bgfx")
 set (spdlog_DIR "${CMAKE_SOURCE_DIR}/vcpkg_installed/x64-windows-static/share/spdlog")
 set (imgui_DIR "${CMAKE_SOURCE_DIR}/vcpkg_installed/x64-windows-static/share/imgui")
+set (flecs_DIR "${CMAKE_SOURCE_DIR}/vcpkg_installed/x64-windows-static/share/flecs")
 
 # Include vcpkg packages
 find_package (SDL2 CONFIG REQUIRED)
 find_package (bgfx CONFIG REQUIRED)
 find_package (spdlog CONFIG REQUIRED)
 find_package (imgui CONFIG REQUIRED)
+find_package (flecs CONFIG REQUIRED))
 
 # Include sub-projects.
 add_subdirectory ("settlement")

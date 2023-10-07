@@ -18,3 +18,4 @@ target_link_libraries(settlement PRIVATE SDL2::SDL2 SDL2::SDL2main SDL2::SDL2-st
 target_link_libraries(settlement PRIVATE bgfx::bx bgfx::bimg bgfx::bgfx)
 target_link_libraries(settlement PRIVATE spdlog::spdlog)
 target_link_libraries(settlement PRIVATE imgui::imgui)
+target_link_libraries(settlement PRIVATE flecs::flecs_static)
