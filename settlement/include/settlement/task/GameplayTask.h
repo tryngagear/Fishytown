@@ -4,7 +4,7 @@
 #include <memory>
 
 #include "settlement/common.h"
-#include "settlement/scene_graph/Scene.h"
+#include "settlement/core/Scene.h"
 
 #include "ITask.h"
 
@@ -19,7 +19,7 @@ namespace Settlement
 
 		class GameplayTask : public ITask
 		{
-			std::unique_ptr<SceneGraph::Scene> scene;
+			std::unique_ptr<Core::Scene> scene;
 
 		public:
 			GameplayTask();

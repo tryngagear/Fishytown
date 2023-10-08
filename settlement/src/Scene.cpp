@@ -1,3 +1,3 @@
-#include "settlement/scene_graph/Scene.h"
+#include "settlement/core/Scene.h"
 
-using namespace Settlement::SceneGraph;
+using namespace Settlement::Core;
