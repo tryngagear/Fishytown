@@ -8,7 +8,9 @@
 
 #include "settlement/common.h"
 #include "settlement/task/ITask.h"
+#include "settlement/task/TaskManager.h"
 #include "settlement/task/RenderTask.h"
+#include "settlement/task/GameplayTask.h"
 
 #include "Window.h"
 #include "Timer.h"
@@ -41,9 +43,7 @@ namespace Settlement
 			//Member objects
 			std::unique_ptr<Core::Window> window;
 			std::unique_ptr<Core::Timer> timer;
-			
-			//Save all tasks in a vector smart pointer
-			std::vector<Task::TaskPtr> tasks;
+			std::unique_ptr<Task::TaskManager> taskManager;
 
 			void CreateDefaultTasks();
 		public:
@@ -54,22 +54,6 @@ namespace Settlement
 			void Run();
 			void HandleEvents(Time time);
 			void Terminate();
-
-			bool AddTask(Task::ITaskConfig& config, Task::TaskPtr task);
-
-			template<typename T>
-			Task::TaskPtr GetTask()
-			{
-				for (const auto& task : tasks)
-				{
-					if (dynamic_cast<T*>(task.get()) == nullptr)
-						continue;
-
-					return task;
-				}
-
-				return nullptr;
-			}
 
 			s32 GetExitCode() const { return exitCode; }
 

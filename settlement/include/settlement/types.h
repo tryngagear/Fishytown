@@ -23,4 +23,7 @@ typedef double f64;
 typedef char c8;
 typedef wchar_t c16;
 
+//String types
+typedef const char* cstring;
+
 #endif // !TYPES_H
