@@ -7,10 +7,10 @@ cmake_minimum_required (VERSION 3.26)
 project (settlement)
 
 # Add source to this project's executable.
-add_library (settlement STATIC "src/Application.cpp" "include/settlement/core/Application.h" "include/settlement/core/Window.h" "include/settlement/common.h" "src/Window.cpp" "include/settlement/logging.h" "include/settlement/task/ITask.h" "include/settlement/task/RenderTask.h" "src/RenderTask.cpp"  "include/settlement/defines.h"   "include/settlement/core/Timer.h" "src/Timer.cpp" "include/settlement/task/GameplayTask.h" "src/GameplayTask.cpp"  "include/settlement/core/Scene.h" "src/Scene.cpp"  "include/settlement/task/ResourceTask.h" "include/settlement/task/TaskManager.h" "src/TaskManager.cpp")
+add_library (settlement STATIC "src/Application.cpp" "include/settlement/engine/Application.h" "include/settlement/engine/Window.h" "include/settlement/common.h" "src/Window.cpp" "include/settlement/logging.h" "include/settlement/task/ITask.h" "include/settlement/task/RenderTask.h" "src/RenderTask.cpp"  "include/settlement/defines.h"   "include/settlement/engine/Timer.h" "src/Timer.cpp" "include/settlement/task/GameplayTask.h" "src/GameplayTask.cpp"  "include/settlement/engine/Scene.h" "src/Scene.cpp"  "include/settlement/task/ResourceTask.h" "include/settlement/task/TaskManager.h" "src/TaskManager.cpp" )
 
 #Add include folder to project
-include_directories(${PROJECT_SOURCE_DIR}/include/settlement)
+include_directories(${PROJECT_SOURCE_DIR}/include)
 
 target_include_directories(settlement PUBLIC ${PROJECT_SOURCE_DIR}/include)
 

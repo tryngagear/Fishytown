@@ -11,7 +11,7 @@
 
 namespace Settlement
 {
-	namespace Core
+	namespace Engine
 	{
 		/*
 		* Window class

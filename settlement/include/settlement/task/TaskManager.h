@@ -25,7 +25,7 @@ namespace Settlement
 
 		public:
 			bool Initialize(ITaskConfig& config);
-			void Update(Core::Time time);
+			void Update(Engine::Time time);
 			void Terminate();
 
 			template<typename T>

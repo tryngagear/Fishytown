@@ -3,7 +3,7 @@
 
 #include <memory>
 
-#include "settlement/core/Timer.h"
+#include "settlement/engine/Timer.h"
 
 namespace Settlement
 {
@@ -25,7 +25,7 @@ namespace Settlement
 		{
 		public:
 			virtual bool Initialize(ITaskConfig& config) = 0;
-			virtual void Update(Core::Time time) = 0;
+			virtual void Update(Engine::Time time) = 0;
 			virtual void Terminate() = 0;
 		};
 	}

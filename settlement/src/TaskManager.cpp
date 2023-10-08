@@ -7,7 +7,7 @@ bool TaskManager::Initialize(ITaskConfig& config)
 	return true;
 }
 
-void TaskManager::Update(Core::Time time)
+void TaskManager::Update(Engine::Time time)
 {
 	for(auto& task : tasks)
 		task->Update(time);

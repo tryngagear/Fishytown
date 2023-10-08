@@ -4,7 +4,7 @@
 #include <memory>
 
 #include "settlement/common.h"
-#include "settlement/core/Scene.h"
+#include "settlement/engine/Scene.h"
 
 #include "ITask.h"
 
@@ -19,14 +19,14 @@ namespace Settlement
 
 		class GameplayTask : public ITask
 		{
-			std::unique_ptr<Core::Scene> scene;
+			std::unique_ptr<Engine::Scene> scene;
 
 		public:
 			GameplayTask();
 			~GameplayTask() {};
 
 			bool Initialize(ITaskConfig& config);
-			void Update(Core::Time time);
+			void Update(Engine::Time time);
 			void Terminate();
 
 			bool CreateNewScene();

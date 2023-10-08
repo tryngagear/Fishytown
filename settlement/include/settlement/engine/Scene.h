@@ -7,7 +7,7 @@
 
 namespace Settlement
 {
-	namespace Core
+	namespace Engine
 	{
 		class Scene
 		{

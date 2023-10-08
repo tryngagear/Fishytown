@@ -1,6 +1,6 @@
-#include "core/Window.h"
+#include "settlement/engine/Window.h"
 
-using namespace Settlement::Core;
+using namespace Settlement::Engine;
 
 Window::Window()
 {

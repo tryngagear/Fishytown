@@ -9,7 +9,7 @@
 #include "imgui.h"
 
 #include "settlement/common.h"
-#include "settlement/core/Timer.h"
+#include "settlement/engine/Timer.h"
 #include "ITask.h"
 
 namespace Settlement
@@ -35,7 +35,7 @@ namespace Settlement
 			~RenderTask() {};
 
 			bool Initialize(ITaskConfig& config);
-			void Update(Core::Time time);
+			void Update(Engine::Time time);
 			void Terminate();
 
 			void OnViewSizeChanged(s32 width, s32 height);

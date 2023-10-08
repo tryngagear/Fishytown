@@ -1,6 +1,6 @@
-#include "core/Application.h"
+#include "settlement/engine/Application.h"
 
-using namespace Settlement::Core;
+using namespace Settlement::Engine;
 
 void Application::CreateDefaultTasks()
 {
@@ -33,8 +33,8 @@ Application::Application()
 	exitCode = 0;
 
 	//Objects should be created but initialized later
-	window = std::make_unique<Core::Window>();
-	timer = std::make_unique<Core::Timer>();
+	window = std::make_unique<Engine::Window>();
+	timer = std::make_unique<Engine::Timer>();
 	taskManager = std::make_unique<Task::TaskManager>();
 }
 

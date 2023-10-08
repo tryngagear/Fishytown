@@ -1,4 +1,4 @@
-#include "task/RenderTask.h"
+#include "settlement/task/RenderTask.h"
 
 using namespace Settlement::Task;
 
@@ -39,7 +39,7 @@ bool RenderTask::Initialize(ITaskConfig& config)
 	return true;
 }
 
-void RenderTask::Update(Core::Time time)
+void RenderTask::Update(Engine::Time time)
 {
 	bgfx::setViewRect(mainView, 0, 0, viewWidth, viewHeight);
 	bgfx::touch(0);

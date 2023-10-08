@@ -17,7 +17,7 @@
 
 namespace Settlement
 {
-	namespace Core
+	namespace Engine
 	{
 		enum class ApplicationState
 		{
@@ -41,8 +41,8 @@ namespace Settlement
 			bool requestedExit = false;
 
 			//Member objects
-			std::unique_ptr<Core::Window> window;
-			std::unique_ptr<Core::Timer> timer;
+			std::unique_ptr<Engine::Window> window;
+			std::unique_ptr<Engine::Timer> timer;
 			std::unique_ptr<Task::TaskManager> taskManager;
 
 			void CreateDefaultTasks();
@@ -58,7 +58,7 @@ namespace Settlement
 			s32 GetExitCode() const { return exitCode; }
 
 			//Don't pass ownership of the window, return a reference
-			Core::Window& GetWindow() const { return *window; }
+			Engine::Window& GetWindow() const { return *window; }
 		};
 	}
 }

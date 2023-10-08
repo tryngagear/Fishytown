@@ -2,18 +2,18 @@
 #include <memory>
 
 #include "SDL.h"
-#include "settlement/core/Application.h"
+#include "settlement/engine/Application.h"
 
 using namespace Settlement;
 
-std::unique_ptr<Core::Application> app;
+std::unique_ptr<Engine::Application> app;
 
 //SDL2 main
 int main(int argc, char* argv[])
 {
-	app = std::make_unique<Core::Application>();
+	app = std::make_unique<Engine::Application>();
 
-	Core::ApplicationConfig config{};
+	Engine::ApplicationConfig config{};
 	config.title = "Fishy Town";
 	config.width = 800;
 	config.height = 600;
