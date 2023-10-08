@@ -40,6 +40,7 @@ find_package (imgui CONFIG REQUIRED)
 find_package (flecs CONFIG REQUIRED)
 
 # Include sub-projects.
+add_subdirectory ("settlement_resources")
 add_subdirectory ("settlement")
 add_subdirectory ("game")
 
