@@ -5,19 +5,26 @@ using namespace Settlement::Core;
 void Application::CreateDefaultTasks()
 {
 	//Create render task
-	auto renderTask = std::make_shared<Task::RenderTask>();
-
 	auto renderConfig = Task::RenderTaskConfig{};
 	renderConfig.nativeHandle = window->GetNativeHandle();
 	renderConfig.width = window->GetWidth();
 	renderConfig.height = window->GetHeight();
 	renderConfig.rendererBackend = bgfx::RendererType::Direct3D11;
 
-	if(!AddTask(renderConfig, renderTask))
+	auto renderTask = taskManager->CreateTask<Task::RenderTask>(renderConfig);
+	if(!renderTask)
 		Logger::critical("Failed to create render task");
 
 	//Assign render task to window
 	window->SetRenderTask(renderTask);
+
+
+	//Create gameplay task
+	auto gameplayConfig = Task::GameplayTaskConfig{};
+
+	auto gameplayTask = taskManager->CreateTask<Task::GameplayTask>(gameplayConfig);
+	if (!gameplayTask)
+			Logger::critical("Failed to create gameplay task");
 }
 
 Application::Application()
@@ -28,6 +35,7 @@ Application::Application()
 	//Objects should be created but initialized later
 	window = std::make_unique<Core::Window>();
 	timer = std::make_unique<Core::Timer>();
+	taskManager = std::make_unique<Task::TaskManager>();
 }
 
 Application::~Application()
@@ -81,9 +89,7 @@ void Application::Run()
 		auto time = timer->Tick();
 
 		HandleEvents(time);
-
-		for(const auto& task : tasks)
-			task->Update(time);
+		taskManager->Update(time);
 	}
 }
 
@@ -112,12 +118,7 @@ void Application::Terminate()
 	FreeConsole();
 #endif // SETTLEMENT_DEBUG
 
-
-
-	//Terminate tasks
-	for (const auto& task : tasks)
-		task->Terminate();
-
+	taskManager->Terminate();
 
 	//Terminate window
 	window->Destroy();
@@ -127,15 +128,5 @@ void Application::Terminate()
 
 	state = ApplicationState::Terminated;
 }
-
-bool Application::AddTask(Task::ITaskConfig& config, Task::TaskPtr task)
-{
-	if (!task->Initialize(config))
-		return false;
-
-	tasks.push_back(task);
-	return true;
-}
-
 
 
