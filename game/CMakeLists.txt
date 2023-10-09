@@ -14,6 +14,7 @@ set_target_properties(game PROPERTIES OUTPUT_NAME "fishytown")
 target_link_libraries(game PRIVATE SDL2::SDL2 SDL2::SDL2main SDL2::SDL2-static)
 
 target_link_libraries(game PRIVATE settlement)
+target_link_libraries(game PRIVATE settlement_core)
 
 
 

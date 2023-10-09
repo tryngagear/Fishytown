@@ -43,6 +43,7 @@ find_package (yaml-cpp CONFIG REQUIRED)
 
 # Include sub-projects.
 add_subdirectory ("settlement_resources")
+add_subdirectory ("settlement_core")
 add_subdirectory ("settlement")
 add_subdirectory ("game")
 

@@ -6,18 +6,14 @@
 
 #include "SDL.h"
 
-#include "settlement/common.h"
-#include "settlement/task/ITask.h"
-#include "settlement/task/TaskManager.h"
-#include "settlement/task/RenderTask.h"
-#include "settlement/task/GameplayTask.h"
-
+#include "common.h"
 #include "Window.h"
 #include "Timer.h"
+#include "SubsystemManager.h"
 
 namespace Settlement
 {
-	namespace Engine
+	namespace Core
 	{
 		enum class ApplicationState
 		{
@@ -41,11 +37,10 @@ namespace Settlement
 			bool requestedExit = false;
 
 			//Member objects
-			std::unique_ptr<Engine::Window> window;
-			std::unique_ptr<Engine::Timer> timer;
-			std::unique_ptr<Task::TaskManager> taskManager;
+			std::unique_ptr<Window> window;
+			std::unique_ptr<Timer> timer;
+			std::unique_ptr<SubsystemManager> subsystemManager;
 
-			void CreateDefaultTasks();
 		public:
 			Application();
 			~Application();
@@ -58,7 +53,7 @@ namespace Settlement
 			s32 GetExitCode() const { return exitCode; }
 
 			//Don't pass ownership of the window, return a reference
-			Engine::Window& GetWindow() const { return *window; }
+			Window& GetWindow() const { return *window; }
 		};
 	}
 }

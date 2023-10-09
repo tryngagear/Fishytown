@@ -1,6 +1,6 @@
-#include "settlement/task/RenderTask.h"
+#include "settlement/RenderTask.h"
 
-using namespace Settlement::Task;
+using namespace Settlement;
 
 RenderTask::RenderTask()
 {
@@ -10,7 +10,7 @@ RenderTask::RenderTask()
 	mainView = 0;
 }
 
-bool RenderTask::Initialize(ITaskConfig& config)
+bool RenderTask::Initialize(Core::ISubsystemConfig& config)
 {
 	auto renderConfig = static_cast<RenderTaskConfig&>(config);
 
@@ -39,7 +39,7 @@ bool RenderTask::Initialize(ITaskConfig& config)
 	return true;
 }
 
-void RenderTask::Update(Engine::Time time)
+void RenderTask::Update(Core::Time time)
 {
 	bgfx::setViewRect(mainView, 0, 0, viewWidth, viewHeight);
 	bgfx::touch(0);

@@ -1,31 +1,6 @@
-#include "settlement/engine/Application.h"
+#include "settlement_core/Application.h"
 
-using namespace Settlement::Engine;
-
-void Application::CreateDefaultTasks()
-{
-	//Create render task
-	auto renderConfig = Task::RenderTaskConfig{};
-	renderConfig.nativeHandle = window->GetNativeHandle();
-	renderConfig.width = window->GetWidth();
-	renderConfig.height = window->GetHeight();
-	renderConfig.rendererBackend = bgfx::RendererType::Direct3D11;
-
-	auto renderTask = taskManager->CreateTask<Task::RenderTask>(renderConfig);
-	if(!renderTask)
-		Logger::critical("Failed to create render task");
-
-	//Assign render task to window
-	window->SetRenderTask(renderTask);
-
-
-	//Create gameplay task
-	auto gameplayConfig = Task::GameplayTaskConfig{};
-
-	auto gameplayTask = taskManager->CreateTask<Task::GameplayTask>(gameplayConfig);
-	if (!gameplayTask)
-			Logger::critical("Failed to create gameplay task");
-}
+using namespace Settlement::Core;
 
 Application::Application()
 {
@@ -33,9 +8,9 @@ Application::Application()
 	exitCode = 0;
 
 	//Objects should be created but initialized later
-	window = std::make_unique<Engine::Window>();
-	timer = std::make_unique<Engine::Timer>();
-	taskManager = std::make_unique<Task::TaskManager>();
+	window = std::make_unique<Window>();
+	timer = std::make_unique<Timer>();
+	subsystemManager = std::make_unique<SubsystemManager>();
 }
 
 Application::~Application()
@@ -69,9 +44,6 @@ bool Application::Initialize(ApplicationConfig& config)
 		return false;
 	}
 
-	//Create default tasks
-	CreateDefaultTasks();
-
 	Logger::info("Engine initialized");
 
 	state = ApplicationState::Running;
@@ -89,7 +61,7 @@ void Application::Run()
 		auto time = timer->Tick();
 
 		HandleEvents(time);
-		taskManager->Update(time);
+		subsystemManager->Update(time);
 	}
 }
 
@@ -118,7 +90,7 @@ void Application::Terminate()
 	FreeConsole();
 #endif // SETTLEMENT_DEBUG
 
-	taskManager->Terminate();
+	subsystemManager->Terminate();
 
 	//Terminate window
 	window->Destroy();

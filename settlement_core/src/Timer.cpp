@@ -1,6 +1,6 @@
-#include "settlement/engine/Timer.h"
+#include "settlement_core/Timer.h"
 
-using namespace Settlement::Engine;
+using namespace Settlement::Core;
 
 Timer::Timer()
 {
