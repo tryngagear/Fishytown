@@ -10,7 +10,6 @@ Application::Application()
 	//Objects should be created but initialized later
 	window = std::make_unique<Window>();
 	timer = std::make_unique<Timer>();
-	subsystemManager = std::make_unique<SubsystemManager>();
 }
 
 Application::~Application()
@@ -61,7 +60,9 @@ void Application::Run()
 		auto time = timer->Tick();
 
 		HandleEvents(time);
-		subsystemManager->Update(time);
+		
+		for(const auto& subsystem : subsystems)
+			subsystem->Update(time);
 	}
 }
 
@@ -90,7 +91,8 @@ void Application::Terminate()
 	FreeConsole();
 #endif // SETTLEMENT_DEBUG
 
-	subsystemManager->Terminate();
+	for (const auto& subsystem : subsystems)
+		subsystem->Terminate();
 
 	//Terminate window
 	window->Destroy();

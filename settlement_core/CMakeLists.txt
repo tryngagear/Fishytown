@@ -7,7 +7,7 @@ cmake_minimum_required (VERSION 3.26)
 project (settlement_core)
 
 # Add source to this project's executable.
-add_library (settlement_core STATIC "src/Application.cpp"  "include/settlement_core/Application.h" "include/settlement_core/types.h" "include/settlement_core/logging.h" "include/settlement_core/Window.h" "src/Window.cpp" "include/settlement_core/Timer.h" "src/Timer.cpp" "include/settlement_core/ISubsystem.h" "include/settlement_core/SubsystemManager.h" "include/settlement_core/common.h" "include/settlement_core/defines.h" "src/SubsystemManager.cpp")
+add_library (settlement_core STATIC "src/Application.cpp"  "include/settlement_core/Application.h" "include/settlement_core/types.h" "include/settlement_core/logging.h" "include/settlement_core/Window.h" "src/Window.cpp" "include/settlement_core/Timer.h" "src/Timer.cpp" "include/settlement_core/Subsystem.h"  "include/settlement_core/common.h" "include/settlement_core/defines.h" )
 
 #Add include folder to project
 include_directories(${PROJECT_SOURCE_DIR}/include/settlement_core)

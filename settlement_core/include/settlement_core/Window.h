@@ -7,7 +7,7 @@
 #include "SDL_syswm.h"
 
 #include "types.h"
-#include "ISubsystem.h"
+#include "Subsystem.h"
 
 namespace Settlement
 {

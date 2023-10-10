@@ -1,18 +1,21 @@
-#ifndef ISUBSYSTEM_H
-#define ISUBSYSTEM_H
+#ifndef SUBSYSTEM_H
+#define SUBSYSTEM_H
 
 #include <memory>
 
 #include "SDL.h"
 
+#include "types.h"
 #include "settlement_core/Timer.h"
 
 namespace Settlement
 {
 	namespace Core
 	{
+		class Application;
+
 		// Typedef for a shared pointer to a task
-		typedef std::shared_ptr<class ISubsystem> SubsystemPtr;
+		typedef std::shared_ptr<class Subsystem> SubsystemPtr;
 
 
 		/*
@@ -23,17 +26,23 @@ namespace Settlement
 		/*
 		* Interface for all tasks
 		*/
-		class ISubsystem
+		class Subsystem
 		{
 		public:
-			virtual bool Initialize(ISubsystemConfig& config) = 0;
+			Subsystem(ISubsystemConfig& config) {}
+
+			virtual cstring GetName() const = 0;
+
+			virtual bool Initialize() = 0;
 			virtual void Update(Time time) = 0;
 			virtual void Terminate() = 0;
 
 			virtual void OnEvent(SDL_Event event) = 0;
+
+			virtual void UpdateConfig(ISubsystemConfig& config) = 0;
 		};
 	}
 }
 
-#endif // !ISUBSYSTEM_H
+#endif // !SUBSYSTEM_H
 

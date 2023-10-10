@@ -7,14 +7,16 @@
 #include "SDL.h"
 
 #include "common.h"
+#include "Subsystem.h"
 #include "Window.h"
 #include "Timer.h"
-#include "SubsystemManager.h"
 
 namespace Settlement
 {
 	namespace Core
 	{
+		class Subsystem;
+
 		enum class ApplicationState
 		{
 			Standby,
@@ -39,7 +41,8 @@ namespace Settlement
 			//Member objects
 			std::unique_ptr<Window> window;
 			std::unique_ptr<Timer> timer;
-			std::unique_ptr<SubsystemManager> subsystemManager;
+
+			std::vector<SubsystemPtr> subsystems;
 
 		public:
 			Application();
@@ -49,6 +52,20 @@ namespace Settlement
 			void Run();
 			void HandleEvents(Time time);
 			void Terminate();
+
+			template<typename T>
+			SubsystemPtr CreateSubsystem(ISubsystemConfig config)
+			{
+				SubsystemPtr subsystem = std::make_shared<T>();
+				if(!subsystem->Initialize(config))
+				{
+					Logger::error("Failed to initialize subsystem: {}", subsystem->GetName());
+					return nullptr;
+				}
+
+				subsystems.push_back(subsystem);
+				return subsystem;
+			}
 
 			s32 GetExitCode() const { return exitCode; }
 
