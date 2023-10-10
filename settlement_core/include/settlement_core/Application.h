@@ -6,12 +6,8 @@
 
 #include "SDL.h"
 
-#include "settlement/common.h"
-#include "settlement/task/ITask.h"
-#include "settlement/task/TaskManager.h"
-#include "settlement/task/RenderTask.h"
-#include "settlement/task/GameplayTask.h"
-
+#include "common.h"
+#include "Subsystem.h"
 #include "Window.h"
 #include "Timer.h"
 
@@ -19,6 +15,8 @@ namespace Settlement
 {
 	namespace Core
 	{
+		class Subsystem;
+
 		enum class ApplicationState
 		{
 			Standby,
@@ -41,11 +39,11 @@ namespace Settlement
 			bool requestedExit = false;
 
 			//Member objects
-			std::unique_ptr<Core::Window> window;
-			std::unique_ptr<Core::Timer> timer;
-			std::unique_ptr<Task::TaskManager> taskManager;
+			std::unique_ptr<Window> window;
+			std::unique_ptr<Timer> timer;
 
-			void CreateDefaultTasks();
+			std::vector<SubsystemPtr> subsystems;
+
 		public:
 			Application();
 			~Application();
@@ -55,10 +53,24 @@ namespace Settlement
 			void HandleEvents(Time time);
 			void Terminate();
 
+			template<typename T>
+			SubsystemPtr CreateSubsystem(ISubsystemConfig config)
+			{
+				SubsystemPtr subsystem = std::make_shared<T>();
+				if(!subsystem->Initialize(config))
+				{
+					Logger::error("Failed to initialize subsystem: {}", subsystem->GetName());
+					return nullptr;
+				}
+
+				subsystems.push_back(subsystem);
+				return subsystem;
+			}
+
 			s32 GetExitCode() const { return exitCode; }
 
 			//Don't pass ownership of the window, return a reference
-			Core::Window& GetWindow() const { return *window; }
+			Window& GetWindow() const { return *window; }
 		};
 	}
 }

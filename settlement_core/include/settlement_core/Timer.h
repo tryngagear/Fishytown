@@ -1,9 +1,11 @@
 #ifndef TIMER_H
 #define TIMER_H
 
+#include <functional>
+
 #include "SDL2/SDL.h"
 
-#include "settlement/common.h"
+#include "types.h"
 
 namespace Settlement
 {

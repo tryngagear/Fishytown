@@ -14,6 +14,8 @@ set_target_properties(viewer PROPERTIES OUTPUT_NAME "viewer")
 target_link_libraries(viewer PRIVATE SDL2::SDL2 SDL2::SDL2main SDL2::SDL2-static)
 
 target_link_libraries(viewer PRIVATE settlement)
+target_link_libraries(viewer PRIVATE settlement_core)
+
 
 
 

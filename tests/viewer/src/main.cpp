@@ -1,7 +1,7 @@
 #include <memory>
 
 #include "SDL.h"
-#include "settlement/core/Application.h"
+#include "settlement_core/Application.h"
 
 using namespace Settlement;
 
