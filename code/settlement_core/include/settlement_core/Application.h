@@ -3,44 +3,41 @@
 
 #include "types.h"
 
-namespace settlement
+namespace core
 {
-	namespace core
+	enum class ApplicationState
 	{
-		enum class ApplicationState
-		{
-			Standby,
-			Running,
-			Terminated
-		};
+		Standby,
+		Running,
+		Terminated
+	};
 
-		struct ApplicationConfig
-		{
+	struct ApplicationConfig
+	{
 
-		};
+	};
 
-		/*
-		* Base class for all applications.
-		*/
-		class Application
-		{
-			bool requestedExit = false;
-			s32 exitCode;
+	/*
+	* Base class for all applications.
+	*/
+	class Application
+	{
+		bool requestedExit = false;
+		s32 exitCode;
 
-		protected:
-			ApplicationState state;
+	protected:
+		ApplicationState state;
 
-		public:
-			Application();
-			virtual ~Application();
+	public:
+		Application();
+		virtual ~Application();
 
-			bool Initialize();
-			void Run();
-			void Terminate();
+		bool Initialize();
+		void Run();
+		void Terminate();
 
-			s32 GetExitCode() const { return exitCode; }
-		};
-	}
+		s32 GetExitCode() const { return exitCode; }
+	};
 }
 
 #endif // CORE_APPLICATION_H

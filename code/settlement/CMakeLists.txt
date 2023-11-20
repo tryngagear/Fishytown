@@ -9,7 +9,7 @@ project (settlement)
 find_package(flecs REQUIRED CONFIG)
 
 # Add source to this project's executable.
-add_library (${PROJECT_NAME} STATIC "include/settlement/components/core_component.h" "include/settlement/Game.h" "include/settlement/components/debug_component.h" "include/settlement/components/rendering_component.h" "include/settlement/modules/rendering_module.h" "src/rendering_module.cpp" "include/settlement/common.h" "include/settlement/defines.h" "include/settlement/modules/core_module.h" "src/core_module.cpp"  "include/settlement/components/camera_component.h")
+add_library (${PROJECT_NAME} STATIC "include/settlement/components/core_component.h" "include/settlement/Game.h" "include/settlement/components/debug_component.h" "include/settlement/components/rendering_component.h" "include/settlement/modules/rendering_module.h" "src/rendering_module.cpp" "include/settlement/common.h" "include/settlement/defines.h" "include/settlement/modules/core_module.h" "src/core_module.cpp"  "include/settlement/components/camera_component.h" )
 
 #Add include folder to project
 include_directories(${PROJECT_SOURCE_DIR}/include/${PROJECT_NAME})

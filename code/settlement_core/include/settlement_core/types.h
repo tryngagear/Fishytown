@@ -1,5 +1,5 @@
-#ifndef TYPES_H
-#define TYPES_H
+#ifndef CORE_TYPES_H
+#define CORE_TYPES_H
 
 #include <cstdint>
 
@@ -26,4 +26,4 @@ typedef wchar_t c16;
 //String types
 typedef const char* cstring;
 
-#endif // !TYPES_H
+#endif // !CORE_TYPES_H
