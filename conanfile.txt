@@ -1,0 +1,11 @@
+[requires]
+sdl/2.28.5
+flecs/3.2.8
+bgfx/cci.20230216
+
+[generators]
+CMakeDeps
+CMakeToolchain
+
+[options]
+*:shared=False

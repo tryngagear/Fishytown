@@ -1,5 +1,0 @@
-name: "cube"
-assets:
-  - asset:
-      type: "model"
-      path: "art/cube.gltf"

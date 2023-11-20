@@ -1,0 +1,23 @@
+# CMakeList.txt : CMake project for settlement, include source and define
+# project specific logic here.
+#
+
+cmake_minimum_required (VERSION 3.26)
+
+project (settlement)
+
+find_package(flecs REQUIRED CONFIG)
+
+# Add source to this project's executable.
+add_library (${PROJECT_NAME} STATIC "include/settlement/components/core_component.h" "include/settlement/Game.h" "include/settlement/components/debug_component.h" "include/settlement/components/rendering_component.h" "include/settlement/modules/rendering_module.h" "src/rendering_module.cpp" "include/settlement/common.h" "include/settlement/defines.h")
+
+#Add include folder to project
+include_directories(${PROJECT_SOURCE_DIR}/include/${PROJECT_NAME})
+target_include_directories(${PROJECT_NAME} PUBLIC ${PROJECT_SOURCE_DIR}/include)
+
+# Import libraries
+target_link_libraries(${PROJECT_NAME} PUBLIC flecs flecs::flecs_static)
+
+# Import submodules
+target_link_libraries(${PROJECT_NAME} PRIVATE settlement_core)
+
