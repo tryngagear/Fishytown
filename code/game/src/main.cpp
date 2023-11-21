@@ -4,6 +4,8 @@
 
 #include "settlement/Game.h"
 
+#include "config.h"
+
 using namespace settlement;
 
 std::unique_ptr<Game> game;
@@ -12,4 +14,17 @@ std::unique_ptr<Game> game;
 int main(int argc, char* argv[])
 {
 	game = std::make_unique<Game>();
+
+	core::ApplicationConfig config{};
+	config.windowTitle = GAME_NAME;
+	config.width = 800;
+	config.height = 600;
+
+	if (game->Initialize(config))
+	{
+		game->Update();
+		game->Shutdown();
+	}
+
+	return game->GetExitCode();
 }

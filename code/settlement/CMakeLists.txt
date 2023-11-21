@@ -6,17 +6,18 @@ cmake_minimum_required (VERSION 3.26)
 
 project (settlement)
 
-find_package(flecs REQUIRED CONFIG)
+find_package (SDL2 CONFIG REQUIRED)
+find_package (flecs CONFIG REQUIRED)
 
 # Add source to this project's executable.
-add_library (${PROJECT_NAME} STATIC "include/settlement/components/core_component.h" "include/settlement/Game.h" "include/settlement/components/debug_component.h" "include/settlement/components/rendering_component.h" "include/settlement/modules/rendering_module.h" "src/rendering_module.cpp" "include/settlement/common.h" "include/settlement/defines.h" "include/settlement/modules/core_module.h" "src/core_module.cpp"  "include/settlement/components/camera_component.h" )
+add_library (${PROJECT_NAME} STATIC "include/settlement/components/core_component.h" "include/settlement/Game.h" "src/Game.cpp" "include/settlement/components/debug_component.h" "include/settlement/components/rendering_component.h" "include/settlement/modules/rendering_module.h" "src/rendering_module.cpp" "include/settlement/common.h" "include/settlement/defines.h" "include/settlement/modules/core_module.h" "src/core_module.cpp"  "include/settlement/components/camera_component.h" )
 
 #Add include folder to project
 include_directories(${PROJECT_SOURCE_DIR}/include/${PROJECT_NAME})
 target_include_directories(${PROJECT_NAME} PUBLIC ${PROJECT_SOURCE_DIR}/include)
 
 # Import libraries
-target_link_libraries(${PROJECT_NAME} PUBLIC flecs flecs::flecs_static)
+target_link_libraries(${PROJECT_NAME} PRIVATE SDL2::SDL2 SDL2::SDL2main flecs flecs::flecs_static)
 
 # Import submodules
 target_link_libraries(${PROJECT_NAME} PRIVATE settlement_core)

@@ -6,10 +6,10 @@ cmake_minimum_required (VERSION 3.26)
 
 project (settlement_core)
 
-find_package(SDL2 REQUIRED)
+find_package(SDL2 CONFIG REQUIRED)
 
 # Add source to this project's executable.
-add_library (${PROJECT_NAME} STATIC "include/settlement_core/window.h" "src/window.cpp" "include/settlement_core/Application.h" "src/Application.cpp" "include/settlement_core/types.h" "include/settlement_core/logging.h")
+add_library (${PROJECT_NAME} STATIC "include/settlement_core/window.h" "src/window.cpp" "include/settlement_core/Application.h" "src/Application.cpp" "include/settlement_core/types.h" "include/settlement_core/logger.h")
 
 
 #Add include folder to project

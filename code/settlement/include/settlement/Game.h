@@ -5,10 +5,17 @@
 
 namespace settlement
 {
-	class Game : core::Application
+	class Game : public core::Application
 	{
 	public:
+		Game();
+		virtual ~Game();
 
+		virtual bool Initialize(core::ApplicationConfig& config);
+		virtual void Update();
+		virtual void Shutdown();
+
+		virtual cstring GetApplicationName() const { return "Settlement Engine"; }
 	};
 }
 

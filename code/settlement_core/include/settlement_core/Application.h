@@ -14,7 +14,8 @@ namespace core
 
 	struct ApplicationConfig
 	{
-
+		cstring windowTitle;
+		u32 width, height;
 	};
 
 	/*
@@ -28,15 +29,22 @@ namespace core
 	protected:
 		ApplicationState state;
 
+		void CreateConsole();
+		void DestroyConsole();
+
+		bool InitSDL(u32 flags);
+		void QuitSDL();
+
 	public:
 		Application();
 		virtual ~Application();
 
-		bool Initialize();
-		void Run();
-		void Terminate();
+		virtual bool Initialize(ApplicationConfig& config) = 0;
+		virtual void Update() = 0;
+		virtual void Shutdown() = 0;
 
 		s32 GetExitCode() const { return exitCode; }
+		virtual cstring GetApplicationName() const = 0;
 	};
 }
 
