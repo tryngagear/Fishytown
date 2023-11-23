@@ -23,10 +23,11 @@ namespace core
 	*/
 	class Application
 	{
-		bool requestedExit = false;
+	protected:
+		bool exitRequested = false;
 		s32 exitCode;
 
-	protected:
+		ApplicationConfig config{};
 		ApplicationState state;
 
 		void CreateConsole();
@@ -39,7 +40,7 @@ namespace core
 		Application();
 		virtual ~Application();
 
-		virtual bool Initialize(ApplicationConfig& config) = 0;
+		virtual bool Initialize(ApplicationConfig config);
 		virtual void Update() = 0;
 		virtual void Shutdown() = 0;
 

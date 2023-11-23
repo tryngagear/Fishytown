@@ -3,17 +3,6 @@
 
 using namespace core;
 
-
-Application::Application()
-{
-	exitCode = 0;
-	state = ApplicationState::Standby;
-}
-
-Application::~Application()
-{
-}
-
 bool Application::InitSDL(u32 flags)
 {
 	// Initialize SDL
@@ -31,5 +20,25 @@ void Application::QuitSDL()
 {
 	SDL_Quit();
 }
+
+Application::Application()
+{
+	exitCode = 0;
+	state = ApplicationState::Standby;
+}
+
+Application::~Application()
+{
+}
+
+bool Application::Initialize(ApplicationConfig config)
+{
+	this->config = config;
+
+	return true;
+}
+
+
+
 
 
