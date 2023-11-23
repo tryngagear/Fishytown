@@ -3,6 +3,15 @@
 
 using namespace settlement;
 
+Game::Game() : core::Application()
+{
+}
+
+Game::~Game()
+{
+
+}
+
 bool Game::Initialize(core::ApplicationConfig& config)
 {
 	// Init SDL2

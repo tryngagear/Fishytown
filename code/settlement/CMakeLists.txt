@@ -16,8 +16,11 @@ add_library (${PROJECT_NAME} STATIC "include/settlement/components/core_componen
 include_directories(${PROJECT_SOURCE_DIR}/include/${PROJECT_NAME})
 target_include_directories(${PROJECT_NAME} PUBLIC ${PROJECT_SOURCE_DIR}/include)
 
+include(CMakePrintHelpers)
+cmake_print_variables(flecs_LIBRARIES)
+
 # Import libraries
-target_link_libraries(${PROJECT_NAME} PRIVATE SDL2::SDL2 SDL2::SDL2main flecs flecs::flecs_static)
+target_link_libraries(${PROJECT_NAME} PRIVATE ${SDL2_LIBRARIES} ${flecs_LIBRARIES})
 
 # Import submodules
 target_link_libraries(${PROJECT_NAME} PRIVATE settlement_core)

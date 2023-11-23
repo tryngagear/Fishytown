@@ -13,7 +13,7 @@ add_executable (${PROJECT_NAME} WIN32 "src/main.cpp" "src/config.h")
 
 set_target_properties(game PROPERTIES OUTPUT_NAME "fishytown")
 
-target_link_libraries(${PROJECT_NAME} PRIVATE SDL2::SDL2 SDL2::SDL2main flecs flecs::flecs_static)
+target_link_libraries(${PROJECT_NAME} PRIVATE ${SDL2_LIBRARIES} ${flecs_LIBRARIES})
 
 target_link_libraries(${PROJECT_NAME} PRIVATE settlement)
 target_link_libraries(${PROJECT_NAME} PRIVATE settlement_core)

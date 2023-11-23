@@ -18,6 +18,6 @@ target_include_directories(${PROJECT_NAME} PUBLIC ${PROJECT_SOURCE_DIR}/include)
 
 
 # Import libraries
-target_link_libraries(${PROJECT_NAME} PUBLIC SDL2::SDL2 SDL2::SDL2main)
+target_link_libraries(${PROJECT_NAME} PUBLIC ${SDL2_LIBRARIES})
 
 
