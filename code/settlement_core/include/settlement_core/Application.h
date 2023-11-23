@@ -36,6 +36,8 @@ namespace core
 		bool InitSDL(u32 flags);
 		void QuitSDL();
 
+		virtual void HandleEvents() = 0;
+
 	public:
 		Application();
 		virtual ~Application();
