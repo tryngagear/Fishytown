@@ -16,6 +16,9 @@ namespace settlement
 
 	protected:
 		bool InitializeSimulation();
+		void TerminateSimulation();
+
+		virtual void HandleEvents();
 
 	public:
 		Game();

@@ -14,9 +14,28 @@ bool Game::InitializeSimulation()
 	auto window = world.entity("MainWindow");
 
 	window.add<components::MainWindow>();
-	window.set<core::Window>({ mainWindow });
+	window.set<components::Window>({ mainWindow, true });
 
 	return true;
+}
+
+void Game::TerminateSimulation()
+{
+
+}
+
+void Game::HandleEvents()
+{
+	SDL_Event event;
+	while (SDL_PollEvent(&event))
+	{
+		switch (event.type)
+		{
+		case SDL_QUIT:
+			exitRequested = true;
+			break;
+		}
+	}
 }
 
 Game::Game() : core::Application()
@@ -61,12 +80,14 @@ void Game::Update()
 {
 	while (!exitRequested)
 	{
+		HandleEvents();
 		world.progress();
 	}
 }
 
 void Game::Shutdown()
 {
+	TerminateSimulation();
 	QuitSDL();
 }
 

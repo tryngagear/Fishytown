@@ -32,24 +32,6 @@ namespace core
 			u32 MaxSize() const { return N; }
 			bool Empty() const { return currentSize == 0; }
 
-			void PushBack(const T& value)
-			{
-				if (currentSize < N)
-				{
-					data[currentSize] = value;
-					currentSize++;
-				}
-			}
-
-			T PopBack()
-			{
-				T value = data[currentSize - 1];
-				if (currentSize > 0)
-					currentSize--;
-
-				return value;
-			}
-
 			void Clear() { currentSize = 0; }
 	};
 }
