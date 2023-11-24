@@ -4,6 +4,6 @@
         "conan": {}
     },
     "include": [
-        ".\\build\\Debug\\CMakePresets.json"
+        "C:\\Random Projects\\fishytown\\build\\Debug\\CMakePresets.json"
     ]
 }
