@@ -8,7 +8,7 @@
 namespace Settlement
 {
 	namespace Math {
-		/*****VEC TEMPLATE STRUCTS*****/
+	/*****VEC TEMPLATE STRUCTS*****/
 		template <typename T>
 		struct Vec2 {
 			T x, y;
@@ -34,11 +34,11 @@ namespace Settlement
 		using  Vec2i32	=	Vec2<s32>;
 		using  Vec2i64	=	Vec2<s64>;
 	/*****VEC2 FLOAT STRUCTS*****/
-		using  Vec2f	=	Vec2<f32>;
-		using  Vec2long	=	Vec2<f64>;
+		using  Vec2f32	=	Vec2<f32>;
+		using  Vec2f64	=	Vec2<f64>;
 	/*****VEC2 TYPEDEF VARIANTS*****/
-		using	Vec2i	=	Vec2s32;
-		using	Vec2f	=	Vecf32;
+		using	Vec2i	=	Vec2i32;
+		using	Vec2f	=	Vec2f32;
 	/*****VEC3 UNSIGNED INT STRUCTS*****/
 		using	Vec3u8	=	Vec3<u8>;
 		using	Vec3u16	=	Vec3<u16>;
@@ -53,8 +53,8 @@ namespace Settlement
 		using Vec3f32	=		Vec3<f32>;
 		using Vec3f64	=	Vec3<f64>;
 	/*****VEC3 TYPEDEF VARIANTS*****/
-		using	Vec3i 	=	Vec3s32;
-		using	Vec3f	=	Vecf32;
+		using	Vec3i 	=	Vec3i32;
+		using	Vec3f	=	Vec3f32;
 
 		using	position=	Vec3f;
 		using	rotation=	Vec3f;
@@ -77,11 +77,11 @@ namespace Settlement
 		using	Vec4f32	=	Vec4<f32>;
 		using	Vec4f64	=	Vec4<f64>;
 	/***VEC4 TYPEDEF VARIANTS*****/
-		using	Vec4i	=	Vec4s32;
-		using	Vec4f	=	Vecf32;
+		using	Vec4i	=	Vec4i32;
+		using	Vec4f	=	Vec4f32;
 
 		using RGBAi		=	Vec4u8;
-		using RGBAf		Vec4f;
+		using RGBAf		=	Vec4f;
 	/*****VEC2 FUNCTIONS*****/
 		template <typename T, typename Y>
 		inline Vec2<T> operator+(const Vec2<T>& a, const Vec2<Y>& b) { return Vec2<T>{ a.x + b.x, a.y + b.y }; }
@@ -95,15 +95,15 @@ namespace Settlement
 		inline Vec2<T> operator%(const Vec2<T>& a, const Vec2<Y>& b) { return Vec2<T>{ a.x% b.x, a.y% b.y }; }
 
 		template <typename T, typename Y>
-		inline Vec2<T> operator+(const Vec2<T>&a, const Y &b) { return Vec<T>{ a.x + b, a.y + b }; })
+		inline Vec2<T> operator+(const Vec2<T>&a, const Y &b) { return Vec<T>{ a.x + b, a.y + b }; }
 		template <typename T, typename Y>
-		inline Vec2<T> operator-(const Vec2<T>&a, const Y &b) { return Vec<T>{ a.x - b, a.y - b }; })
+		inline Vec2<T> operator-(const Vec2<T>&a, const Y &b) { return Vec<T>{ a.x - b, a.y - b }; }
 		template <typename T, typename Y>
-		inline Vec2<T> operator*(const Vec2<T>&a, const Y &b) { return Vec<T>{ a.x* b, a.y* b }; })
+		inline Vec2<T> operator*(const Vec2<T>&a, const Y &b) { return Vec<T>{ a.x* b, a.y* b }; }
 		template <typename T, typename Y>
-		inline Vec2<T> operator/(const Vec2<T>&a, const Y &b) { return Vec<T>{ a.x / b, a.y / b }; })
+		inline Vec2<T> operator/(const Vec2<T>&a, const Y &b) { return Vec<T>{ a.x / b, a.y / b }; }
 		template <typename T, typename Y>
-		inline Vec2<T> operator%(const Vec2<T>&a, const Y &b) { return Vec<T>{ a.x% b, a.y% b }; })
+		inline Vec2<T> operator%(const Vec2<T>&a, const Y &b) { return Vec<T>{ a.x% b, a.y% b }; }
 
 		template <typename T>
 		inline Vec2<T> normalize(const Vec2<T>& a) { return a / sqrtf(a.x * a.x + a.y * a.y); }
@@ -129,15 +129,15 @@ namespace Settlement
 		inline Vec3<T> operator%(const Vec3<T>& a, const Vec3<Y>& b) { return Vec3<T>{ a.x% b.x, a.y% b.y, a.z% b.z }; }
 
 		template <typename T, typename Y>
-		inline Vec3<T> operator+(const Vec<T>&a, const Y &b) { return Vec<T>{ a.x + b, a.y + b, a.z + b }; })
+		inline Vec3<T> operator+(const Vec3<T>&a, const Y &b) { return Vec<T>{ a.x + b, a.y + b, a.z + b }; }
 		template <typename T, typename Y>
-		inline Vec3<T> operator-(const Vec<T>&a, const Y &b) { return Vec<T>{ a.x - b, a.y - b, a.z - b }; })
+		inline Vec3<T> operator-(const Vec3<T>&a, const Y &b) { return Vec<T>{ a.x - b, a.y - b, a.z - b }; }
 		template <typename T, typename Y>
-		inline Vec3<T> operator*(const Vec<T>&a, const Y &b) { return Vec<T>{ a.x* b, a.y* b, a.z* b }; })
+		inline Vec3<T> operator*(const Vec3<T>&a, const Y &b) { return Vec<T>{ a.x* b, a.y* b, a.z* b }; }
 		template <typename T, typename Y>
-		inline Vec3<T> operator/(const Vec<T>&a, const Y &b) { return Vec<T>{ a.x / b, a.y / b, a.z / b }; })
+		inline Vec3<T> operator/(const Vec3<T>&a, const Y &b) { return Vec<T>{ a.x / b, a.y / b, a.z / b }; }
 		template <typename T, typename Y>
-		inline Vec3<T> operator%(const Vec<T>&a, const Y &b) { return Vec<T>{ a.x% b, a.y% b, a.z% b }; })
+		inline Vec3<T> operator%(const Vec3<T>&a, const Y &b) { return Vec<T>{ a.x% b, a.y% b, a.z% b }; }
 
 		template <typename T>
 		inline Vec3<T> normalize(const Vec3<T>& a) { return a / sqrtf(a.x * a.x + a.y * a.y + a.z * a.z); }
@@ -152,6 +152,9 @@ namespace Settlement
 		template <typename T, typename Y>
 		inline T angle(const Vec3<T>& a, const Vec3<Y>& b) { return acosf(dot(a, b) / (length(a) * length(b))); }
 
+		template <typename T>
+		inline Vec3<T> lerp(const Vec3<T>& a, const Vec3<T>& b, const int& start, const int& end,  const int& t) { return a + (b - a) * (t - start) / (end - start); }
+
 	/*****VEC4 FUNCTIONS*****/
 		template <typename T, typename Y>
 		inline Vec4<T> operator+(const Vec4<T>& a, const Vec4<Y>& b) { return Vec4<T>{ a.x + b.x, a.y + b.y, a.z + b.z, a.w + b.w }; }
@@ -165,23 +168,31 @@ namespace Settlement
 		inline Vec4<T> operator%(const Vec4<T>& a, const Vec4<Y>& b) { return Vec4<T>{ a.x% b.x, a.y% b.y, a.z% b.z, a.w% b.w }; }
 
 		template <typename T, typename Y>
-		inline Vec4<T> operator+(const Vec<T>&a, const Y &b) { return Vec<T>{ a.x + b, a.y + b, a.z + b, a.w + b }; })
+		inline Vec4<T> operator+(const Vec4<T>&a, const Y &b) { return Vec<T>{ a.x + b, a.y + b, a.z + b, a.w + b }; }
 		template <typename T, typename Y>
-		inline Vec4<T> operator-(const Vec<T>&a, const Y &b) { return Vec<T>{ a.x - b, a.y - b, a.z - b, a.w - b }; })
+		inline Vec4<T> operator-(const Vec4<T>&a, const Y &b) { return Vec<T>{ a.x - b, a.y - b, a.z - b, a.w - b }; }
 		template <typename T, typename Y>
-		inline Vec4<T> operator*(const Vec<T>&a, const Y &b) { return Vec<T>{ a.x* b, a.y* b, a.z* b, a.w* b }; })
+		inline Vec4<T> operator*(const Vec4<T>&a, const Y &b) { return Vec<T>{ a.x* b, a.y* b, a.z* b, a.w* b }; }
 		template <typename T, typename Y>
-		inline Vec4<T> operator/(const Vec<T>&a, const Y &b) { return Vec<T>{ a.x / b, a.y / b, a.z / b, a.w / b }; })
+		inline Vec4<T> operator/(const Vec4<T>&a, const Y &b) { return Vec<T>{ a.x / b, a.y / b, a.z / b, a.w / b }; }
 		template <typename T, typename Y>
-		inline Vec4<T> operator%(const Vec<T>&a, const Y &b) { return Vec<T>{ a.x% b, a.y% b, a.z% b, a.w% b }; })
+		inline Vec4<T> operator%(const Vec4<T>&a, const Y &b) { return Vec<T>{ a.x% b, a.y% b, a.z% b, a.w% b }; }
 
 		template <typename T>
 		inline Vec4<T> normalize(const Vec4<T>& a) { return a / sqrtf(a.x * a.x + a.y * a.y + a.z * a.z + a.w * a.w); }
 		template <typename T>
 		inline Vec4<T> cross(const Vec4<T>& a, const Vec4<T>& b) { return Vec4<T>{ a.y* b.z - a.z * b.y, a.z* b.x - a.x * b.z, a.x* b.y - a.y * b.z, 0 }; }
 		template <typename T, typename Y>
-		inline T dot(const Vec4<T>& a, const Vec4<Y>& b) { return a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w; }/
+		inline T dot(const Vec4<T>& a, const Vec4<Y>& b) { return a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w; }
+		template <typename T>
+		inline T length(const Vec4<T>& a) { return sqrtf(a.x * a.x + a.y * a.y + a.z * a.z + a.w * a.w); }
+		template <typename T, typename Y>
+		inline T distance(const Vec4<T>& a, const Vec4<Y>& b) { return length(a - b); }
+		template <typename T, typename Y>
+		inline T angle(const Vec4<T>& a, const Vec4<Y>& b) { return acosf(dot(a, b) / (length(a) * length(b))); }
 
+		template <typename T>
+		inline Vec4<T> lerp(const Vec4<T>& a, const Vec4<T>& b, const int& start, const int& end, const int& t) { return a + (b - a) * (t - start) / (end - start); }
 	}
 }
 #endif // !VEC_3_H

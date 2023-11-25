@@ -20,6 +20,7 @@ typedef float f32;
 typedef double f64;
 
 //Character types
+typedef unsigned char uchar;
 typedef char c8;
 typedef wchar_t c16;
 
