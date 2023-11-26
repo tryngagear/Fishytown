@@ -2,7 +2,9 @@
 #define SETTLEMENT_COMPONENTS_CORE_H
 
 #include "SDL2/SDL.h"
-#include "settlement_core/window.h"
+#include "flecs.h"
+
+#include "settlement/common.h"
 
 namespace settlement
 {
@@ -19,10 +21,21 @@ namespace settlement
 			SDL_Event event;
 		};
 
-		struct Window : public core::Window
+		struct WindowSettings
 		{
+			cstring title;
+			u32 width, height;
+		};
+
+		struct Window
+		{
+			SDL_Window* handle;
 			bool focused;
 		};
+
+		void RegisterWindowComponents(flecs::world& world);
+
+		flecs::entity CreateWindowEntity(flecs::world& world, cstring entityName, cstring title, u32 width, u32 height);
 	}
 }
 

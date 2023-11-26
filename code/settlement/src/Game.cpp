@@ -1,20 +1,17 @@
 #include "settlement/Game.h"
 #include "SDL2/SDL.h"
 
-#include "modules/core_module.h"
-#include "components/core_component.h"
+#include "modules/window_module.h"
+#include "components/window_component.h"
 
 using namespace settlement;
 
 bool Game::InitializeSimulation()
 {
-	world.import<modules::CoreModule>();
+	world.import<modules::WindowModule>();
 
 	// Create main window entity
-	auto window = world.entity("MainWindow");
-
-	window.add<components::MainWindow>();
-	window.set<components::Window>({ mainWindow, true });
+	auto window = components::CreateWindowEntity(world, "MainWindow", config.windowTitle, config.width, config.height);
 
 	return true;
 }
@@ -24,7 +21,7 @@ void Game::TerminateSimulation()
 
 }
 
-void Game::HandleEvents()
+void Game::PoolEvents()
 {
 	SDL_Event event;
 	while (SDL_PollEvent(&event))
@@ -40,7 +37,7 @@ void Game::HandleEvents()
 
 Game::Game() : core::Application()
 {
-	mainWindow = nullptr;
+
 }
 
 Game::~Game()
@@ -60,13 +57,6 @@ bool Game::Initialize(core::ApplicationConfig config)
 		return false;
 	}
 
-	// Create main window
-	mainWindow = SDL_CreateWindow(config.windowTitle, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, config.width, config.height, SDL_WINDOW_SHOWN);
-	if (!mainWindow) {
-		//TODO: Log error
-		return false;
-	}
-
 	// Initialize simulation
 	if (!InitializeSimulation()) {
 		//TODO: Log error
@@ -80,7 +70,7 @@ void Game::Update()
 {
 	while (!exitRequested)
 	{
-		HandleEvents();
+		PoolEvents();
 		world.progress();
 	}
 }
