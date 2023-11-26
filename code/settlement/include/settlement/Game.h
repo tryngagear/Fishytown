@@ -5,19 +5,28 @@
 #include "flecs.h"
 
 #include "settlement_core/Application.h"
-#include "settlement_core/window.h"
 
 namespace settlement
 {
+	// Forward declarations
+	namespace components
+	{
+		struct Window;
+	}
+
 	class Game : public core::Application
 	{
 		flecs::world world;
+		flecs::table windowTable;
 
 	protected:
+
 		bool InitializeSimulation();
 		void TerminateSimulation();
 
 		virtual void PoolEvents();
+
+		void HandleWindowEvent(SDL_Event& event);
 
 	public:
 		Game();

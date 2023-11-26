@@ -9,14 +9,24 @@ namespace settlement
 {
 	namespace systems
 	{
-		
-		void WindowOnAddSystem(flecs::entity e, const components::WindowSettings& settings, components::Window& window);
-
 		/*
 		* Window system
 		* Handles all window events
 		*/
-		void WindowSystem(flecs::entity e, components::Window& window);
+		void WindowUpdateSystem(flecs::entity e, components::Window& window);
+
+		/*
+		* Window event : OnAdd
+		* Ran when a window component is added
+		* Creates a window
+		*/
+		void WindowOnAddSystem(flecs::entity e, const components::WindowSettings& settings, components::Window& window);
+
+		/*
+		* Window event system
+		* Handles all window events
+		*/
+		void WindowOnEventSystem(flecs::iter& it, size_t event, components::Window& window);
 
 		/*
 		* Adds window systems to world
