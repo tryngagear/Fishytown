@@ -1,6 +1,8 @@
 #ifndef SETTLEMENT_COMPONENTS_RENDERING_H
 #define SETTLEMENT_COMPONENTS_RENDERING_H
 
+#include <settlement_core/types.h>
+
 namespace settlement
 {
 	namespace components
@@ -54,6 +56,11 @@ namespace settlement
 		* Holds the data needed for rendering a material
 		*/
 		struct Material
+		{
+			u32 shader_handle;
+		};
+
+		struct Texture
 		{
 
 		};

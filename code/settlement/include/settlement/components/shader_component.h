@@ -3,6 +3,8 @@
 
 #include "common.h"
 
+#include <string>
+
 namespace settlement
 {
 	namespace components
@@ -13,6 +15,7 @@ namespace settlement
 		* materials cannot have more than one shader
 		*/
 		struct Shader{
+			std::string name;
 			cstring vertex_shader;
 			cstring geometry_shader;
 			cstring fragment_shader;
@@ -23,6 +26,7 @@ namespace settlement
 		*	Contains a compute shader	
 		*/
 		struct ComputeShader{
+			std::string name;
 			cstring compute_shader;
 		};
 	}
