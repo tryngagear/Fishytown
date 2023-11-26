@@ -36,7 +36,7 @@ namespace core
 		bool InitSDL(u32 flags);
 		void QuitSDL();
 
-		virtual void HandleEvents() = 0;
+		virtual void PoolEvents() = 0;
 
 	public:
 		Application();

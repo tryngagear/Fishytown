@@ -11,14 +11,13 @@ namespace settlement
 {
 	class Game : public core::Application
 	{
-		SDL_Window* mainWindow; // Handle to the main window
 		flecs::world world;
 
 	protected:
 		bool InitializeSimulation();
 		void TerminateSimulation();
 
-		virtual void HandleEvents();
+		virtual void PoolEvents();
 
 	public:
 		Game();

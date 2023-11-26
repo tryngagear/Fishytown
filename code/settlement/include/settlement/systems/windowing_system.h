@@ -3,26 +3,30 @@
 
 #include "flecs.h"
 
-#include "components/core_component.h"
+#include "components/window_component.h"
 
 namespace settlement
 {
 	namespace systems
 	{
+		
+		void WindowOnAddSystem(flecs::entity e, const components::WindowSettings& settings, components::Window& window);
+
 		/*
 		* Window system
 		* Handles all window events
 		*/
 		void WindowSystem(flecs::entity e, components::Window& window);
 
+		/*
+		* Adds window systems to world
+		*/
+		void RegisterWindowSystems(flecs::world& world);
 
-		// Helper functions
-		inline void AddWindowSystem(flecs::world& world)
-		{
-			world.system<components::Window>("WindowSystem")
-				.each(WindowSystem);
-		}
-
+		/*
+		* Adds window events to world
+		*/
+		void RegisterWindowEvents(flecs::world& world);
 	}
 }
 
