@@ -9,7 +9,7 @@ project (settlement_core)
 find_package(SDL2 CONFIG REQUIRED)
 
 # Add source to this project's executable.
-add_library (${PROJECT_NAME} STATIC "include/settlement_core/window.h" "src/window.cpp" "include/settlement_core/Application.h" "src/Application.cpp" "include/settlement_core/types.h" "include/settlement_core/logger.h" "include/settlement_core/Array.h")
+add_library (${PROJECT_NAME} STATIC "include/settlement_core/window.h" "src/window.cpp" "include/settlement_core/Application.h" "src/Application.cpp" "include/settlement_core/types.h" "include/settlement_core/logger.h" "include/settlement_core/Array.h" "include/settlement_core/Math/constants.h" "include/settlement_core/math/Vec.hpp")
 
 
 #Add include folder to project

@@ -21,6 +21,20 @@ namespace settlement
 		*/
 		struct Renderable{};
 
+		/*
+		* DrawObject component
+		* Holds the data needed for rendering
+		* An entity can have multiple of these
+		*/
+		struct DrawObject
+		{
+
+		};
+
+		/*
+		* Mesh component
+		* Holds the data needed for rendering a mesh
+		*/
 		struct Mesh
 		{
 
@@ -31,6 +45,15 @@ namespace settlement
 		* Used for meshes that do not change
 		*/
 		struct StaticMesh : public Mesh
+		{
+
+		};
+
+		/*
+		* Material component
+		* Holds the data needed for rendering a material
+		*/
+		struct Material
 		{
 
 		};
