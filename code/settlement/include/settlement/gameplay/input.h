@@ -40,6 +40,11 @@ namespace settlement
         * meanwhile an action is the game abstraction of the input.
         */
         struct Action {};
+
+        /*
+        * Component for action singleton.
+        */
+        struct ActionSingleton {};
     }
 
     namespace systems
