@@ -44,6 +44,10 @@ namespace settlement
 
     namespace systems
     {
+        /*
+        * Input system
+        * Handles SDL2 input events
+        */
         void InputOnEventSystem(flecs::iter& it, size_t event);
     }
 

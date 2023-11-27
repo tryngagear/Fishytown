@@ -16,7 +16,6 @@ namespace settlement
 		*/
 		struct MainWindow {};
 
-
 		/*
 		* Contains initial window settings
 		* This component is only used during initialization
@@ -26,7 +25,6 @@ namespace settlement
 			cstring title;
 			u32 width, height;
 		};
-
 
 		/*
 		* This component is used to store window state
@@ -50,13 +48,13 @@ namespace settlement
 		/*
 		* Window event : OnAdd
 		* Ran when a window component is added
-		* Creates a window
+		* It creates a new SDL2 window for the entity
 		*/
 		void WindowOnAddSystem(flecs::entity e, const components::WindowSettings& settings, components::Window& window);
 
 		/*
 		* Window event system
-		* Handles all window events
+		* Handles SDL2 window events
 		*/
 		void WindowOnEventSystem(flecs::iter& it, size_t event, components::Window& window);
 	}
@@ -80,7 +78,6 @@ namespace settlement
 	* @param height The height of the window
 	*/
 	flecs::entity CreateWindowEntity(flecs::world& world, cstring entityName, cstring title, u32 width, u32 height);
-	
 }
 
 #endif // SETTLEMENT_GAMEPLAY_WINDOW_H
