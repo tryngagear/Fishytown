@@ -34,7 +34,7 @@ void systems::WindowOnEventSystem(flecs::iter& it, size_t i, components::Window&
 	auto eventType = it.event().name();
 	if (eventType == events::OnWindowResize::Name())
 	{
-		auto resizeEvent = static_cast<events::OnWindowResize*>(event);
+		//auto resizeEvent = static_cast<events::OnWindowResize*>(event);
 	}
 }
 

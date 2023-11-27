@@ -8,12 +8,6 @@
 
 namespace settlement
 {
-	// Forward declarations
-	namespace components
-	{
-		struct Window;
-	}
-
 	class Game : public core::Application
 	{
 		flecs::world world;
