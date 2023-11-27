@@ -2,7 +2,7 @@
 #include "SDL2/SDL.h"
 
 #include "modules/window_module.h"
-#include "components/window_component.h"
+#include "gameplay/window.h"
 
 using namespace settlement;
 
@@ -11,16 +11,8 @@ bool Game::InitializeSimulation()
 	world.import<modules::WindowModule>();
 
 	// Create main window entity
-	auto window = components::CreateWindowEntity(world, "MainWindow", config.windowTitle, config.width, config.height);	
+	auto window = CreateWindowEntity(world, "MainWindow", config.windowTitle, config.width, config.height);	
 	window.add<components::MainWindow>();
-
-	// Create window table
-	//auto it = world.query<components::Window>();
-
-	// auto table = ecs_get_table(world.c_ptr(), flecs::type_id<components::Window>());
-	// this->windowTable = flecs::table(this->world, table);
-
-	auto win2 = components::CreateWindowEntity(world, "bb", "aa", 700, 600);
 
 	this->windowTable = window.table();
 

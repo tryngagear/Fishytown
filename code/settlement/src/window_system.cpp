@@ -1,4 +1,4 @@
-#include "systems/windowing_system.h"
+#include "gameplay/window.h"
 #include "SDL2/SDL.h"
 
 using namespace settlement;
@@ -38,20 +38,11 @@ void systems::WindowOnEventSystem(flecs::iter& it, size_t i, components::Window&
 	}
 }
 
-void systems::RegisterWindowSystems(flecs::world& world)
+flecs::entity settlement::CreateWindowEntity(flecs::world& world, cstring entityName, cstring title, u32 width, u32 height)
 {
-	world.system<components::Window>()
-		.kind(flecs::OnUpdate)
-		.each(systems::WindowUpdateSystem);
-}
+    auto win = world.entity(entityName);
+    win.set<components::WindowSettings>({ title, width, height });
+    win.add<components::Window>();
 
-void systems::RegisterWindowEvents(flecs::world &world)
-{
-	world.observer<components::WindowSettings, components::Window>("OnWindowAdd")
-		.event(flecs::OnAdd)
-		.each(systems::WindowOnAddSystem);
-	
-	world.observer<components::Window>("OnWindowEvent")
-		.event<events::OnWindowResize>()
-		.each(systems::WindowOnEventSystem);
+    return win;
 }
