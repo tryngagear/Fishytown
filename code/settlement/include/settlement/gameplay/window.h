@@ -70,7 +70,7 @@ namespace settlement
 	}
 
 	/*
-	* Creates a new window entity along it's associated window.
+	* Creates a window entity.
 	* @param world The world to create the entity in
 	* @param entityName The name of the entity
 	* @param title The title of the window

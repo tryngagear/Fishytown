@@ -5,9 +5,16 @@
 
 namespace core
 {
-	namespace Logger
+	template<typename... Args>
+	void LogDebug(const char* fmt, Args... args)
 	{
+		SDL_LogDebug(SDL_LOG_CATEGORY_APPLICATION, fmt, args...);
+	}
 
+	template<typename... Args>
+	void LogError(const char* fmt, Args... args)
+	{
+		SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, fmt, args...);
 	}
 }
 

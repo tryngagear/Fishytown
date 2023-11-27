@@ -14,6 +14,11 @@ namespace settlement
     {
         u32 windowId;
     };
+
+    struct InputEvent : public Event
+    {
+        
+    };
 }
 
 #endif // SETTLEMENT_EVENT_H

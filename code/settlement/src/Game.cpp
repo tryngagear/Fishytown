@@ -14,6 +14,8 @@ bool Game::InitializeSimulation()
 	auto window = CreateWindowEntity(world, "MainWindow", config.windowTitle, config.width, config.height);	
 	window.add<components::MainWindow>();
 
+	core::LogDebug("Main Window created!");
+
 	this->windowTable = window.table();
 
 	return true;
@@ -86,13 +88,13 @@ bool Game::Initialize(core::ApplicationConfig config)
 
 	// Init SDL2
 	if (!InitSDL(SDL_INIT_EVERYTHING)) {
-		//TODO: Log error
+		core::LogError("Failed to initialize SDL2");
 		return false;
 	}
 
 	// Initialize simulation
 	if (!InitializeSimulation()) {
-		//TODO: Log error
+		core::LogError("Failed to initialize simulation");
 		return false;
 	}
 
