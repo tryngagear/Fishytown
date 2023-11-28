@@ -2,7 +2,7 @@
 #include "SDL2/SDL.h"
 
 #include "modules/window_module.h"
-#include "gameplay/window.h"
+#include "ecs/window.h"
 
 using namespace settlement;
 

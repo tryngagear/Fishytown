@@ -1,4 +1,4 @@
-#include "gameplay/window.h"
+#include "ecs/window.h"
 #include "SDL2/SDL.h"
 
 using namespace settlement;

@@ -1,5 +1,5 @@
-#ifndef SETTLEMENT_GAMEPLAY_INPUT_H
-#define SETTLEMENT_GAMEPLAY_INPUT_H
+#ifndef SETTLEMENT_ECS_INPUT_H
+#define SETTLEMENT_ECS_INPUT_H
 
 #include "common.h"
 
@@ -62,4 +62,4 @@ namespace settlement
     }
 }
 
-#endif // !SETTLEMENT_GAMEPLAY_INPUT_H
+#endif // !SETTLEMENT_ECS_INPUT_H

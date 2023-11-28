@@ -1,4 +1,4 @@
-#include "gameplay/input.h"
+#include "ecs/input.h"
 
 using namespace settlement;
 

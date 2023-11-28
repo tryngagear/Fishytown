@@ -1,5 +1,5 @@
-#ifndef SETTLEMENT_GAMEPLAY_WINDOW_H
-#define SETTLEMENT_GAMEPLAY_WINDOW_H
+#ifndef SETTLEMENT_ECS_WINDOW_H
+#define SETTLEMENT_ECS_WINDOW_H
 
 #include "SDL2/SDL.h"
 #include "flecs.h"
@@ -80,4 +80,4 @@ namespace settlement
 	flecs::entity CreateWindowEntity(flecs::world& world, cstring entityName, cstring title, u32 width, u32 height);
 }
 
-#endif // SETTLEMENT_GAMEPLAY_WINDOW_H
+#endif // SETTLEMENT_ECS_WINDOW_H
