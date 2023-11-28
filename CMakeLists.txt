@@ -18,3 +18,6 @@ add_subdirectory ("code/settlement_core")
 add_subdirectory ("code/settlement") 
 add_subdirectory ("code/game") # Game code
 
+# Tests
+add_subdirectory ("code/tests/input_test")
+
