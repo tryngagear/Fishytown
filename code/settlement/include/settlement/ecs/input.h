@@ -1,7 +1,7 @@
 #ifndef SETTLEMENT_ECS_INPUT_H
 #define SETTLEMENT_ECS_INPUT_H
 
-#include "common.h"
+#include "settlement/common.h"
 
 #include "flecs.h"
 
