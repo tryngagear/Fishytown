@@ -6,7 +6,9 @@
 
 namespace core
 {
-    HWND window_gethandle(SDL_Window* window);
+    typedef HWND WindowHandle;
+
+    WindowHandle window_gethandle(SDL_Window* window);
 }
 
 #endif // CORE_WINDOW_H
