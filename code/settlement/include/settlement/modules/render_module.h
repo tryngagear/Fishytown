@@ -13,9 +13,9 @@ namespace settlement
 		* Rendering module
 		* Module with all the components and systems related to rendering
 		*/
-		struct RenderingModule
+		struct RenderModule
 		{
-			RenderingModule(flecs::world& world);
+			RenderModule(flecs::world& world);
 		};
 	}
 }
