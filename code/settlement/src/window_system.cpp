@@ -9,7 +9,7 @@ void systems::WindowUpdateSystem(flecs::entity e, components::Window& window)
 	
 }
 
-void systems::WindowOnAddSystem(flecs::entity e, const components::WindowSettings& settings, components::Window& window)
+void systems::WindowOnAddSystem(flecs::entity e, components::WindowSettings& settings, components::Window& window)
 {
 	// Create window
 	window.handle = SDL_CreateWindow(
@@ -23,6 +23,9 @@ void systems::WindowOnAddSystem(flecs::entity e, const components::WindowSetting
 
 	window.focused = true;
 	window.windownId = SDL_GetWindowID(window.handle);
+
+	//delete settings component	
+	e.remove<components::WindowSettings>();
 }
 
 void systems::WindowOnEventSystem(flecs::iter& it, size_t i, components::Window& window)

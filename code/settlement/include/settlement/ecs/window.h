@@ -50,7 +50,7 @@ namespace settlement
 		* Ran when a window component is added
 		* It creates a new SDL2 window for the entity
 		*/
-		void WindowOnAddSystem(flecs::entity e, const components::WindowSettings& settings, components::Window& window);
+		void WindowOnAddSystem(flecs::entity e, components::WindowSettings& settings, components::Window& window);
 
 		/*
 		* Window event system
