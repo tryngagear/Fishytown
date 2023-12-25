@@ -2,6 +2,7 @@
 #include "SDL2/SDL.h"
 
 #include "modules/window_module.h"
+#include "modules/render_module.h"
 #include "ecs/window.h"
 
 using namespace settlement;
@@ -9,6 +10,7 @@ using namespace settlement;
 bool Game::InitializeSimulation()
 {
 	world.import<modules::WindowModule>();
+	world.import<modules::RenderModule>();
 
 	// Create main window entity
 	auto window = CreateWindowEntity(world, "MainWindow", config.windowTitle, config.width, config.height);	
@@ -17,6 +19,9 @@ bool Game::InitializeSimulation()
 	core::LogDebug("Main Window created!");
 
 	this->windowTable = window.table();
+
+	//  Initialize rendering
+
 
 	return true;
 }
