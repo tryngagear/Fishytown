@@ -17,16 +17,6 @@ namespace settlement
 		struct MainWindow {};
 
 		/*
-		* Contains initial window settings
-		* This component is only used during initialization
-		*/
-		struct WindowSettings
-		{
-			cstring title;
-			u32 width, height;
-		};
-
-		/*
 		* This component is used to store window state
 		*/
 		struct Window
@@ -46,13 +36,6 @@ namespace settlement
 		void WindowUpdateSystem(flecs::entity e, components::Window& window);
 
 		/*
-		* Window event : OnAdd
-		* Ran when a window component is added
-		* It creates a new SDL2 window for the entity
-		*/
-		void WindowOnAddSystem(flecs::entity e, components::WindowSettings& settings, components::Window& window);
-
-		/*
 		* Window event system
 		* Handles SDL2 window events
 		*/
@@ -70,6 +53,17 @@ namespace settlement
 	}
 
 	/*
+	* Contains initial window settings
+	* This component is only used during initialization
+	*/
+	struct WindowSettings
+	{
+		cstring title;
+		u32 width, height;
+		Uint32 flags;
+	};
+
+	/*
 	* Creates a window entity.
 	* @param world The world to create the entity in
 	* @param entityName The name of the entity
@@ -77,7 +71,8 @@ namespace settlement
 	* @param width The width of the window
 	* @param height The height of the window
 	*/
-	flecs::entity CreateWindowEntity(flecs::world& world, cstring entityName, cstring title, u32 width, u32 height);
+	flecs::entity CreateWindowEntity(flecs::world& world, cstring entityName, WindowSettings& settings);
+	void SetMainWindow(flecs::entity& e);
 }
 
 #endif // SETTLEMENT_ECS_WINDOW_H

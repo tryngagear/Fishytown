@@ -4,6 +4,7 @@
 #include "modules/window_module.h"
 #include "modules/render_module.h"
 #include "ecs/window.h"
+#include "ecs/render.h"
 
 using namespace settlement;
 
@@ -13,15 +14,24 @@ bool Game::InitializeSimulation()
 	world.import<modules::RenderModule>();
 
 	// Create main window entity
-	auto window = CreateWindowEntity(world, "MainWindow", config.windowTitle, config.width, config.height);	
-	window.add<components::MainWindow>();
+	auto windowSettings = WindowSettings {
+		config.windowTitle,
+		config.width,
+		config.height,
+		SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE
+	};
+
+	auto window = CreateWindowEntity(world, "MainWindow", windowSettings);	
+	SetMainWindow(window);
 
 	core::LogDebug("Main Window created!");
 
 	this->windowTable = window.table();
 
 	//  Initialize rendering
+	auto renderer = CreateRendererEntity(world, "MainRenderer", window);
 
+	core::LogDebug("Main Renderer created!");
 
 	return true;
 }

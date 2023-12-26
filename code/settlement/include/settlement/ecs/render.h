@@ -1,7 +1,10 @@
 #ifndef SETTLEMENT_ECS_RENDER_H
 #define SETTLEMENT_ECS_RENDER_H
 
+#include "settlement/common.h"
+
 #include "bgfx/bgfx.h"
+#include "flecs.h"
 
 #include "settlement/common.h"
 #include "settlement_core/window.h"
@@ -39,6 +42,8 @@ namespace settlement
     {
 
     }
+
+    flecs::entity CreateRendererEntity(flecs::world& world, cstring entityName, flecs::entity windowEntity);
 }
 
 #endif // SETTLEMENT_ECS_RENDER_H
