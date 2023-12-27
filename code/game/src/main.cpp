@@ -19,7 +19,9 @@ int main(int argc, char* argv[])
 	config.windowTitle = GAME_NAME;
 	config.width = 800;
 	config.height = 600;
-
+	config.glMajorVersion = 3;
+	config.glMinorVersion = 3;
+	
 	if (game->Initialize(config))
 	{
 		game->Update();
@@ -27,5 +29,5 @@ int main(int argc, char* argv[])
 	}
 
 	return game->GetExitCode();
-	return 0;
+	
 }

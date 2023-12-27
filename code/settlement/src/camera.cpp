@@ -3,7 +3,7 @@
 #include "modules/camera_module.h"
 
 #include "modules/physics_module.h"
-
+#include "headers/phases.h"
 using namespace settlement;
 
 void components::RegisterCameraComponents(flecs::world& world)
@@ -31,7 +31,7 @@ void systems::CameraSystem(flecs::entity e, components::Camera& camera)
 void systems::RegisterCameraSystems(flecs::world& world)
 {
 	world.system<components::Camera>()
-		.kind(TransformPhase)
+		.kind<TransformPhase>()
 		.each(systems::CameraSystem);
 }
 

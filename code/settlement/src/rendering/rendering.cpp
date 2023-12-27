@@ -39,7 +39,35 @@ flecs::entity components::CreateDrawObjectEntity(flecs::world& world, cstring en
 
 void systems::RendererOnAddSystem(flecs::entity e)
 {
-	
+	if (SDL_GL_SetSwapInterval(1) < 0)
+	{
+		auto error = SDL_GetError();
+		//TODO: Log error
+		//return false;
+	}
+	glMatrixMode(GL_PROJECTION); //TODO: Render Config
+	glLoadIdentity();
+	if (glGetError() != GL_NO_ERROR)
+	{
+		//TODO: Log error
+		//return false;
+	}
+	glMatrixMode(GL_MODELVIEW);
+	glLoadIdentity();
+
+	if (glGetError() != GL_NO_ERROR)
+	{
+		//TODO:: Log error
+		//return false;
+	}
+
+	//Initialize clear color
+	glClearColor(0.f, 0.f, 0.f, 1.f);
+	if (glGetError() != GL_NO_ERROR)
+	{
+		//TODO: Log error
+		//return false;
+	}
 }
 
 void systems::RenderingSystem(flecs::entity& e, components::Renderer& renderer) {
@@ -85,18 +113,18 @@ void systems::DrawObject(flecs::iter& it)
 void systems::RegisterRenderingSystems(flecs::world& world)
 {
 	world.system<components::Renderer>()
-		.kind(TransformPhase)
+		.kind<TransformPhase>()
 		.each(systems::RenderingSystem);
 	world.system<components::Renderable>() //TODO: sort by material, defer and batch render, other genral optimizations
-		.kind(RenderPhase)
+		.kind<RenderPhase>()
 		.iter(systems::DrawObject);
 }
 
 void systems::RegisterRenderingEvents(flecs::world& world)
 {
-	world.observer<components::Renderer>()
-		.event(flecs::OnAdd)
-		.each(systems::RendererOnAddSystem);
+	//world.observer<components::Renderer>()
+		//.event(flecs::OnAdd)
+		//.each(systems::RendererOnAddSystem);
 }
 
 /*
@@ -111,7 +139,7 @@ modules::RenderingModule::RenderingModule(flecs::world& world)
 	world.import<modules::PhasesModule>();
 	world.import<modules::CameraModule>();
 	world.import<modules::ModelModule>();
-	//world.import<modules::MaterialModule>();
+	world.import<modules::MaterialModule>();
 	world.import<modules::WindowModule>();
 
 	world.module<modules::RenderingModule>();

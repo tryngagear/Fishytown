@@ -11,7 +11,7 @@ namespace settlement
 	namespace systems
 	{
 		void MeshOnSetSystem(flecs::entity e, components::Mesh& mesh);
-		void ModelSystem(flecs::world& world);
+		void ModelSystem(flecs::entity e, components::Mesh& mesh);
 		void RegisterModelSystem(flecs::world& world);
 		void RegisterModelEvents(flecs::world& world);
 

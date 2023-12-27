@@ -19,35 +19,7 @@ bool Application::InitSDL(u32 flags)
 
 bool Application::InitOpenGL()
 {
-	if (SDL_GL_SetSwapInterval(1) < 0)
-	{
-		auto error = SDL_GetError();
-		//TODO: Log error
-		return false;
-	}
-	glMatrixMode(GL_PROJECTION); //TODO: Render Config
-	glLoadIdentity();
-	if (glGetError() != GL_NO_ERROR)
-	{
-		//TODO: Log error
-		return false;
-	}
-	glMatrixMode(GL_MODELVIEW);
-	glLoadIdentity();
-
-	if (glGetError() != GL_NO_ERROR)
-	{
-		//TODO:: Log error
-		return false;
-	}
-
-	//Initialize clear color
-	glClearColor(0.f, 0.f, 0.f, 1.f);
-	if (glGetError() != GL_NO_ERROR)
-	{
-		//TODO: Log error
-		return false;
-	}
+	// Initialize OpenGL
 	return true;
 }
 

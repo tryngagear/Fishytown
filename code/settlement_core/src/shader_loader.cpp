@@ -1,6 +1,7 @@
-#include "shader_loader.h"
+#include "AssetLoading/shader_loader.h"
 
 #define STB_IMAGE_IMPLEMENTATION
+#include "third_party/stb_image.h"
 
 cstring load_shader(const cstring t_shader_path) //!TEMP!
 {

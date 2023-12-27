@@ -27,7 +27,7 @@ void systems::WindowSystem(flecs::entity e, components::Window& window)
 void systems::RegisterWindowSystems(flecs::world& world)
 {
 	world.system<components::Window>()
-		.kind(settlement::ScreenUpdate)
+		.kind<settlement::ScreenUpdate>()
 		.each(systems::WindowSystem);
 }
 

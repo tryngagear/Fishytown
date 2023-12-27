@@ -2,17 +2,24 @@
 
 using namespace settlement;
 
+void systems::RegisterPhaseKind(flecs::world& world)
+{
+	world.component<TransformPhase>();
+	world.component<RenderPhase>();
+	world.component<ScreenUpdate>();
+}
+
 void systems::RegisterPhaseSystems(flecs::world& world)
 {
-	TransformPhase = world.entity()
+	world.entity<TransformPhase>()
 		.add(flecs::Phase)
-		.depends_on(flecs::OnUpdate);
-	RenderPhase = world.entity()
+		.add(flecs::DependsOn, flecs::OnUpdate);
+	world.entity<RenderPhase>()
 		.add(flecs::Phase)
-		.depends_on(TransformPhase);
-	ScreenUpdate = world.entity()
+		.add(flecs::DependsOn, world.entity<TransformPhase>());
+	world.entity<ScreenUpdate>()
 		.add(flecs::Phase)
-		.depends_on(RenderPhase);
+		.add(flecs::DependsOn, world.entity<RenderPhase>());
 }
 
 modules::PhasesModule::PhasesModule(flecs::world& world)

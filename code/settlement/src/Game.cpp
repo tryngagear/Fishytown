@@ -34,7 +34,7 @@ bool Game::InitializeSimulation()
 		.set<components::Position>({ {0.0f, 0.0f, -5.0f} })
 		.add<components::Renderable>();
 	auto drawObject = components::CreateDrawObjectEntity(world, "TestDrawObject", material, entity);
-	
+
 	return true;
 }
 
@@ -69,10 +69,12 @@ Game::~Game()
 
 bool Game::Initialize(core::ApplicationConfig config)
 {
+	printf("Initializing game\n");
 	if (!Application::Initialize(config)) {
+		printf("Error initializing application\n");
 		return false;
 	}
-
+	
 	// Init SDL2
 	if (!InitSDL(SDL_INIT_EVERYTHING)) {
 		//TODO: Log error
@@ -80,16 +82,18 @@ bool Game::Initialize(core::ApplicationConfig config)
 	}
 	// Init OpenGL
 	if (!InitOpenGL()) {
-			//TODO: Log error
-			return false;
+		//TODO: Log error
+		printf("Error initializing OpenGL\n");
+		return false;
 	}
 	
 	// Initialize simulation
 	if (!InitializeSimulation()) {
 		//TODO: Log error
+		printf("Error initializing simulation\n");
 		return false;
 	}
-
+	
 	return true;
 }
 

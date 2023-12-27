@@ -60,7 +60,7 @@ void systems::MeshOnSetSystem(flecs::entity e, components::Mesh& mesh) {
 	components::MeshInit(mesh);
 }
 
-void systems::ModelSystem(flecs::world& world) {
+void systems::ModelSystem(flecs::entity e, components::Mesh& mesh) {
 
 }
 
