@@ -1,18 +1,40 @@
 #include "settlement/Game.h"
 #include "SDL2/SDL.h"
+#include <iostream>
 
 #include "modules/window_module.h"
 #include "components/window_component.h"
+
+#include "modules/rendering_module.h"
+#include "components/rendering/rendering_component.h"
+
+#include "components/physics_component.h"
 
 using namespace settlement;
 
 bool Game::InitializeSimulation()
 {
-	world.import<modules::WindowModule>();
+	world.import<modules::RenderingModule>();
 
-	// Create main window entity
+	//Create main window entity
 	auto window = components::CreateWindowEntity(world, "MainWindow", config.windowTitle, config.width, config.height);
-
+	// Create main renderer entity
+	auto renderer = components::CreateRenderEntity(world, "Renderer", window);
+	
+	glEnable(GL_DEPTH_TEST);
+	//Test scene
+	components::MaterialData materialData{
+		"assets/gcos.jpg",
+		"assets/shaders/basic_vert.glsl",
+		"assets/shaders/basic_frag.glsl"
+	};
+	auto material = components::CreateMaterialEntity(world, "TestMat", materialData);
+	renderer.add<components::MaterialRef>(material);
+	auto entity = world.entity("TestEntity")
+		.set<components::Position>({ {0.0f, 0.0f, -5.0f} })
+		.add<components::Renderable>();
+	auto drawObject = components::CreateDrawObjectEntity(world, "TestDrawObject", material, entity);
+	
 	return true;
 }
 
@@ -56,7 +78,12 @@ bool Game::Initialize(core::ApplicationConfig config)
 		//TODO: Log error
 		return false;
 	}
-
+	// Init OpenGL
+	if (!InitOpenGL()) {
+			//TODO: Log error
+			return false;
+	}
+	
 	// Initialize simulation
 	if (!InitializeSimulation()) {
 		//TODO: Log error

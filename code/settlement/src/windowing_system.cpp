@@ -1,3 +1,4 @@
+#include "headers/phases.h"
 #include "systems/windowing_system.h"
 #include "SDL2/SDL.h"
 
@@ -14,17 +15,19 @@ void systems::WindowOnAddSystem(flecs::entity e, const components::WindowSetting
 		settings.height,
 		SDL_WINDOW_SHOWN
 	);
+	window.context = SDL_GL_CreateContext(window.handle);
+	glViewport(0, 0, settings.width, settings.height);
 }
 
 void systems::WindowSystem(flecs::entity e, components::Window& window)
 {
-	
+	SDL_GL_SwapWindow(window.handle);
 }
 
 void systems::RegisterWindowSystems(flecs::world& world)
 {
 	world.system<components::Window>()
-		.kind(flecs::OnUpdate)
+		.kind(settlement::ScreenUpdate)
 		.each(systems::WindowSystem);
 }
 

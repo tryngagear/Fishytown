@@ -31,6 +31,7 @@ namespace settlement
 		{
 			SDL_Window* handle;
 			bool focused;
+			void* context;
 		};
 
 		void RegisterWindowComponents(flecs::world& world);

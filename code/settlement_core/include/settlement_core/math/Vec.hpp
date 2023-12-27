@@ -5,9 +5,11 @@
 
 #include "settlement_core/types.h"
 
-namespace Settlement
+#define VEC3F_ZERO settlement::math::Vec3f{0.0f, 0.0f, 0.0f}
+
+namespace settlement
 {
-	namespace Math {
+	namespace math {
 	/*****VEC TEMPLATE STRUCTS*****/
 		template <typename T>
 		struct Vec2 {
@@ -61,7 +63,7 @@ namespace Settlement
 		using	scale	=	Vec3f;
 
 		using	RGBi 	=	Vec3u8;
-		using  RGBf		=	Vec3f;
+		using	RGBf	=	Vec3f;
 
 	/*****VEC4 UNSIGNED INT STRUCTS*****/
 		using	Vec4u8	=	Vec4<u8>;
@@ -117,6 +119,9 @@ namespace Settlement
 		inline T angle(const Vec2<T>& a, const Vec2<Y>& b) { return acosf(dot(a, b) / (length(a) * length(b))); }
 
 	/*****VEC3 FUNCTIONS*****/
+		template <typename T>
+		Vec3<T> Vec3Create(const T& a,const T& b,const T& c) { return Vec3<T>{ a, b, c }; }
+
 		template <typename T, typename Y>
 		inline Vec3<T> operator+(const Vec3<T>& a, const Vec3<Y>& b) { return Vec3<T>{ a.x + b.x, a.y + b.y, a.z + b.z }; }
 		template <typename T, typename Y>
@@ -129,15 +134,15 @@ namespace Settlement
 		inline Vec3<T> operator%(const Vec3<T>& a, const Vec3<Y>& b) { return Vec3<T>{ a.x% b.x, a.y% b.y, a.z% b.z }; }
 
 		template <typename T, typename Y>
-		inline Vec3<T> operator+(const Vec3<T>&a, const Y &b) { return Vec<T>{ a.x + b, a.y + b, a.z + b }; }
+		inline Vec3<T> operator+(const Vec3<T>&a, const Y &b) { return Vec3<T>{ a.x + b, a.y + b, a.z + b }; }
 		template <typename T, typename Y>
-		inline Vec3<T> operator-(const Vec3<T>&a, const Y &b) { return Vec<T>{ a.x - b, a.y - b, a.z - b }; }
+		inline Vec3<T> operator-(const Vec3<T>&a, const Y &b) { return Vec3<T>{ a.x - b, a.y - b, a.z - b }; }
 		template <typename T, typename Y>
-		inline Vec3<T> operator*(const Vec3<T>&a, const Y &b) { return Vec<T>{ a.x* b, a.y* b, a.z* b }; }
+		inline Vec3<T> operator*(const Vec3<T>&a, const Y &b) { return Vec3<T>{ a.x* b, a.y* b, a.z* b }; }
 		template <typename T, typename Y>
-		inline Vec3<T> operator/(const Vec3<T>&a, const Y &b) { return Vec<T>{ a.x / b, a.y / b, a.z / b }; }
+		inline Vec3<T> operator/(const Vec3<T>&a, const Y &b) { return Vec3<T>{ a.x / b, a.y / b, a.z / b }; }
 		template <typename T, typename Y>
-		inline Vec3<T> operator%(const Vec3<T>&a, const Y &b) { return Vec<T>{ a.x% b, a.y% b, a.z% b }; }
+		inline Vec3<T> operator%(const Vec3<T>&a, const Y &b) { return Vec3<T>{ a.x% b, a.y% b, a.z% b }; }
 
 		template <typename T>
 		inline Vec3<T> normalize(const Vec3<T>& a) { return a / sqrtf(a.x * a.x + a.y * a.y + a.z * a.z); }
