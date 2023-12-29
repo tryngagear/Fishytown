@@ -24,10 +24,10 @@ bool Game::InitializeSimulation()
 	glEnable(GL_DEPTH_TEST);
 	//Test scene
 	components::MaterialData materialData{
-		"assets/gcos.jpg",
-		"assets/shaders/basic_vert.glsl",
-		"assets/shaders/basic_frag.glsl"
-	};
+		"C:\\Random Projects\\fishytown\\code\\settlement\\assets\\gcos.jpg",
+		"C:\\Random Projects\\fishytown\\code\\settlement\\assets\\shaders\\basic_vert.glsl",
+		"C:\\Random Projects\\fishytown\\code\\settlement\\assets\\shaders\\basic_frag.glsl"
+	}; //absolute path for testing
 	auto material = components::CreateMaterialEntity(world, "TestMat", materialData);
 	renderer.add<components::MaterialRef>(material);
 	auto entity = world.entity("TestEntity")

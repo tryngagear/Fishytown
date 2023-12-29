@@ -37,8 +37,9 @@ flecs::entity components::CreateDrawObjectEntity(flecs::world& world, cstring en
 	return drawObjectEntity;
 }
 
-void systems::RendererOnAddSystem(flecs::entity e)
+void systems::RendererOnAddSystem(flecs::entity e, const components::Renderer& renderer)
 {
+
 	glewExperimental = GL_TRUE;
 	GLenum glewError = glewInit();
 	

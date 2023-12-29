@@ -15,7 +15,7 @@ namespace settlement
 {
 	namespace systems
 	{
-		void RendererOnAddSystem(flecs::entity e);
+		void RendererOnAddSystem(flecs::entity e, const components::Renderer& renderer);
 
 		void RenderingSystem(flecs::entity& e, components::Renderer& renderer);
 		

@@ -17,6 +17,9 @@ void systems::WindowOnAddSystem(flecs::entity e, const components::WindowSetting
 	);
 	window.context = SDL_GL_CreateContext(window.handle);
 	SDL_GL_MakeCurrent(window.handle, window.context);
+	if (!window.context) {
+		printf("Failed to create OpenGL context: %s\n", SDL_GetError());
+	}
 	glViewport(0, 0, settings.width, settings.height);
 }
 
