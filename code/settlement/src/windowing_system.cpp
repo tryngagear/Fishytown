@@ -13,9 +13,10 @@ void systems::WindowOnAddSystem(flecs::entity e, const components::WindowSetting
 		SDL_WINDOWPOS_UNDEFINED,
 		settings.width,
 		settings.height,
-		SDL_WINDOW_SHOWN
+		SDL_WINDOW_SHOWN | SDL_WINDOW_OPENGL
 	);
 	window.context = SDL_GL_CreateContext(window.handle);
+	SDL_GL_MakeCurrent(window.handle, window.context);
 	glViewport(0, 0, settings.width, settings.height);
 }
 

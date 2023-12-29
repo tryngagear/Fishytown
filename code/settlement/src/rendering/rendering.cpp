@@ -39,6 +39,14 @@ flecs::entity components::CreateDrawObjectEntity(flecs::world& world, cstring en
 
 void systems::RendererOnAddSystem(flecs::entity e)
 {
+	glewExperimental = GL_TRUE;
+	GLenum glewError = glewInit();
+	
+	if (glewError != GLEW_OK)
+	{
+		printf("Error initializing GLEW! %s\n", glewGetErrorString(glewError));
+	}
+
 	if (SDL_GL_SetSwapInterval(1) < 0)
 	{
 		auto error = SDL_GetError();
@@ -122,9 +130,9 @@ void systems::RegisterRenderingSystems(flecs::world& world)
 
 void systems::RegisterRenderingEvents(flecs::world& world)
 {
-	//world.observer<components::Renderer>()
-		//.event(flecs::OnAdd)
-		//.each(systems::RendererOnAddSystem);
+	world.observer<components::Renderer>()
+		.event(flecs::OnAdd)
+		.each(systems::RendererOnAddSystem);
 }
 
 /*
