@@ -7,6 +7,9 @@ project (file_test)
 
 find_package (SDL2 CONFIG REQUIRED)
 
+# Set preprocessorS
+add_definitions(-DASSET_DIR="${CMAKE_SOURCE_DIR}/assets_test/")
+
 # Add source to this project's executable.
 add_executable (${PROJECT_NAME} WIN32 "src/main.cpp" "src/config.h")
 
