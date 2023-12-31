@@ -18,7 +18,7 @@ namespace core
             s64 size;
         };
 
-        std::unique_ptr<FileData> fileData;
+        FileData fileData;
 
         public:
             File() = default;
@@ -36,12 +36,12 @@ namespace core
 
             ~File();
 
-        u64 GetSize() const { return fileData->size; }
-        bool IsEmpty() const { return fileData->size == 0; }
-        bool IsValid() const { return fileData->data != nullptr; }
+        u64 GetSize() const { return fileData.size; }
+        bool IsEmpty() const { return fileData.size <= 0; }
+        bool IsValid() const { return fileData.data != nullptr; }
 
-        const uchar* GetData() const { return fileData->data; }
-        const char* GetString() const { return reinterpret_cast<const char*>(fileData->data); }
+        const uchar* GetData() const { return fileData.data; }
+        const char* GetString() const { return reinterpret_cast<const char*>(fileData.data); }
     };
 
     std::optional<File> ReadFile(cstring filepath);

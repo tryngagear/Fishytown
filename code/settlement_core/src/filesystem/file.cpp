@@ -7,21 +7,24 @@ using namespace core;
 
 File::File(uchar* data, s64 size)
 {
-    fileData = std::make_unique<FileData>();
-    fileData->data = data;
-    fileData->size = size;
+    fileData.data = data;
+    fileData.size = size;
 }
 
 File::~File()
 {
+    if(fileData.data) {
+        delete[] fileData.data;
+    }
 
+    fileData.data = nullptr;
+    fileData.size = 0;
 }
 
 File::File(File&& other) noexcept
 {
     fileData = std::move(other.fileData);
 }
-
 
 std::optional<File> core::ReadFile(cstring filepath)
 {
