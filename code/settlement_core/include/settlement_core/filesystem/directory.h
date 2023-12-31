@@ -32,15 +32,6 @@ namespace core
             }
     };
 
-    class Directory
-    {
-        public:
-            Directory(cstring path);
-            ~Directory();
-
-            DirectoryList GetFileList() const;
-    };
-
     DirectoryList GetDirectoryFileList(cstring directory);
 }
 
