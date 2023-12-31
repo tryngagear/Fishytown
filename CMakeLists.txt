@@ -13,11 +13,16 @@ project (fishytown)
 
 set (CMAKE_CXX_STANDARD 17)
 
+# Add includes to all projects
+include_directories ("code/3rdparty/include")
+
 # Include sub-projects.
 add_subdirectory ("code/settlement_core")
 add_subdirectory ("code/settlement") 
 add_subdirectory ("code/game") # Game code
 
 # Tests
-add_subdirectory ("code/tests/input_test")
+
+# 3rd party
+add_subdirectory ("code/3rdparty/physfs")
 
