@@ -16,6 +16,12 @@ namespace core
 	{
 		SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, fmt, args...);
 	}
+
+	template<typename... Args>
+	void LogWarn(const char* fmt, Args... args)
+	{
+		SDL_LogWarn(SDL_LOG_CATEGORY_APPLICATION, fmt, args...);
+	}
 }
 
 #endif // CORE_LOGGING_H
