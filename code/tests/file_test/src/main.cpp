@@ -53,7 +53,9 @@ int main(int argc, char* argv[])
 	
 	auto file = core::ReadFile("lorem.txt");
 	if(file.has_value()) {
-		printf("lorem.txt content:\n%s\n", file.value().GetString());
+		auto text = file.value().GetString();
+		printf("Read lorem.txt: \n");
+		std::cout << text << std::endl;
 	}
 	else {
 		printf("Failed to read lorem.txt\n");
