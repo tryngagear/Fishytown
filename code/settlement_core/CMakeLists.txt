@@ -10,7 +10,7 @@ find_package(SDL2 CONFIG REQUIRED)
 find_package(GLEW REQUIRED)
 
 # Add source to this project's executable.
-add_library (${PROJECT_NAME} STATIC "include/settlement_core/window.h" "src/window.cpp" "include/settlement_core/Application.h" "src/Application.cpp" "include/settlement_core/types.h" "include/settlement_core/logger.h" "include/settlement_core/Array.h" "include/settlement_core/Math/constants.h" "include/settlement_core/math/Vec.hpp" "include/settlement_core/AssetLoading/shader_loader.hpp" "include/settlement_core/configs.h" "include/third_party/stb_image.h" "include/settlement_core/math/geometry_primitives.h" "include/settlement_core/math/geometry.h" "include/settlement_core/Editor.h")
+add_library (${PROJECT_NAME} STATIC "include/settlement_core/window.h" "src/window.cpp" "include/settlement_core/Application.h" "src/Application.cpp" "include/settlement_core/types.h" "include/settlement_core/logger.h" "include/settlement_core/Array.h" "include/settlement_core/Math/constants.h" "include/settlement_core/math/Vec.hpp" "include/settlement_core/AssetLoading/shader_loader.hpp" "include/settlement_core/configs.h" "include/settlement_core/math/geometry_primitives.h" "include/settlement_core/math/geometry.h" "include/settlement_core/Editor.h" "include/settlement_core/filesystem.h" "src/filesystem.cpp")
 
 
 #Add include folder to project
@@ -21,4 +21,5 @@ target_include_directories(${PROJECT_NAME} PUBLIC ${PROJECT_SOURCE_DIR}/include)
 # Import libraries
 target_link_libraries(${PROJECT_NAME} PUBLIC ${SDL2_LIBRARIES} ${glew_LIBRARIES})
 
-
+# Import submodules
+target_link_libraries(${PROJECT_NAME} PRIVATE physfs-static)
