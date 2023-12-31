@@ -22,6 +22,7 @@ add_subdirectory ("code/settlement")
 add_subdirectory ("code/game") # Game code
 
 # Tests
+add_subdirectory ("code/tests/file_test")
 
 # 3rd party
 add_subdirectory ("code/3rdparty/physfs")
