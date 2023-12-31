@@ -1,6 +1,6 @@
-#include "settlement_core/file/Directory.h"
+#include "settlement_core/filesystem/directory.h"
 #include "physfs.h"
-#include "settlement_core/file/filesystem.h"
+#include "settlement_core/filesystem/vfs.h"
 
 using namespace core;
 

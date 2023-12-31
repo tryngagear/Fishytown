@@ -10,7 +10,7 @@ find_package(SDL2 CONFIG REQUIRED)
 find_package(GLEW REQUIRED)
 
 # Add source to this project's executable.
-add_library (${PROJECT_NAME} STATIC "include/settlement_core/window.h" "src/window.cpp" "include/settlement_core/Application.h" "src/Application.cpp" "include/settlement_core/types.h" "include/settlement_core/logger.h" "include/settlement_core/Array.h" "include/settlement_core/Math/constants.h" "include/settlement_core/math/Vec.hpp" "include/settlement_core/AssetLoading/shader_loader.hpp" "include/settlement_core/configs.h" "include/settlement_core/math/geometry_primitives.h" "include/settlement_core/math/geometry.h" "include/settlement_core/Editor.h" "include/settlement_core/file/filesystem.h" "src/file/filesystem.cpp" "include/settlement_core/file/Directory.h" "src/file/Directory.cpp" "include/settlement_core/file/File.h" "src/file/File.cpp")
+add_library (${PROJECT_NAME} STATIC "include/settlement_core/window.h" "src/window.cpp" "include/settlement_core/Application.h" "src/Application.cpp" "include/settlement_core/types.h" "include/settlement_core/logger.h" "include/settlement_core/Array.h" "include/settlement_core/Math/constants.h" "include/settlement_core/math/Vec.hpp" "include/settlement_core/AssetLoading/shader_loader.hpp" "include/settlement_core/configs.h" "include/settlement_core/math/geometry_primitives.h" "include/settlement_core/math/geometry.h" "include/settlement_core/Editor.h" "include/settlement_core/filesystem/vfs.h" "src/filesystem/vfs.cpp" "include/settlement_core/filesystem/directory.h" "src/filesystem/directory.cpp" "include/settlement_core/filesystem/file.h" "src/filesystem/file.cpp" "include/settlement_core/filesystem.h")
 
 
 #Add include folder to project

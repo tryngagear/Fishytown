@@ -1,4 +1,4 @@
-#include "settlement_core/file/filesystem.h"
+#include "settlement_core/filesystem/vfs.h"
 #include "physfs.h"
 
 using namespace core;
@@ -100,46 +100,4 @@ std::string_view core::GetRealDir(cstring path)
     }
 
     return realDir;
-}
-
-uchar* core::ReadFileBinary(cstring filepath, u64& size)
-{
-    if(!IsFile(filepath)) {
-        LogError("%s is not a file", filepath);
-        return nullptr;
-    }
-
-    PHYSFS_File* file = PHYSFS_openRead(filepath);
-    if(!file) {
-        LogError("Failed to open %s for reading: %s", filepath, PHYSFS_getLastError());
-        return nullptr;
-    }
-
-    size = PHYSFS_fileLength(file);
-    uchar* buffer = new uchar[size];
-
-    if(PHYSFS_readBytes(file, buffer, size) == -1) {
-        LogError("Failed to read %s: %s", filepath, PHYSFS_getLastError());
-        delete[] buffer;
-        return nullptr;
-    }
-
-    PHYSFS_close(file);
-
-    return buffer;
-}
-
-std::string core::ReadFileText(cstring filepath)
-{
-    u64 size;
-    auto buffer = ReadFileBinary(filepath, size);
-
-    if(!buffer) {
-        return "";
-    }
-
-    std::string text(reinterpret_cast<char*>(buffer), size);
-    delete[] buffer;
-
-    return text;
 }

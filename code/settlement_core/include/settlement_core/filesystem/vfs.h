@@ -10,7 +10,7 @@
 
 /*
 / PHYSFS wrapper functions
-/ This shouldnt depend on any other file system code
+/ This shouldnt depend on any other filesystem code
 */
 
 // PHYSFS forward declaration
@@ -34,9 +34,6 @@ namespace core
 
     std::string_view GetBaseDir();
     std::string_view GetRealDir(cstring path);
-
-    uchar* ReadFileBinary(cstring filepath, u64& size);
-    std::string ReadFileText(cstring filepath);
 }
 
 #endif // CORE_FILE_FILESYSTEM_H
