@@ -80,7 +80,7 @@ bool core::IsFile(cstring path, PHYSFS_Stat& stat)
     return stat.filetype == PHYSFS_FILETYPE_REGULAR;
 }
 
-std::string_view core::GetBaseDir()
+cstring core::GetBaseDir()
 {
     auto baseDir = PHYSFS_getBaseDir();
     if(!baseDir) {
@@ -91,7 +91,7 @@ std::string_view core::GetBaseDir()
     return baseDir;
 }
 
-std::string_view core::GetRealDir(cstring path)
+cstring core::GetRealDir(cstring path)
 {
     auto realDir = PHYSFS_getRealDir(path);
     if(!realDir) {

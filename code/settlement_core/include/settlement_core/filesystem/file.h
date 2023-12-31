@@ -10,6 +10,9 @@
 
 namespace core
 {
+    /**
+     * @brief File is a thin wrapper around a file loaded from the virtual file system.
+     */
     class File
     {
         struct FileData
@@ -44,6 +47,11 @@ namespace core
         std::string_view GetString() const;
     };
 
+    /**
+     * @brief Reads a file from the virtual file system
+     * @param filepath The path to the file
+     * @return An optional File object
+     */
     std::optional<File> ReadFile(cstring filepath);
 }
 

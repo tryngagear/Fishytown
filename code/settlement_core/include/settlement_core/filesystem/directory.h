@@ -8,7 +8,9 @@
 
 namespace core
 {
-    // RAII wrapper for physfs char** directory list
+    /**
+     * @brief A RAII wrapper around a PHYSFS list
+     */
     class DirectoryList
     {
         char** list;
@@ -32,6 +34,11 @@ namespace core
             }
     };
 
+    /**
+     * @brief Gets a list of files and directories in the given directory
+     * @param directory The directory paht in the virtual file system
+     * @return A DirectoryList object
+     */
     DirectoryList GetDirectoryFileList(cstring directory);
 }
 
