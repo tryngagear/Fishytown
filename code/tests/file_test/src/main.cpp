@@ -3,13 +3,13 @@
 
 #include <iostream>
 #include <memory>
+#include <optional>
 
 #include "SDL2/SDL.h"
 
 #include "config.h"
 #include "settlement_core/logger.h"
-#include "settlement_core/file/filesystem.h"
-#include "settlement_core/file/Directory.h"
+#include "settlement_core/filesystem.h"
 
 int CreateConsole()
 {
@@ -50,8 +50,14 @@ int main(int argc, char* argv[])
 		printf("lorem.txt does not exist! Something wrong on mounting?\n");
 	}
 
-	std::string fileContent = core::ReadFileText("lorem.txt");
-	printf("lorem.txt content:\n%s\n", fileContent.c_str());
+	
+	auto file = core::ReadFile("lorem.txt");
+	if(file.has_value()) {
+		printf("lorem.txt content:\n%s\n", file.value().GetString());
+	}
+	else {
+		printf("Failed to read lorem.txt\n");
+	}
 
 	//Wait
 	std::cin.get();
