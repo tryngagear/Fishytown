@@ -23,7 +23,13 @@ File::~File()
 
 File::File(File&& other) noexcept
 {
-    fileData = std::move(other.fileData);
+    fileData = std::exchange(other.fileData, {});
+}
+
+std::string_view File::GetString() const
+{
+    std::string_view view(reinterpret_cast<cstring>(fileData.data), fileData.size);
+    return view;
 }
 
 std::optional<File> core::ReadFile(cstring filepath)

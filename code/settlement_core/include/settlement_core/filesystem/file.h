@@ -28,9 +28,9 @@ namespace core
             File& operator=(const File& other) = delete;
 
             File(File&& other) noexcept;
-            File& operator=(File&& other) noexcept
+            File& operator=(File other) noexcept
             {
-                fileData = std::move(other.fileData);
+                std::swap(fileData, other.fileData);
                 return *this;
             }
 
@@ -41,7 +41,7 @@ namespace core
         bool IsValid() const { return fileData.data != nullptr; }
 
         const uchar* GetData() const { return fileData.data; }
-        const char* GetString() const { return reinterpret_cast<const char*>(fileData.data); }
+        std::string_view GetString() const;
     };
 
     std::optional<File> ReadFile(cstring filepath);
