@@ -1,7 +1,7 @@
 
 #include "settlement_core/types.h"
 
-#include "third_party/stb_image.h"
+#include "stb_image.h"
 #include <string>
 #include <fstream>
 #include <sstream>
