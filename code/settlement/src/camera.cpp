@@ -11,11 +11,14 @@ void components::RegisterCameraComponents(flecs::world& world)
 	world.component<components::Camera>();
 }
 
-settlement::math::Mat4x4 components::CameraGetViewMatrix(const components::Position& p,const components::Camera& camera)
+
+void components::CameraGetViewMatrix(const components::Position& p,const components::Camera& camera, mat4 dest)
 {
-	settlement::math::Mat4x4 viewMatrix;
-	viewMatrix = settlement::math::lookAt(p.position, p.position + camera.LookAt, camera.Up);
-	return viewMatrix;
+	vec3 eye = { p.position.x, p.position.y, p.position.z };
+	math::Vec3f target = camera.LookAt - p.position;
+	vec3 at = { target.x, target.y, target.z }; //add xyz returns to vec
+	vec3 up = { camera.Up.x, camera.Up.y, camera.Up.z };
+	glm_lookat(eye, at, up, dest);
 }
 
 void CameraOnAddSystem(flecs::entity e)
@@ -57,12 +60,20 @@ void CameraOnChangeSystem(flecs::entity e, components::Camera& camera)
 	camera.Up = math::normalize(math::cross(camera.Right, camera.LookAt));
 }
 
-flecs::entity components::CreateCameraEntity(flecs::world& world, math::Vec3f position, float fov, float aspect, float near, float far)
+void components::CameraInit(components::Camera& camera) {
+	camera.Right = math::normalize(math::cross(camera.LookAt, math::Vec3f{0.0f, 1.0f, 0.0f}));
+	camera.Up = {0.0f, 1.0f, 0.0f};
+	camera.LookAt = {0.0f, 0.0f, 1.0f};
+}
+
+flecs::entity components::CreateCameraEntity(flecs::world& world, math::Vec3f position, float fov, float aspect, float near, float far, float yaw, float pitch)
 {
 	flecs::entity cameraEntity = world.entity("Camera");
 	cameraEntity.set<components::Position>({position});
 	//cameraEntity.set<components::Rotation>({ rotation });
-	cameraEntity.set<components::Camera>({fov, aspect, near, far});
+	cameraEntity.set<components::Camera>({fov, aspect, near, far, yaw, pitch});
+	auto camera = cameraEntity.get_mut<components::Camera>();
+	components::CameraInit(*camera);
 	return cameraEntity;
 }
 

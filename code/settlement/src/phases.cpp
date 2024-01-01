@@ -25,4 +25,7 @@ void systems::RegisterPhaseSystems(flecs::world& world)
 modules::PhasesModule::PhasesModule(flecs::world& world)
 {
 	world.module<modules::PhasesModule>();
+	
+	systems::RegisterPhaseKind(world);
+	systems::RegisterPhaseSystems(world);
 }

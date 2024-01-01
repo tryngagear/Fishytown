@@ -16,8 +16,8 @@ namespace settlement
 		struct Renderer
 		{
 			//render globals
-			settlement::math::Mat4x4 projectionMatrix;
-			settlement::math::Mat4x4 viewMatrix;
+			mat4 ProjMat;
+			mat4 ViewMat;
 		};
 
 		/*

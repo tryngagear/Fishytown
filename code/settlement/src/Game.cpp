@@ -25,16 +25,28 @@ bool Game::InitializeSimulation()
 	//Test scene
 	components::MaterialData materialData{
 		"C:\\Random Projects\\fishytown\\code\\settlement\\assets\\gcos.jpg",
-		"C:\\Random Projects\\fishytown\\code\\settlement\\assets\\shaders\\basic_vert.glsl",
-		"C:\\Random Projects\\fishytown\\code\\settlement\\assets\\shaders\\basic_frag.glsl"
+		"C:\\Random Projects\\fishytown\\code\\settlement\\assets\\shaders\\basic_vert.vs",
+		"C:\\Random Projects\\fishytown\\code\\settlement\\assets\\shaders\\basic_frag.fs"
 	}; //absolute path for testing
 	auto material = components::CreateMaterialEntity(world, "TestMat", materialData);
 	renderer.add<components::MaterialRef>(material);
 	auto entity = world.entity("TestEntity")
-		.set<components::Position>({ {0.0f, 0.0f, -5.0f} })
+		.set<components::Position>({ {0.0f, 0.0f, 1.0f} })
+		.add<components::Rotation>()
+		.add<components::Renderable>();
+	auto entity1 = world.entity("TestEntity1")
+		.set<components::Position>({ {0.0f, 0.0f, -1.0f} })
+		.add<components::Rotation>()
+		.add<components::Renderable>();
+	auto entity2 = world.entity("TestEntity2")
+		.set<components::Position>({ {1.0f, 0.0f, 0.0f} })
+		.add<components::Rotation>()
+		.add<components::Renderable>();
+	auto entity3 = world.entity("TestEntity3")
+		.set<components::Position>({ {-1.0f, 0.0f, 0.0f} })
+		.add<components::Rotation>()
 		.add<components::Renderable>();
 	auto drawObject = components::CreateDrawObjectEntity(world, "TestDrawObject", material, entity);
-
 	return true;
 }
 

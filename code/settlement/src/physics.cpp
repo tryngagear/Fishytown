@@ -15,7 +15,17 @@ void components::RegisterPhysicsComponents(flecs::world& world){
 	world.component<components::Collidable>();
 }
 
+void systems::RegisterPhysicsSystem(flecs::world& world) {
+	world.system<components::Rotation>()
+		.kind(flecs::OnUpdate)
+		.each([](components::Rotation& r) {
+			r.rotation.x += 0.005f;
+			r.rotation.y += 0.05f;
+		});
+}
+
 modules::PhysicsModule::PhysicsModule(flecs::world& world) {
 	world.module<modules::PhysicsModule>();
 	components::RegisterPhysicsComponents(world);
+	systems::RegisterPhysicsSystem(world);
 }

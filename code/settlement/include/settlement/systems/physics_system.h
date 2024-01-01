@@ -9,7 +9,7 @@ namespace settlement
 {
 	namespace systems
 	{
-
+		void RegisterPhysicsSystem(flecs::world& world);
 	}
 }
 

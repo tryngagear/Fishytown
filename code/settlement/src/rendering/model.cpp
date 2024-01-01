@@ -6,14 +6,16 @@ using namespace settlement;
 
 components::Mesh components::CreateCube() {
 	Mesh cube;
-	for (u32 i = 0; i < 36; i+=8) {
+	
+	for (u32 i = 0; i < 288; i+=8) {
 		cube.vertices.push_back({
 			{geometry::cube_vertices[i], geometry::cube_vertices[i + 1], geometry::cube_vertices[i + 2]},
 			{geometry::cube_vertices[i + 3], geometry::cube_vertices[i + 4], geometry::cube_vertices[i + 5]},
 			{geometry::cube_vertices[i + 6], geometry::cube_vertices[i + 7]}
 			});
-		cube.indices.push_back(i);
 	}
+	//cube.vertices.assign(geometry::cube_vertices, geometry::cube_vertices + 288);
+	cube.indices.assign(geometry::cube_indicies, geometry::cube_indicies + 36);
 	return cube;
 }
 
@@ -46,12 +48,6 @@ void components::MeshInit(Mesh& mesh) {
 
 	glEnableVertexAttribArray(2);
 	glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, sizeof(components::Vertex), (void*)offsetof(components::Vertex, texCoords));
-
-	//glEnableVertexAttribArray(3);
-	//glVertexAttribPointer(3, 3, GL_FLOAT, GL_FALSE, sizeof(components::Vertex), (void*)offsetof(components::Vertex, tangent));
-	
-	//glEnableVertexAttribArray(4);
-	//glVertexAttribPointer(4, 3, GL_FLOAT, GL_FALSE, sizeof(components::Vertex), (void*)offsetof(components::Vertex, bitangent));
 
 	glBindVertexArray(0);
 }

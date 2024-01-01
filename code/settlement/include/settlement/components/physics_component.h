@@ -16,7 +16,7 @@ namespace settlement
 		
 		struct Velocity {settlement::math::Vec3f velocity; };
 		struct Acceleration {settlement::math::Vec3f acceleration; };
-		
+
 		//tags
 		struct PhysicsObject {};
 		struct Collidable {};

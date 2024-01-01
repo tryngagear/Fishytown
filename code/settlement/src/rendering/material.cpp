@@ -19,6 +19,8 @@ void components::CreateMaterial(components::Material& m, components::MaterialDat
 	u32 fragmentShader = components::CreateShader(data.fragment_shader_path, components::FRAGMENT);
 	m.shader_handle = systems::LinkShader(vertexShader, fragmentShader);
 	glGenTextures(1, &m.texture); //probably deal with this
+	glBindTexture(GL_TEXTURE_2D, m.texture);
+
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
 
@@ -32,11 +34,13 @@ void components::CreateMaterial(components::Material& m, components::MaterialDat
 	}
 	else
 	{
-		//TODO: error handling
+		printf("FAILED TO LOAD IMAGE");
 	}
 	free_image(m.texture_info.texture);
 	glUseProgram(m.shader_handle);
 	glUniform1i(glGetUniformLocation(m.shader_handle, "texture1"), 0);
+	glUniform3f(glGetUniformLocation(m.shader_handle, "uColor"), 1.0, 0.0, 1.0);
+
 }
 components::MaterialInstance components::CreateMaterialInstance(const components::Material* material)
 {
@@ -59,14 +63,21 @@ flecs::entity components::CreateMaterialEntity(flecs::world& world, cstring enti
 u32 systems::LinkShader(u32 vertexShader, u32 fragmentShader)
 {
 	u32 shaderProgram = 0;
-#ifdef OPENGL
+
 	shaderProgram = glCreateProgram();
 	glAttachShader(shaderProgram, vertexShader);
 	glAttachShader(shaderProgram, fragmentShader);
 	glLinkProgram(shaderProgram);
+	GLint success;
+	GLchar infoLog[1024];
+	glGetProgramiv(shaderProgram, GL_LINK_STATUS, &success);
+	if (!success)
+	{
+		glGetProgramInfoLog(shaderProgram, 1024, NULL, infoLog);
+	}
 	glDeleteShader(vertexShader);
 	glDeleteShader(fragmentShader);
-#endif	// OPENGL
+
 	return shaderProgram;
 }
 

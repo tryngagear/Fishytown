@@ -20,7 +20,7 @@ flecs::entity components::CreateRenderEntity(flecs::world& world, cstring entity
 	flecs::entity rendererEntity = world.entity(entityName)
 		.add<components::Renderer>();
 	
-	flecs::entity cameraEntity = components::CreateCameraEntity(world);
+	flecs::entity cameraEntity = components::CreateCameraEntity(world, settlement::math::Vec3f{0.0f, 0.0f, -1.0f});
 	rendererEntity.add<components::WindowRef>(windowEntity);
 	rendererEntity.add<components::MainCamera>(cameraEntity);
 
@@ -42,6 +42,10 @@ void systems::RendererOnAddSystem(flecs::entity e, const components::Renderer& r
 
 	glewExperimental = GL_TRUE;
 	GLenum glewError = glewInit();
+	
+	glEnable(GL_CULL_FACE);
+	glFrontFace(GL_CW);
+	glCullFace(GL_BACK);
 	
 	if (glewError != GLEW_OK)
 	{
@@ -83,37 +87,51 @@ void systems::RenderingSystem(flecs::entity& e, components::Renderer& renderer) 
 	auto window = e.target<components::WindowRef>().get<components::WindowSettings>();
 	auto camera = e.target<components::MainCamera>().get<components::Camera>();
 	auto camPos = e.target<components::MainCamera>().get<components::Position>();
-	renderer.projectionMatrix = settlement::math::perspective(camera->zoom, 800.0f / 600.0f, 0.1f, 100.0f);
-	renderer.viewMatrix = components::CameraGetViewMatrix(*camPos, *camera);
+	//glm_perspective(45.0f, 800.0f/600.0f, 1.0f, 10.0f, renderer.ProjMat);
+	//components::CameraGetViewMatrix(*camPos, *camera, renderer.ViewMat);
 }
+
 void systems::DrawObject(flecs::iter& it)
 {
-	auto r = it.world().entity("Renderer").get<components::Renderer>();
+	auto r = it.world().entity("Renderer");
+	auto cam = r.target<components::MainCamera>();
 	auto i = it.entity(0);
+	auto rot = i.get<components::Rotation>()->rotation;
+	auto pos = i.get<components::Position>()->position;
+	glClearColor(0.1f, 1.0f, 0.1f, 1.0f);
+	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+	
 	i.children([&](flecs::entity child) {
-		if (child.has<components::DrawObject>())
-		{
-			auto drawObject = child.get<components::DrawObject>();
+		if (child.has<components::DrawObject>()) {
+		
+
 			auto mesh = child.get<components::Mesh>();
 			auto shader = child.target<components::MaterialRef>().get<components::Material>()->shader_handle;
 			auto t = child.target<components::MaterialRef>().get<components::Material>()->texture;
-			glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
-			glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-			glUseProgram(shader);
 
-			glUniformMatrix4fv(glGetUniformLocation(shader, "projection"), 1, GL_FALSE, &r->projectionMatrix.x[0]);
-			glUniformMatrix4fv(glGetUniformLocation(shader, "view"), 1, GL_FALSE, &r->viewMatrix.x[0]);
-
-			settlement::math::Mat4x4 model(1.0f);
-			glUniformMatrix4fv(glGetUniformLocation(shader, "model"), 1, GL_FALSE, &model.x[0]);
-
-			glActiveTexture(GL_TEXTURE1);
-
-			glUniform1d(glGetUniformLocation(shader, "textur1"), 1);
+			glActiveTexture(GL_TEXTURE0);
 			glBindTexture(GL_TEXTURE_2D, t);
+
+			glUseProgram(shader);
+			
+			mat4 ModelMat = GLM_MAT4_IDENTITY_INIT;
+			vec3 boot = { rot.x, rot.y, rot.z };
+			mat4 ProjMat;
+			mat4 ViewMat;
+			mat4 mvp;
+			glm_rotate_x(ModelMat, rot.x, ModelMat);
+			glm_rotate_y(ModelMat, rot.y, ModelMat);
+			glm_translate(ModelMat, vec3{ pos.x, pos.y, pos.z });
+			glm_perspective(math::toRadians(45.0f), 800.0f/600.0f, -1.0f, 20.0f, ProjMat);
+			components::CameraGetViewMatrix(*cam.get<components::Position>(), *cam.get<components::Camera>(), ViewMat);
+
+			glUniformMatrix4fv(glGetUniformLocation(shader, "model"), 1, GL_FALSE, ModelMat[0]);
+			glUniformMatrix4fv(glGetUniformLocation(shader, "view"), 1, GL_FALSE, ViewMat[0]);
+			glUniformMatrix4fv(glGetUniformLocation(shader, "projection"), 1, GL_FALSE, ProjMat[0]);
 
 			glBindVertexArray(mesh->vao);
 			glDrawElements(GL_TRIANGLES, mesh->indices.size(), GL_UNSIGNED_INT, 0);
+			//glDrawArrays(GL_TRIANGLES, 0, 36);
 			glBindVertexArray(0);
 		}
 	});
