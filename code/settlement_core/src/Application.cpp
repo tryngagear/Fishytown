@@ -1,5 +1,6 @@
 #include "Application.h"
 #include "SDL2/SDL.h"
+#include "GL/glew.h"
 #include "settlement_core/logger.h"
 
 using namespace core;
@@ -17,6 +18,12 @@ bool Application::InitSDL(u32 flags)
 	//TODO: add ifdef for debug
 	SDL_LogSetAllPriority(SDL_LOG_PRIORITY_DEBUG);
 
+	return true;
+}
+
+bool Application::InitOpenGL()
+{
+	// Initialize OpenGL
 	return true;
 }
 

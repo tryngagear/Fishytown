@@ -1,9 +1,7 @@
 #ifndef SETTLEMENT_MODULES_RENDERING_H
 #define SETTLEMENT_MODULES_RENDERING_H
 
-#include "flecs.h"
-
-#include "common.h"
+#include "headers/rendering.h"
 
 namespace settlement
 {

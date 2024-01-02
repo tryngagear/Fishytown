@@ -24,6 +24,7 @@ namespace settlement
 			u32 windownId;
 			bool focused;
 			SDL_Window* handle;
+			void* context;
 		};
 	}
 

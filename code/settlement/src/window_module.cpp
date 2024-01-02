@@ -1,3 +1,4 @@
+#include "headers/phases.h"
 #include "modules/window_module.h"
 #include "ecs/window.h"
 
@@ -24,6 +25,7 @@ void modules::WindowModule::RegisterEvents(flecs::world &world)
 
 modules::WindowModule::WindowModule(flecs::world& world)
 {
+	world.import<modules::PhasesModule>();
 	world.module<modules::WindowModule>();
 
 	RegisterComponents(world);
