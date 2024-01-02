@@ -9,12 +9,17 @@ namespace settlement
 	namespace modules
 	{
 		/*
-		* Core Module
-		* Module imports all core stuff. Ex: Window, Renderer, etc.
+		* Window Module
+		* Handles all window related components, systems and events
 		*/
 		struct WindowModule
 		{
 			WindowModule(flecs::world& world);
+
+		protected:
+			void RegisterComponents(flecs::world& world);
+			void RegisterSystems(flecs::world& world);
+			void RegisterEvents(flecs::world& world);
 		};
 	}
 }

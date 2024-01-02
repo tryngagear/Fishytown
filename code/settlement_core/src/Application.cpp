@@ -1,5 +1,6 @@
 #include "Application.h"
 #include "SDL2/SDL.h"
+#include "settlement_core/logger.h"
 
 using namespace core;
 
@@ -9,9 +10,12 @@ bool Application::InitSDL(u32 flags)
 	if (SDL_Init(flags) < 0)
 	{
 		auto error = SDL_GetError();
-		//TODO: Log error
+		core::LogError("SDL_Init failed: %s", error);
 		return false;
 	}
+
+	//TODO: add ifdef for debug
+	SDL_LogSetAllPriority(SDL_LOG_PRIORITY_DEBUG);
 
 	return true;
 }

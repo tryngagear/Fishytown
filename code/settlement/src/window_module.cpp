@@ -1,19 +1,32 @@
 #include "modules/window_module.h"
-#include "components/window_component.h"
-#include "systems/windowing_system.h"
+#include "ecs/window.h"
 
 using namespace settlement;
+
+void modules::WindowModule::RegisterComponents(flecs::world& world)
+{
+    world.component<components::MainWindow>();
+    world.component<components::Window>();
+}
+
+void modules::WindowModule::RegisterSystems(flecs::world& world)
+{
+	world.system<components::Window>()
+		.each(systems::WindowUpdateSystem);
+}
+
+void modules::WindowModule::RegisterEvents(flecs::world &world)
+{	
+	world.observer<components::Window>("OnWindowEvent")
+		.event<events::OnWindowResize>()
+		.each(systems::WindowOnEventSystem);
+}
 
 modules::WindowModule::WindowModule(flecs::world& world)
 {
 	world.module<modules::WindowModule>();
 
-	// Register components
-	components::RegisterWindowComponents(world);
-
-	// Register systems
-	systems::RegisterWindowSystems(world);
-
-	// Register events
-	systems::RegisterWindowEvents(world);
+	RegisterComponents(world);
+	RegisterSystems(world);
+	RegisterEvents(world);
 }
