@@ -13,6 +13,10 @@ namespace settlement
 		struct MaterialModule
 		{
 			MaterialModule(flecs::world& world);
+		protected:
+			void RegisterComponents(flecs::world& world);
+			void RegisterSystems(flecs::world& world);
+			void RegisterEvents(flecs::world& world);
 		};
 	}
 }

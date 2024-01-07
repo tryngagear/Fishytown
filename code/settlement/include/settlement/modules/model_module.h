@@ -5,10 +5,6 @@
 
 #include "common.h"
 
-#include <GL/glew.h>
-
-#include "modules/material_module.h"
-
 namespace settlement
 {
 	namespace modules
@@ -16,6 +12,10 @@ namespace settlement
 		struct ModelModule
 		{
 			ModelModule(flecs::world& world);
+		protected:
+			void RegisterComponents(flecs::world& world);
+			void RegisterSystems(flecs::world& world);
+			void RegisterEvents(flecs::world& world);
 		};
 	}
 }

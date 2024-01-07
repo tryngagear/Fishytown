@@ -13,6 +13,10 @@ namespace settlement
 		struct CameraModule
 		{
 			CameraModule(flecs::world& world);
+		protected:
+			void RegisterComponents(flecs::world& world);
+			void RegisterSystems(flecs::world& world);
+			void RegisterEvents(flecs::world& world);
 		};
 	}
 }

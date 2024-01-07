@@ -19,6 +19,11 @@ namespace settlement
     {
         
     };
+
+    struct FileEvent : public Event
+	{
+		
+	};
 }
 
 #endif // SETTLEMENT_EVENT_H

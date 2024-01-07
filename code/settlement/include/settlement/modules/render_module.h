@@ -7,13 +7,16 @@ namespace settlement
 {
 	namespace modules
 	{
-		/*
-		* Rendering module
-		* Module with all the components and systems related to rendering
-		*/
 		struct RenderModule
 		{
+			/*
+			* Render Module
+			*/
 			RenderModule(flecs::world& world);
+		protected:
+			void RegisterComponents(flecs::world& world);
+			void RegisterSystems(flecs::world& world);
+			void RegisterEvents(flecs::world& world);
 		};
 	}
 }
