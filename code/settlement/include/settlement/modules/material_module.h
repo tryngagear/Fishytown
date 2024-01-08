@@ -1,7 +1,7 @@
 #ifndef SETTLEMENT_MODULES_MATERIAL_H
 #define SETTLEMENT_MODULES_MATERIAL_H
 
-#include "systems/rendering/material_system.h"
+#include "ecs/material.h"
 
 namespace settlement
 {
@@ -20,10 +20,5 @@ namespace settlement
 		};
 	}
 }
-/*
-material other ideas:
-material are entities that then have all draw objects that rely on them as a child and/or pair
-then use a complex query to get all draw objects that rely on a material to batch render them with the renderer
-*/
 
 #endif // !SETTLEMENT_MODULES_MATERIAL_H

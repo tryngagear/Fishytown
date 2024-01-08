@@ -1,27 +1,17 @@
 #ifndef SETTLEMENT_ECS_RENDER_H
 #define SETTLEMENT_ECS_RENDER_H
 
-#include "settlement/common.h"
-
-#include "bgfx/bgfx.h"
-#include "flecs.h"
-
-#include "settlement/common.h"
-#include "settlement_core/window.h"
-#include "common.h"
-#include "event.h"
-
+#include "headers/_render.h"
 namespace settlement
 {
     namespace components
     {
         /*
         * Component for bgfx global state
-        */
         struct BgfxSingleton {
             bgfx::RendererType::Enum rendererType;
         };
-
+        */
         /*
         * Component for bgfx renderer
         * A renderer should be attached to a window
@@ -65,21 +55,23 @@ namespace settlement
     {
         void RenderUpdateSystem(flecs::entity& e, components::Renderer& renderer);
         void RenderableUpdateSystem(flecs::entity& e, components::Renderable& renderable);
+    
+        void RenderOnEventSystem(flecs::iter& it, size_t event, components::Renderer& renderer);
     }
 
     namespace events
     {
-        struct OnAddMaterial : public events
+        struct OnAddMaterial : public Event
         {
+            settlement::components::Material material;
             static cstring Name() { return "OnAddMaterial"; }
         };
 	}
-    void Draw(flecs::entitiy& e, components::DrawObject& drawObject);
-    void AddMaterial(flecs::entity& e, components::Material& material);
+    void Draw(flecs::entity& e, components::DrawObject& drawObject);
+    void AddMaterial(flecs::entity& e);
     flecs::entity CreateRendererEntity(flecs::world& world, cstring entityName, flecs::entity windowEntity);
     flecs::entity CreateRenderableEntity(flecs::world& world, cstring entityName, flecs::entity& windowEntity);
     flecs::entity CreateDrawObjectEntity(flecs::world& world, cstring entityName, flecs::entity& material, flecs::entity& parent);
-
 }
 
 #endif // SETTLEMENT_ECS_RENDER_H

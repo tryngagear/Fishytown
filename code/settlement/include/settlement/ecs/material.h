@@ -1,7 +1,7 @@
 #ifndef SETTLEMENT_ECS_MATERIAL_H
 #define SETTLEMENT_ECS_MATERIAL_H
 
-#include "headers/material.h"
+#include "headers/_material.h"
 
 namespace settlement
 {
@@ -22,7 +22,7 @@ namespace settlement
 	{
 		struct UniformBufferObject
 		{
-			s32[16] uniforms; //will expand later, for now just an array
+			s32 uniforms[16]; //will expand later, for now just an array
 		};
 
 		/*
@@ -33,12 +33,12 @@ namespace settlement
 		{
 			u32 textureID;
 			uchar* textureData;
-			u32 width, height, channels;
+			s32 width, height, channels;
 		};
 
 		struct Material
 		{
-			TextsureData textureData;
+			TextureData textureData;
 			u32 shaderProgram;
 		};
 		
@@ -47,6 +47,7 @@ namespace settlement
 		{
 			UniformBufferObject ubo;
 		};
+		struct MatRef{};
 	}
 
 	namespace systems
@@ -59,14 +60,16 @@ namespace settlement
 
 	namespace events
 	{
-		struct OnMaterialChangedEvent{};
-		struct MaterialInstanceOnMaterialChangedEvent{};
+		struct OnMaterialChangedEvent {};
+		struct MaterialInstanceOnMaterialChangedEvent {};
+	}
 	/*
 	* Contains material creation data
 	* this is only used during material creation
 	*/
 	struct MaterialData
 	{
+		cstring name;
 		cstring texturePath;
 		cstring vertexShaderPath;
 		cstring fragmentShaderPath;
@@ -75,12 +78,10 @@ namespace settlement
 	flecs::entity CreateMaterialEntity(flecs::world& world, MaterialData& data);
 	flecs::entity CreateMaterialInstanceEntity(flecs::world& world, flecs::entity materialEntity);
 	
-	protected:
-		void LoadTextureData(flecs::entity e, components::Material& material, MaterialData& data);
-		void LoadShaderData(flecs::entity e, components::Material& material, MaterialData& data);
-		void LoadMaterialData(flecs::entity e, components::Material& material, MaterialData& data);
-		u32 LinkShaderProgram(u32 vertexShader, u32 fragmentShader);
-	}
+	void LoadMaterialData(flecs::entity e, components::Material& material, MaterialData& data);
+	void LoadTextureData(flecs::entity e, components::Material& material, cstring texturePath);
+	u32 LoadShaderData(flecs::entity e, components::Material& material, cstring _ShaderPath, ShaderType type);
+	void LinkShaderProgram(u32& shaderProgram, u32 vertexShader, u32 fragmentShader);
 }
 
 #endif // !SETTLEMENT_ECS_MATERIAL_H

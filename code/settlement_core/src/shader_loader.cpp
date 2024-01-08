@@ -9,7 +9,7 @@
 #define STB_IMAGE_IMPLEMENTATION
 #include "third_party/stb_image.h"
 
-std::string load_shader(const cstring t_shader_path) //!TEMP!
+cstring load_shader(const cstring t_shader_path) //!TEMP!
 {
 	std::ifstream _shaderFile;
 	std::string _shaderCode;

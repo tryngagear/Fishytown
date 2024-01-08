@@ -11,7 +11,12 @@ namespace settlement
 		struct ScreenUpdatePhase {};
 	}
 	namespace modules { //just keeping this here for now while its bare bones
-		void register_phases(flecs::world& ecs);
+		struct PhasesModule {
+			PhasesModule(flecs::world& ecs);
+		protected:
+			void RegisterComponents(flecs::world& world);
+			void RegisterPhases(flecs::world& world);
+		};
 	}
-
+}
 #endif // !SETTLEMENT_ECS_PHASES_H

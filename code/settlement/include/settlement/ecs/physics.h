@@ -21,17 +21,6 @@ namespace settlement
 		struct PhysicsObject {};
 		struct Collidable {};
 	}
-
-	namespace modules
-	{
-		struct PhysicsModule
-		{
-			PhysicsModule(flecs::world& world);
-		protected:
-			void RegisterComponents(flecs::world& world);
-			void RegisterSystems(flecs::world& world);
-			void RegisterEvents(flecs::world& world);
-		}
-	}
+}
 
 #endif // !SETTLEMENT_ECS_PHYSICS_H

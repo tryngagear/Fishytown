@@ -1,8 +1,8 @@
 #ifndef SETTLEMENT_ECS_CAMERA_H
 #define SETTLEMENT_ECS_CAMERA_H
 
-#include "headers/camera.h"
-
+#include "headers/_camera.h"
+#include "settlement_core/math/Vec.hpp"
 namespace settlement
 {
 	namespace components 
@@ -36,7 +36,7 @@ namespace settlement
 
 	}
 
-	flecs::entity CreateCameraEntity(flecs::world& world, math::Vec3f position = VEC3F_ZERO, float fov = 45, float aspect = 1.8, float near = 1, float far = 10, float yaw = -90.0f, float pitch = 0.0f);
+	flecs::entity CreateCameraEntity(flecs::world& world, math::Vec3f position, float fov = 45, float aspect = 1.8, float near = 1, float far = 10, float yaw = -90.0f, float pitch = 0.0f);
 }
 
 #endif //SETTLEMENT_ECS_CAMERA_H

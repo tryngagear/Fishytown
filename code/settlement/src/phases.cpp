@@ -1,31 +1,31 @@
-#include "headers/phases.h"
+#include "ecs/phases.h"
 
 using namespace settlement;
 
-void systems::RegisterPhaseKind(flecs::world& world)
+void modules::PhasesModule::RegisterComponents(flecs::world& world)
 {
-	world.component<TransformPhase>();
-	world.component<RenderPhase>();
-	world.component<ScreenUpdate>();
+	world.component<components::TransformPhase>();
+	world.component<components::RenderDrawPhase>();
+	world.component<components::ScreenUpdatePhase>();
 }
 
-void systems::RegisterPhaseSystems(flecs::world& world)
+void modules::PhasesModule::RegisterPhases(flecs::world& world)
 {
-	world.entity<TransformPhase>()
+	world.entity<components::TransformPhase>()
 		.add(flecs::Phase)
 		.add(flecs::DependsOn, flecs::OnUpdate);
-	world.entity<RenderPhase>()
+	world.entity<components::RenderDrawPhase>()
 		.add(flecs::Phase)
-		.add(flecs::DependsOn, world.entity<TransformPhase>());
-	world.entity<ScreenUpdate>()
+		.add(flecs::DependsOn, world.entity<components::TransformPhase>());
+	world.entity<components::ScreenUpdatePhase>()
 		.add(flecs::Phase)
-		.add(flecs::DependsOn, world.entity<RenderPhase>());
+		.add(flecs::DependsOn, world.entity<components::RenderDrawPhase>());
 }
 
 modules::PhasesModule::PhasesModule(flecs::world& world)
 {
 	world.module<modules::PhasesModule>();
 	
-	systems::RegisterPhaseKind(world);
-	systems::RegisterPhaseSystems(world);
+	RegisterComponents(world);
+	RegisterPhases(world);
 }

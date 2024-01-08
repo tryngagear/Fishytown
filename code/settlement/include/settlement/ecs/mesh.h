@@ -7,8 +7,8 @@
 #include "common.h"
 #include "math_common.h"
 #include "geometry_common.h"
+#include "ecs/g/settlement_ogl.h"
 
-#include "material_component.h"
 namespace settlement 
 {
 	enum MeshFlags
@@ -58,7 +58,6 @@ namespace settlement
 	flecs::entity CreateMeshEntity(flecs::world& world, u32 meshFlags);
 	flecs::entity CreateMeshCubeEntity(flecs::world& world, flecs::entity& material, u32 meshFlags);
 	
-protected:
 	void MeshInit(flecs::entity& entity); //initialize values of mesh in render system
 	void DrawMesh(flecs::entity& entity); //draw mesh in render system
 }

@@ -9,9 +9,9 @@ namespace settlement
 {
 	namespace modules
 	{
-		struct ModelModule
+		struct MeshModule
 		{
-			ModelModule(flecs::world& world);
+			MeshModule(flecs::world& world);
 		protected:
 			void RegisterComponents(flecs::world& world);
 			void RegisterSystems(flecs::world& world);

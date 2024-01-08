@@ -1,7 +1,7 @@
 #ifndef SETTLEMENT_MODULES_RENDERING_H
 #define SETTLEMENT_MODULES_RENDERING_H
 
-#include "headers/rendering.h"
+#include "ecs/render.h"
 
 namespace settlement
 {

@@ -5,7 +5,7 @@
 #include <cstddef>
 #include "flecs.h"
 
-#include "shader.h"
+#include "_shader.h"
 
 #include <settlement_core/AssetLoading/shader_loader.h>
 

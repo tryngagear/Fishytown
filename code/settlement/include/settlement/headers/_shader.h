@@ -16,19 +16,14 @@
 
 namespace settlement
 {
-	namespace components
-	{
-		typedef enum ShaderType {
-			VERTEX		= GL_VERTEX_SHADER,
-			FRAGMENT	= GL_FRAGMENT_SHADER,
-			GEOMETRY	= GL_GEOMETRY_SHADER,
-			COMPUTE		= GL_COMPUTE_SHADER
-		}ShaderType;
+	typedef enum ShaderType {
+		VERTEX = GL_VERTEX_SHADER,
+		FRAGMENT = GL_FRAGMENT_SHADER,
+		GEOMETRY = GL_GEOMETRY_SHADER,
+		COMPUTE = GL_COMPUTE_SHADER
+	}ShaderType;
 
-		u32 CreateShader(cstring shaderRaw, ShaderType shaderType);
-
-		std::string LoadShader(const char* filename);
-	}
+	u32 CreateShader(cstring sPath, ShaderType sType);
 }
 
 #endif // !SETTLEMENT_SHADER_H
