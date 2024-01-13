@@ -13,6 +13,48 @@ static bool oglInitialized(u32 width, u32 height, SDL_Window* window)
         printf("Failed to create OpenGL context: %s\n", SDL_GetError());
     }
     glViewport(0, 0, width, height);
+
+	glewExperimental = GL_TRUE;
+	GLenum glewError = glewInit();
+
+	glEnable(GL_CULL_FACE);
+	glFrontFace(GL_CW);
+	glCullFace(GL_BACK);
+
+	if (glewError != GLEW_OK)
+	{
+		printf("Error initializing GLEW! %s\n", glewGetErrorString(glewError));
+	}
+
+	if (SDL_GL_SetSwapInterval(1) < 0)
+	{
+		auto error = SDL_GetError();
+		//TODO: Log error
+		//return false;
+	}
+	glMatrixMode(GL_PROJECTION); //TODO: Render Config
+	glLoadIdentity();
+	if (glGetError() != GL_NO_ERROR)
+	{
+		//TODO: Log error
+		//return false;
+	}
+	glMatrixMode(GL_MODELVIEW);
+	glLoadIdentity();
+
+	if (glGetError() != GL_NO_ERROR)
+	{
+		//TODO:: Log error
+		//return false;
+	}
+
+	//Initialize clear color
+	glClearColor(0.f, 0.f, 0.f, 1.f);
+	if (glGetError() != GL_NO_ERROR)
+	{
+		//TODO: Log error
+		//return false;
+	}
 }
 
 void oglMaterialInit(settlement::components::Material& m)
@@ -38,6 +80,8 @@ void oglMaterialInit(settlement::components::Material& m)
 	glUniform1i(glGetUniformLocation(m.shaderProgram, "texture1"), 0);
 	glUniform3f(glGetUniformLocation(m.shaderProgram, "uColor"), 1.0, 0.0, 1.0);
 }
+
+
 
 void oglMeshInit(settlement::components::Mesh& m)
 {

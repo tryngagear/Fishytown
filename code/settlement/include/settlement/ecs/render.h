@@ -68,10 +68,10 @@ namespace settlement
         };
 	}
     void Draw(flecs::entity& e, components::DrawObject& drawObject);
-    void AddMaterial(flecs::entity& e);
+    void AddMaterial(flecs::world& world, flecs::entity& e);
     flecs::entity CreateRendererEntity(flecs::world& world, cstring entityName, flecs::entity windowEntity);
-    flecs::entity CreateRenderableEntity(flecs::world& world, cstring entityName, flecs::entity& windowEntity);
-    flecs::entity CreateDrawObjectEntity(flecs::world& world, cstring entityName, flecs::entity& material, flecs::entity& parent);
+    flecs::entity CreateRenderableEntity(flecs::world& world);
+    flecs::entity CreateDrawObjectEntity(flecs::world& world, flecs::entity& material, flecs::entity& parent);
 }
 
 #endif // SETTLEMENT_ECS_RENDER_H

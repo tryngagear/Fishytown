@@ -1,6 +1,3 @@
-#include "components/rendering/rendering_component.h"
-#include "systems/rendering/rendering_system.h"
-#include "modules/rendering_module.h"
 
 using namespace settlement;
 
