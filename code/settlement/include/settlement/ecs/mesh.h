@@ -1,5 +1,5 @@
 #ifndef SETTLEMENT_ECS_MESH_H
-#define SEELEMENT_ECS_MESH_H
+#define SETTLEMENT_ECS_MESH_H
 
 #include <vector>
 #include <flecs.h>
@@ -7,11 +7,10 @@
 #include "common.h"
 #include "math_common.h"
 #include "geometry_common.h"
-#include "ecs/g/settlement_ogl.h"
 
 namespace settlement 
 {
-	enum MeshFlags
+	enum MeshFlag
 	{
 		//for later
 	};

@@ -1,5 +1,5 @@
 #include "ecs/mesh.h"
-
+#include "ecs/g/settlement_ogl.h"
 using namespace settlement;
 
 flecs::entity settlement::CreateMeshEntity(flecs::world& world, u32 meshFlags)
@@ -14,8 +14,8 @@ flecs::entity settlement::CreateMeshCubeEntity(flecs::world& world, flecs::entit
 	auto entity = world.entity()
 		.add<components::Mesh>();
 	components::Mesh& getMesh = *entity.get_mut<components::Mesh>();
-	getMesh.vertices.assign(geometry::cube_indicies, geometry::cube_indicies + 288);
-	getMesh.indices.assign(geometry::cube_vertices, geometry::cube_vertices + 36);
+	//getMesh.vertices.assign(geometry::cube_indicies, geometry::cube_indicies + 288);
+	//getMesh.indices.assign(geometry::cube_vertices, geometry::cube_vertices + 36);
 
 	return entity;
 }

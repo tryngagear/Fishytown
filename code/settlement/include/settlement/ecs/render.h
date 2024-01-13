@@ -23,12 +23,6 @@ namespace settlement
         };
 
         /*
-		* Renderable component
-		* Serves as a tag for the rendering system on which entities to render
-		* No entity should have more than one of these
-		*/
-		struct Renderable{};
-        /*
         *Tags
         * WindowRef: Relational tag for the window entity
         * Renderable: Tag for renderable entities, should only be one per entity
