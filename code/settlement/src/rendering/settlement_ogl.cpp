@@ -111,3 +111,37 @@ void oglMeshInit(settlement::components::Mesh& m)
 
 	glBindVertexArray(0);
 }
+
+
+void ogl_draw_mesh(flecs::entity e)
+{
+	auto mesh = e.get<settlement::components::Mesh>();
+	auto shader = e.target<settlement::components::MaterialRef>().get<settlement::components::Material>()->shaderProgram;
+	auto t = e.target<settlement::components::MaterialRef>().get<settlement::components::Material>()->textureData;
+	
+	glActiveTexture(GL_TEXTURE0);
+	glBindTexture(GL_TEXTURE_2D, t.textureID);
+
+	glUseProgram(shader);
+
+	mat4 ModelMat = GLM_MAT4_IDENTITY_INIT;
+	vec3 boot = { 0.0f, 0.0f, 0.0f };
+	mat4 ProjMat;
+	mat4 ViewMat;
+	mat4 mvp;
+
+	//glm_rotate_x(ModelMat, 0, ModelMat);
+	//glm_rotate_y(ModelMat, 0, ModelMat);
+	//glm_rotate_z(ModelMat, 0, ModelMat);
+	//glm_translate(ModelMat, vec3{ 0, 0, 0 });
+	glm_perspective(settlement::math::toRadians(45.0f), 800.0f / 600.0f, -1.0f, 20.0f, ProjMat);
+	
+	glUniformMatrix4fv(glGetUniformLocation(shader, "model"), 1, GL_FALSE, ModelMat[0]);
+	glUniformMatrix4fv(glGetUniformLocation(shader, "view"), 1, GL_FALSE, ViewMat[0]);
+	glUniformMatrix4fv(glGetUniformLocation(shader, "projection"), 1, GL_FALSE, ProjMat[0]);
+	
+	glBindVertexArray(mesh->vao);
+	glDrawElements(GL_TRIANGLES, mesh->indices.size(), GL_UNSIGNED_INT, 0);
+	//glDrawArrays(GL_TRIANGLES, 0, 36);
+	glBindVertexArray(0);
+}

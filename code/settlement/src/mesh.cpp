@@ -13,9 +13,9 @@ flecs::entity settlement::CreateMeshCubeEntity(flecs::world& world, flecs::entit
 {
 	auto entity = world.entity()
 		.add<components::Mesh>();
-	auto getMesh = entity.get_mut<components::Mesh>();
-	getMesh->vertices.assign(geometry::cube_indicies, geometry::cube_indicies + 288);
-	getMesh->indices.assign(geometry::cube_vertices, geometry::cube_vertices + 36);
+	components::Mesh& getMesh = *entity.get_mut<components::Mesh>();
+	getMesh.vertices.assign(geometry::cube_indicies, geometry::cube_indicies + 288);
+	getMesh.indices.assign(geometry::cube_vertices, geometry::cube_vertices + 36);
 
 	return entity;
 }

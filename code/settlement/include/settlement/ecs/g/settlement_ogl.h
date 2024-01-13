@@ -6,6 +6,7 @@
 #include "headers/_shader.h"
 
 #include "common.h"
+#include "math_common.h"
 
 #include "ecs/window.h"
 #include "ecs/material.h"

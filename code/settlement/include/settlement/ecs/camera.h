@@ -2,7 +2,7 @@
 #define SETTLEMENT_ECS_CAMERA_H
 
 #include "headers/_camera.h"
-#include "settlement_core/math/Vec.hpp"
+
 namespace settlement
 {
 	namespace components 
@@ -36,6 +36,7 @@ namespace settlement
 
 	}
 
+	void CameraGetViewMatrix(const components::Position& p, const components::Camera& camera, mat4 dest);
 	flecs::entity CreateCameraEntity(flecs::world& world, math::Vec3f position, float fov = 45, float aspect = 1.8, float near = 1, float far = 10, float yaw = -90.0f, float pitch = 0.0f);
 }
 

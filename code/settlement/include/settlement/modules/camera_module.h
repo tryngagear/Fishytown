@@ -1,7 +1,7 @@
 #ifndef SETTLEMENT_MODULES_CAMERA_H
 #define SETTLEMENT_MODULES_CAMERA_H
 
-#include "headers/camera.h"
+#include "headers/_camera.h"
 
 namespace settlement
 {
