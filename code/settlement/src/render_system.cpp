@@ -1,32 +1,23 @@
 #include "settlement/ecs/render.h"
-#include "settlement_core/window.h"
-#include "settlement_core/logger.h"
-#include "SDL2/SDL.h"
 
 using namespace settlement;
 
-static bool bgfxInitialize(u32 width, u32 height, bgfx::RendererType::Enum backendType, SDL_Window* window)
+void systems::RenderUpdateSystem(flecs::entity& e, components::Renderer& renderer)
 {
-    core::WindowHandle handle = core::window_gethandle(window);
-    if(!handle) {
-        core::LogError("Failed to get window handle");
-        return false;
-    }
 
-    bgfx::PlatformData pd;
-    pd.ndt = nullptr;
-    pd.context = nullptr;
-    pd.backBuffer = nullptr;
-    pd.nwh = handle;
-
-    bgfx::Init init;
-    init.type = backendType;
-    init.platformData = pd;
-    init.resolution.width = width;
-    init.resolution.height = height;
-
-    bgfx::init(init);
-    return true;
 }
 
+void systems::RenderableUpdateSystem(flecs::entity& e, components::Renderable& renderable)
+{
+
+}
+
+void systems::RenderOnEventSystem(flecs::iter& it, size_t i, components::Renderer& renderer)
+{
+	auto eventType = it.event().name();
+	if (eventType == events::OnAddMaterial::Name())
+	{
+		oglMaterialInit(*it.event().get_mut<components::Material>());//for the time being this is statically here
+	}
+}
 

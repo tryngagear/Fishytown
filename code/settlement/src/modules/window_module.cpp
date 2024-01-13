@@ -5,8 +5,8 @@ using namespace settlement;
 
 void modules::WindowModule::RegisterComponents(flecs::world& world)
 {
-    world.component<components::MainWindow>();
-    world.component<components::Window>();
+	world.component<components::MainWindow>();
+	world.component<components::Window>();
 }
 
 void modules::WindowModule::RegisterSystems(flecs::world& world)
@@ -15,8 +15,8 @@ void modules::WindowModule::RegisterSystems(flecs::world& world)
 		.each(systems::WindowUpdateSystem);
 }
 
-void modules::WindowModule::RegisterEvents(flecs::world &world)
-{	
+void modules::WindowModule::RegisterEvents(flecs::world& world)
+{
 	world.observer<components::Window>("OnWindowEvent")
 		.event<events::OnWindowResize>()
 		.each(systems::WindowOnEventSystem);

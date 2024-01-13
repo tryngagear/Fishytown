@@ -3,6 +3,7 @@ sdl/2.28.5
 flecs/3.2.8
 bgfx/cci.20230216
 glew/2.1.0
+cglm/0.9.1
 
 [generators]
 CMakeDeps

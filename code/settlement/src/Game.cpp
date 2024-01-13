@@ -1,5 +1,6 @@
 #include "settlement/Game.h"
 #include "SDL2/SDL.h"
+#include <iostream>
 
 #include "modules/window_module.h"
 #include "modules/render_module.h"
@@ -97,22 +98,31 @@ Game::~Game()
 
 bool Game::Initialize(core::ApplicationConfig config)
 {
+	printf("Initializing game\n");
 	if (!Application::Initialize(config)) {
+		printf("Error initializing application\n");
 		return false;
 	}
-
+	
 	// Init SDL2
 	if (!InitSDL(SDL_INIT_EVERYTHING)) {
+		//TODO: Log error
+		return false;
+	}
+	// Init OpenGL
+	if (!InitOpenGL()) {
+		//TODO: Log error
+		printf("Error initializing OpenGL\n");
 		core::LogError("Failed to initialize SDL2");
 		return false;
 	}
-
+	
 	// Initialize simulation
 	if (!InitializeSimulation()) {
 		core::LogError("Failed to initialize simulation");
 		return false;
 	}
-
+	
 	return true;
 }
 

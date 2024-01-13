@@ -3,9 +3,9 @@
 
 #include "Vec.hpp"
 
-namespace Settlement 
+namespace settlement 
 {
-	namespace Math 
+	namespace math 
 	{
 		/*****Color Creation Code*****/
 		inline RGBAf make_colorf(u8 r, u8 g, u8 b, u8 a = 255) {	return { r / 255.0f, g / 255.0f, b / 255.0f, a / 255.0f }; }
