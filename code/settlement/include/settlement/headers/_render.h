@@ -19,9 +19,9 @@
 #define RENDER_BACKEND_OPENGL
 
 #if defined(RENDER_BACKEND_BGFX)
-#include "ecs/g/settlement_bgfx.h"
+#include "ecs/settlement_bgfx.h"
 #elif defined(RENDER_BACKEND_OPENGL)
-#include "ecs/g/settlement_ogl.h"
+#include "ecs/settlement_ogl.h"
 #endif
 
 #endif // !SETTLEMENT_HEADERS_RENDER_H

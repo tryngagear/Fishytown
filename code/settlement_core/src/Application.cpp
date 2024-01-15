@@ -21,12 +21,6 @@ bool Application::InitSDL(u32 flags)
 	return true;
 }
 
-bool Application::InitOpenGL()
-{
-	// Initialize OpenGL
-	return true;
-}
-
 void Application::QuitSDL()
 {
 	SDL_Quit();

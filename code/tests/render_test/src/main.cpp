@@ -8,14 +8,14 @@
 
 #include "SDL2/SDL.h"
 
+#include "settlement/RenderTest.h"
+
 #include "config.h"
 #include "settlement_core/logger.h"
 
-#include "settlement/Game.h"
-
 using namespace settlement;
 
-std::unique_ptr<Game> game;
+std::unique_ptr<RenderTest> renderTest;
 
 int CreateConsole()
 {
@@ -32,20 +32,18 @@ int CreateConsole()
 //SDL2 main
 int main(int argc, char* argv[])
 {
-	game = std::make_unique<Game>();
+	renderTest = std::make_unique<RenderTest>();
 
 	core::ApplicationConfig config{};
 	config.windowTitle = GAME_NAME;
 	config.width = 800;
 	config.height = 600;
-	config.glMajorVersion = 3;
-	config.glMinorVersion = 3;
 
-	if (game->Initialize(config))
+	if (renderTest->Initialize(config))
 	{
-		game->Update();
-		game->Shutdown();
+		renderTest->Update();
+		renderTest->Shutdown();
 	}
 
-	return game->GetExitCode();
+	return renderTest->GetExitCode();
 }

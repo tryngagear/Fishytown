@@ -29,11 +29,6 @@ bool Game::InitializeSimulation()
 
 	this->windowTable = window.table();
 
-	//  Initialize rendering
-	auto renderer = CreateRendererEntity(world, "MainRenderer", window);
-
-	core::LogDebug("Main Renderer created!");
-
 	return true;
 }
 
@@ -98,25 +93,18 @@ Game::~Game()
 
 bool Game::Initialize(core::ApplicationConfig config)
 {
-	printf("Initializing game\n");
 	if (!Application::Initialize(config)) {
-		printf("Error initializing application\n");
+		core::LogError("Failed to initialize Application");
 		return false;
 	}
 	
 	// Init SDL2
 	if (!InitSDL(SDL_INIT_EVERYTHING)) {
 		//TODO: Log error
-		return false;
-	}
-	// Init OpenGL
-	if (!InitOpenGL()) {
-		//TODO: Log error
-		printf("Error initializing OpenGL\n");
 		core::LogError("Failed to initialize SDL2");
 		return false;
 	}
-	
+
 	// Initialize simulation
 	if (!InitializeSimulation()) {
 		core::LogError("Failed to initialize simulation");

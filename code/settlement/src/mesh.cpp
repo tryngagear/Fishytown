@@ -1,5 +1,5 @@
 #include "ecs/mesh.h"
-#include "ecs/g/settlement_ogl.h"
+#include "ecs/settlement_ogl.h"
 using namespace settlement;
 
 flecs::entity settlement::CreateMeshEntity(flecs::world& world, u32 meshFlags)

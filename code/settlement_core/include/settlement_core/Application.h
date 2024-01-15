@@ -16,7 +16,6 @@ namespace core
 	{
 		cstring windowTitle;
 		u32 width, height;
-		u8 glMajorVersion, glMinorVersion;
 	};
 
 	/*
@@ -35,7 +34,6 @@ namespace core
 		void DestroyConsole();
 
 		bool InitSDL(u32 flags);
-		bool InitOpenGL();
 		void QuitSDL();
 
 		virtual void PoolEvents() = 0;

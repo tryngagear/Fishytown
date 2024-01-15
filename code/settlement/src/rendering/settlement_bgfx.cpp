@@ -1,4 +1,4 @@
-#include "ecs/g/settlement_bgfx.h"
+#include "rendering/settlement_bgfx.h"
 
 static bool bgfxInitialize(u32 width, u32 height, bgfx::RendererType::Enum backendType, SDL_Window* window)
 {
