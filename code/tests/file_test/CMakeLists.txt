@@ -18,3 +18,5 @@ set_target_properties(${PROJECT_NAME} PROPERTIES OUTPUT_NAME "file_test")
 target_link_libraries(${PROJECT_NAME} PRIVATE ${SDL2_LIBRARIES})
 
 target_link_libraries(${PROJECT_NAME} PRIVATE settlement_core)
+
+target_link_libraries(${PROJECT_NAME} PRIVATE settlement)

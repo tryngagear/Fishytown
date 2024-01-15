@@ -2,6 +2,7 @@
 #define GRAPHICS_MATH_H
 
 #include "Vec.hpp"
+#include "constants.h"
 
 namespace settlement 
 {
@@ -19,9 +20,12 @@ namespace settlement
 		inline RGBAi make_colori(f32 r, f32 g, f32 b, f32 a = 1.0f) { return { (u8)(r * 255), (u8)(g * 255), (u8)(b * 255), (u8)(a * 255) }; }
 
 		/*****Color Conversion Code*****/
-		inline RGBAf to_colorf(RGBAi color) { return { color.x / 255.0f, color.y / 255.0f, color.z / 255.0f, color.w / 255.0f }; }
-		inline RGBAi to_colori(RGBAf color) { return { (u8)(color.x * 255), (u8)(color.y * 255), (u8)(color.z * 255), (u8)(color.w * 255) }; }
+		inline RGBAf to_colorf(RGBAi color) { return { color.r / 255.0f, color.g / 255.0f, color.b / 255.0f, color.w / 255.0f }; }
+		inline RGBAi to_colori(RGBAf color) { return { (u8)(color.r * 255), (u8)(color.g * 255), (u8)(color.b * 255), (u8)(color.a * 255) }; }
 
+		/*****ANGLES*****/
+		inline const float toRadians(const float degrees) { return degrees * (PI / 180.0f); }
+		inline const float toDegrees(const float radians) { return radians * (180.0f / PI); }
 	}
 }
 

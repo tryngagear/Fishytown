@@ -4,7 +4,194 @@
 #include <cmath>
 
 #include "settlement_core/types.h"
+#define CGLM_USE_ANONYMOUS_STRUCT
+#include "cglm/cglm.h"
+//#include "cglm/types-struct.h"
+#define VEC3_ZERO	GLM_VEC3_ZERO_INIT
+#define VEC3_ONE	GLM_VEC3_ONE_INIT
 
+namespace settlement
+{
+	namespace  math
+	{
+	/************************************/
+	/*	    VEC WRAPPER CLASSES			*/
+	/************************************/
+		/*****Vec2 Struct*******/
+		struct Vec2f { vec2 xy; };
+		struct Vec2i { vec2 xy; };
+		/*****Vec3 Struct*******/
+		typedef union Vec3f {
+			vec3 raw;
+			struct {
+				float x;
+				float y;
+				float z;
+			};
+			struct {
+				float r;
+				float g;
+				float b;
+			};
+			float operator[](int i) const { return raw[i]; }
+			float& const operator[](int i) { return raw[i]; }
+			bool operator==(Vec3f a) { return glm_vec3_eqv(raw, a.raw); }
+
+			Vec3f operator +=(Vec3f a) {glm_vec3_add(raw, a.raw, raw); return *this; }
+			Vec3f operator -=(Vec3f a) {glm_vec3_sub(raw, a.raw, raw); return *this; }
+			Vec3f operator *=(Vec3f a) {glm_vec3_mul(raw, a.raw, raw); return *this; }
+			Vec3f operator /=(Vec3f a) {glm_vec3_div(raw, a.raw, raw); return *this; }
+		};
+		typedef union Vec3i {
+			ivec3 raw;
+			struct {
+				float x;
+				float y;
+				float z;
+			};
+			struct {
+				float r;
+				float g;
+				float b;
+			};
+			int operator[](int i) const { return raw[i]; }
+			int& const operator[](int i) { return raw[i]; }
+
+			Vec3i operator +=(Vec3i a) { glm_ivec3_add(raw, a.raw, raw); return *this; }
+			Vec3i operator -=(Vec3i a) { glm_ivec3_sub(raw, a.raw, raw); return *this; }
+			Vec3i operator *=(Vec3i a) { glm_ivec3_mul(raw, a.raw, raw); return *this; }
+		};
+		
+		/*****Vec4 Struct*******/
+		typedef union Vec4f {
+			vec4 raw;
+			struct {
+				float x;
+				float y;
+				float z;
+				float w;
+			};
+			struct {
+				float r;
+				float g;
+				float b;
+				float a;
+			};
+			float operator[](int i) const { return raw[i]; }
+			float& const operator[](int i) { return raw[i]; }
+			bool operator==(Vec4f a) { return glm_vec3_eqv(raw, a.raw); }
+
+			Vec4f operator +=(Vec4f a) { glm_vec4_add(raw, a.raw, raw); return *this; }
+			Vec4f operator -=(Vec4f a) { glm_vec4_sub(raw, a.raw, raw); return *this; }
+			Vec4f operator *=(Vec4f a) { glm_vec4_mul(raw, a.raw, raw); return *this; }
+			Vec4f operator /=(Vec4f a) { glm_vec4_div(raw, a.raw, raw); return *this; }
+		};
+		typedef union Vec4i {
+			ivec4 raw;
+			struct {
+				float x;
+				float y;
+				float z;
+				float w;
+			};
+			struct {
+				float r;
+				float g;
+				float b;
+				float a;
+			};
+			int operator[](int i) const { return raw[i]; }
+			int& const operator[](int i) { return raw[i]; }
+
+			Vec4i operator +=(Vec3i a) { glm_ivec4_add(raw, a.raw, raw); return *this; }
+			Vec4i operator -=(Vec3i a) { glm_ivec4_sub(raw, a.raw, raw); return *this; }
+			Vec4i operator *=(Vec3i a) { glm_ivec4_mul(raw, a.raw, raw); return *this; }
+		};
+
+	using RGBAf = Vec4f;
+	using RGBAi = Vec4i;
+	/************************************/
+	/*	    VEC WRAPPER FUNCTIONS		*/
+	/************************************/
+		/*****Vec2 Functions*****/
+		/*****Vec3 Functions*****/
+
+		inline Vec3f operator+(Vec3f a, Vec3f b)
+		{
+			Vec3f d;
+			glm_vec3_add(a.raw, b.raw, d.raw);
+			return d;
+		}
+
+		inline Vec3f operator+(Vec3f a, f32 b)
+		{
+			Vec3f d;
+			glm_vec3_adds(a.raw, b, d.raw);
+			return d;
+		}
+
+		inline Vec3f operator-(Vec3f a, Vec3f b)
+		{
+			Vec3f d;
+			glm_vec3_sub(a.raw, b.raw, d.raw);
+			return d;
+		}
+		
+		inline Vec3f operator-(Vec3f a, f32 b)
+		{
+			Vec3f d;
+			glm_vec3_subs(a.raw, b, d.raw);
+			return d;
+		}
+
+		inline Vec3f operator*(Vec3f a, Vec3f b)
+		{
+			Vec3f d;
+			glm_vec3_mul(a.raw, b.raw, d.raw);
+			return d;
+		}
+
+		inline Vec3f operator*(Vec3f a, f32 b)
+		{
+			Vec3f d;
+			glm_vec3_scale(a.raw, b, d.raw);
+			return d;
+		}
+
+		inline Vec3f operator/(Vec3f a, Vec3f b)
+		{
+			Vec3f d;
+			glm_vec3_div(a.raw, b.raw, d.raw);
+			return d;
+		}
+
+		inline Vec3f operator/(Vec3f a, f32 b)
+		{
+			Vec3f d;
+			glm_vec3_divs(a.raw, b, d.raw);
+			return d;
+		}
+
+		inline Vec3f normalise(Vec3f a)		{ glm_normalize(a.raw); }
+		inline Vec3f dot(Vec3f a, Vec3f b)  { glm_dot(a.raw, b.raw); }
+		inline Vec3f cross(Vec3f a, Vec3f b)
+		{
+			Vec3f d;
+			glm_vec3_cross(a.raw, b.raw, d.raw);
+			return d;
+		}
+		inline Vec3f cross_normalize(Vec3f a, Vec3f b)
+		{
+			Vec3f d{VEC3_ZERO};
+			glm_vec3_crossn(a.raw, b.raw, d.raw);
+			return d;
+		}
+	
+		/*****vec4 Functions*****/
+	}
+}
+
+#ifdef OLD_VEC
 #define VEC3F_ZERO settlement::math::Vec3f{0.0f, 0.0f, 0.0f}
 
 namespace settlement
@@ -200,4 +387,5 @@ namespace settlement
 		inline Vec4<T> lerp(const Vec4<T>& a, const Vec4<T>& b, const int& start, const int& end, const int& t) { return a + (b - a) * (t - start) / (end - start); }
 	}
 }
+#endif // OLD_VEC
 #endif // !VEC_3_H
