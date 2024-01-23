@@ -17,7 +17,7 @@ void systems::RenderOnEventSystem(flecs::iter& it, size_t i, components::Rendere
 	auto eventType = it.event().name();
 	if (eventType == events::OnAddMaterial::Name())
 	{
-		oglMaterialInit(*it.event().get_mut<components::Material>());//for the time being this is statically here
+
 	}
 }
 

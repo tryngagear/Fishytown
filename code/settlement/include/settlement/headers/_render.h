@@ -16,12 +16,12 @@
 #include "ecs/window.h"
 
 
-#define RENDER_BACKEND_OPENGL
+#define RENDER_BACKEND_VULKAN
 
 #if defined(RENDER_BACKEND_BGFX)
-#include "ecs/settlement_bgfx.h"
+#include "rendering/settlement_bgfx.h"
 #elif defined(RENDER_BACKEND_OPENGL)
-#include "ecs/settlement_ogl.h"
+#include "rendering/settlement_ogl.h"
 #endif
 
 #endif // !SETTLEMENT_HEADERS_RENDER_H

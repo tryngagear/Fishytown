@@ -3,7 +3,7 @@
 #include <vector>
 #include "rendering/Vulkan/settlement_vk.h"
 
-bool InitializeVulkanRenderer(const settlement::components::Window* window ,vulkan_renderer& renderer) {
+bool InitializeVulkanRenderer(const settlement::components::Window* window ,vulkan_renderer* renderer) {
     if (!vk_init_instance(window, renderer))
         return false;
     if (!vk_create_surface(window, renderer))
@@ -12,13 +12,13 @@ bool InitializeVulkanRenderer(const settlement::components::Window* window ,vulk
 		return false;
     if (!vk_create_logical_device(renderer))
         return false;
-    vk_create_swap_chain(renderer.surface, window, renderer);
+    vk_create_swap_chain(renderer->surface, window, renderer);
 	if (!vk_create_image_views(renderer))
 		return false;
 	return true;
 }
 
-bool vk_init_instance(const settlement::components::Window* window, vulkan_renderer& renderer) {
+bool vk_init_instance(const settlement::components::Window* window, vulkan_renderer* renderer) {
     VkApplicationInfo appInfo{};
     appInfo.sType = VK_STRUCTURE_TYPE_APPLICATION_INFO;
     appInfo.pApplicationName = "Settlement Name";
@@ -28,70 +28,80 @@ bool vk_init_instance(const settlement::components::Window* window, vulkan_rende
     appInfo.apiVersion = VK_API_VERSION_1_0;
 
     u32 extensionCount = 0;
-    const char** extensions = nullptr;
-  
-    if (!SDL_Vulkan_GetInstanceExtensions(window->handle, &extensionCount, extensions)) {
-		core::LogError("Failed to get SDL Vulkan extensions!");
+    const char** extensions = NULL;
+	
+	auto SDL_error = SDL_Vulkan_GetInstanceExtensions(window->handle, &extensionCount, nullptr);
+
+    if (!SDL_error) {
+		core::LogError("Failed to get SDL Vulkan extension size! Error Code: %i");
+		return false;
+	}
+	extensions = new const char*[extensionCount];
+	SDL_error = SDL_Vulkan_GetInstanceExtensions(window->handle, &extensionCount, extensions);
+	if (!SDL_error) {
+		core::LogError("Failed to get SDL Vulkan extensions! Error Code: %i");
+		return false;
 	}
 
-    extensions = new const char* [extensionCount];
-    
-    VkInstanceCreateInfo createInfo{
-        VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO, //sType
-        nullptr,                                //pNext
-        0,                                      //flags
-        &appInfo,                               //pApplicationInfo
-        0,                                      //enabledLayerCount
-        nullptr,                                //ppEnabledLayerNames
-        extensionCount,                                      //enabledExtensionCount
-        extensions,
-    };
-
-    if (vkCreateInstance(&createInfo, nullptr, &renderer.instance) != VK_SUCCESS) {
+    VkInstanceCreateInfo createInfo{};
+	createInfo.sType = VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO,	//sType
+	//createInfo.pNext = nullptr;									//pNext
+	//createInfo.flags = 0;										//flags
+	createInfo.pApplicationInfo = &appInfo;						//pApplicationInfo
+	createInfo.enabledLayerCount = 0;							//enabledLayerCount
+	createInfo.ppEnabledLayerNames = nullptr;					//ppEnabledLayerNames
+	createInfo.enabledExtensionCount = extensionCount;			//enabledExtensionCount
+	createInfo.ppEnabledExtensionNames = extensions;			//ppEnabledExtensionNames
+	auto error = vkCreateInstance(&createInfo, nullptr, &renderer->instance);
+    if (error != VK_SUCCESS) {
+		core::LogError("Failed to create Vulkan instance! Error Code: %i", error);
         return false;
     }
+	return true;
 }
 
-bool vk_create_surface(const settlement::components::Window* window, vulkan_renderer& renderer) {
-    if (!SDL_Vulkan_CreateSurface(window->handle, renderer.instance, &renderer.surface)) {
+bool vk_create_surface(const settlement::components::Window* window, vulkan_renderer* renderer) {
+    if (!SDL_Vulkan_CreateSurface(window->handle, renderer->instance, &renderer->surface)) {
+		core::LogError("Failed to create Vulkan surface!");
         return false;
     }
     return true;
 }
 
-bool vk_pick_physical_device(vulkan_renderer& renderer)
+bool vk_pick_physical_device(vulkan_renderer* renderer)
 {
     u32 deviceCount = 0;
-    vkEnumeratePhysicalDevices(renderer.instance, &deviceCount, nullptr);
+    vkEnumeratePhysicalDevices(renderer->instance, &deviceCount, nullptr);
 
     if (deviceCount == 0) {
+		core::LogError("Failed to find GPUs with Vulkan support!");
         return false;
     }
 
     std::vector<VkPhysicalDevice> devices(deviceCount);
-    vkEnumeratePhysicalDevices(renderer.instance, &deviceCount, devices.data());
+    vkEnumeratePhysicalDevices(renderer->instance, &deviceCount, devices.data());
 
     for (const auto& device : devices) {
-        if (is_device_suitable(device, renderer.surface)) {
-            renderer.physicalDevice = device;
+        if (is_device_suitable(device, renderer->surface)) {
+            renderer->physicalDevice = device;
             break;
         }
     }
-    if (renderer.physicalDevice == VK_NULL_HANDLE) {
+    if (renderer->physicalDevice == VK_NULL_HANDLE) {
+		core::LogError("Failed to find a suitable GPU!");
         return false;
 	}
 }
 
 bool is_device_suitable(VkPhysicalDevice device, const VkSurfaceKHR surface) {
-    std::optional<u32> graphicsFamily;
-    vk_find_queue_families(device, surface);
+    vulkan_indices vki = vk_find_queue_families(device, surface);
     bool extensionsSupported = vk_check_device_extension_support(device);
     bool swapChainAdequate = false;
     if (extensionsSupported) {
         swap_chain_support_details scs = vk_query_swap_chain_support(device, surface);
         swapChainAdequate = !scs.formats.empty() && !scs.presentModes.empty();
     }
-    return graphicsFamily.has_value() && extensionsSupported && swapChainAdequate;
+    return vki.isComplete() && extensionsSupported && swapChainAdequate;
 }
 
 bool vk_check_device_extension_support(VkPhysicalDevice device) {
@@ -108,8 +118,8 @@ bool vk_check_device_extension_support(VkPhysicalDevice device) {
     return requiredExtensions.empty();
 }
 
-bool vk_create_logical_device(vulkan_renderer& renderer) {
-	vulkan_indices indices = vk_find_queue_families(renderer.physicalDevice, renderer.surface);
+bool vk_create_logical_device(vulkan_renderer* renderer) {
+	vulkan_indices indices = vk_find_queue_families(renderer->physicalDevice, renderer->surface);
 
 	std::vector<VkDeviceQueueCreateInfo> queueCreateInfos{};
     std::set<u32> uniqueQueueFamilies = { indices.graphicsFamily.value(), indices.presentFamily.value() };
@@ -134,11 +144,12 @@ bool vk_create_logical_device(vulkan_renderer& renderer) {
 	createInfo.enabledExtensionCount = deviceExtensions.size();
     createInfo.ppEnabledExtensionNames = deviceExtensions.data();
 
-    if (vkCreateDevice(renderer.physicalDevice, &createInfo, nullptr, &renderer.device) != VK_SUCCESS) {
+    if (vkCreateDevice(renderer->physicalDevice, &createInfo, nullptr, &renderer->device) != VK_SUCCESS) {
+		core::LogError("Failed to create logical device!");
 		return false;
 	}
-    vkGetDeviceQueue(renderer.device, indices.graphicsFamily.value(), 0, &renderer.graphicsQueue);
-    vkGetDeviceQueue(renderer.device, indices.presentFamily.value(), 0, &renderer.presentQueue);
+    vkGetDeviceQueue(renderer->device, indices.graphicsFamily.value(), 0, &renderer->graphicsQueue);
+    vkGetDeviceQueue(renderer->device, indices.presentFamily.value(), 0, &renderer->presentQueue);
 	return true;
 }
 
@@ -220,8 +231,8 @@ VkExtent2D vk_choose_swap_extent(const VkSurfaceCapabilitiesKHR& capabilities, c
 	return actualExtent;
 }
 
-void vk_create_swap_chain(const VkSurfaceKHR surface, const settlement::components::Window* window, vulkan_renderer& renderer) {
-	swap_chain_support_details swapChainSupport = vk_query_swap_chain_support(renderer.physicalDevice, surface);
+void vk_create_swap_chain(const VkSurfaceKHR surface, const settlement::components::Window* window, vulkan_renderer* renderer) {
+	swap_chain_support_details swapChainSupport = vk_query_swap_chain_support(renderer->physicalDevice, surface);
 	VkSurfaceFormatKHR surfaceFormat = vk_choose_swap_surface_format(swapChainSupport.formats);
 	VkPresentModeKHR presentMode = vk_choose_swap_present_mode(swapChainSupport.presentModes);
 	VkExtent2D extent = vk_choose_swap_extent(swapChainSupport.capabilities, window);
@@ -238,7 +249,7 @@ void vk_create_swap_chain(const VkSurfaceKHR surface, const settlement::componen
 	createInfo.imageExtent = extent;
 	createInfo.imageArrayLayers = 1;//always 1 unless stereoscopic 3d
 	createInfo.imageUsage = VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT;//consider VK_IMAGE_USAGE_TRANSFER_DST_BIT for post-processing
-	vulkan_indices indices = vk_find_queue_families(renderer.physicalDevice, surface);
+	vulkan_indices indices = vk_find_queue_families(renderer->physicalDevice, surface);
 	u32 queueFamilyIndices[] = { indices.graphicsFamily.value(), indices.presentFamily.value() };
     if (indices.graphicsFamily != indices.presentFamily) {
 		createInfo.imageSharingMode = VK_SHARING_MODE_CONCURRENT;//consider VK_SHARING_MODE_EXCLUSIVE for performance
@@ -256,14 +267,14 @@ void vk_create_swap_chain(const VkSurfaceKHR surface, const settlement::componen
 	createInfo.clipped = VK_TRUE;//consider
 }
 
-bool vk_create_image_views(vulkan_renderer& renderer) {
-    renderer.swapChainImageViews.resize(renderer.swapChainImages.size());
-    for (u32 i = 0; i < renderer.swapChainImages.size(); i++) {
+bool vk_create_image_views(vulkan_renderer* renderer) {
+    renderer->swapChainImageViews.resize(renderer->swapChainImages.size());
+    for (u32 i = 0; i < renderer->swapChainImages.size(); i++) {
 		VkImageViewCreateInfo createInfo{};
 		createInfo.sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO;
-		createInfo.image = renderer.swapChainImages[i];
+		createInfo.image = renderer->swapChainImages[i];
 		createInfo.viewType = VK_IMAGE_VIEW_TYPE_2D;
-		createInfo.format = renderer.swapChainImageFormat;
+		createInfo.format = renderer->swapChainImageFormat;
 		createInfo.components.r = VK_COMPONENT_SWIZZLE_IDENTITY;
 		createInfo.components.g = VK_COMPONENT_SWIZZLE_IDENTITY;
 		createInfo.components.b = VK_COMPONENT_SWIZZLE_IDENTITY;
@@ -273,19 +284,19 @@ bool vk_create_image_views(vulkan_renderer& renderer) {
 		createInfo.subresourceRange.levelCount = 1;//no plans for 3d
 		createInfo.subresourceRange.baseArrayLayer = 0;//consider
 		createInfo.subresourceRange.layerCount = 1;//consider
-		if (vkCreateImageView(renderer.device, &createInfo, nullptr, &renderer.swapChainImageViews[i]) != VK_SUCCESS) {
+		if (vkCreateImageView(renderer->device, &createInfo, nullptr, &renderer->swapChainImageViews[i]) != VK_SUCCESS) {
 			return false;
 		}
 	}
 	return true;
 }
 
-void vk_destroy_renderer(vulkan_renderer& renderer) {
-	for (auto imageView : renderer.swapChainImageViews) {
-		vkDestroyImageView(renderer.device, imageView, nullptr);
+void vk_destroy_renderer(vulkan_renderer* renderer) {
+	for (auto imageView : renderer->swapChainImageViews) {
+		vkDestroyImageView(renderer->device, imageView, nullptr);
 	}
-    vkDestroySwapchainKHR(renderer.device, renderer.swapChain, nullptr);
-    vkDestroySurfaceKHR(renderer.instance, renderer.surface, nullptr);
-	vkDestroyDevice(renderer.device, nullptr);
-	vkDestroyInstance(renderer.instance, nullptr);
+    vkDestroySwapchainKHR(renderer->device, renderer->swapChain, nullptr);
+    vkDestroySurfaceKHR(renderer->instance, renderer->surface, nullptr);
+	vkDestroyDevice(renderer->device, nullptr);
+	vkDestroyInstance(renderer->instance, nullptr);
 }

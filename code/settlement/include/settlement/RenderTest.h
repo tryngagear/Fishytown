@@ -5,7 +5,7 @@
 #include "flecs.h"
 
 #include "settlement_core/Application.h"
-#include "ecs/settlement_vk.h"
+#include "rendering/Vulkan/settlement_vk.h"
 
 namespace settlement
 {

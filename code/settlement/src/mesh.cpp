@@ -1,5 +1,5 @@
 #include "ecs/mesh.h"
-#include "ecs/settlement_ogl.h"
+#include "rendering/settlement_ogl.h"
 using namespace settlement;
 
 flecs::entity settlement::CreateMeshEntity(flecs::world& world, u32 meshFlags)
@@ -22,7 +22,7 @@ flecs::entity settlement::CreateMeshCubeEntity(flecs::world& world, flecs::entit
 
 void settlement::MeshInit(flecs::entity& e)
 {
-	oglMeshInit(*e.get_mut<components::Mesh>());//just hardcode this here for now
+	//oglMeshInit(*e.get_mut<components::Mesh>());//just hardcode this here for now
 }
 
 void settlement::DrawMesh(flecs::entity& e)

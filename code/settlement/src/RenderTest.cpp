@@ -19,7 +19,7 @@ bool RenderTest::InitializeSimulation()
 		config.windowTitle,
 		config.width,
 		config.height,
-		SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE //| SDL_WINDOW_VULKAN
+		SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE | SDL_WINDOW_VULKAN
 	};
 
 	auto window = CreateWindowEntity(world, "MainWindow", windowSettings);	
@@ -27,7 +27,10 @@ bool RenderTest::InitializeSimulation()
 
 	core::LogDebug("Main Window created!");
 	vulkan_renderer renderer;
-	InitializeVulkanRenderer(window.get<components::Window>(), renderer);
+	if (!InitializeVulkanRenderer(window.get<components::Window>(), &renderer)) {
+		exitCode = -1;
+		return false;
+	}
 
 	this->windowTable = window.table();
 
