@@ -2,3 +2,5 @@ name,commit
 x-watcher,5fd645d
 stb_image,0bc88af
 physfs,7931b9b
+spirv_tools,79ce836
+glslang, 79ce836

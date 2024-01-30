@@ -6,6 +6,7 @@ glew/2.1.0
 cglm/0.9.1
 vulkan-loader/1.3.268.0
 vulkan-headers/1.3.268.0
+spirv-cross/cci.20211113
 glslang/11.7.0
 
 [generators]

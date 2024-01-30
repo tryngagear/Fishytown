@@ -1,8 +1,12 @@
 #ifndef SETTLEMENT_RENDER_TEST_H
 #define SETTLEMENT_RENDER_TEST_H
 
+#include <map>
+
 #include "SDL2/SDL.h"
 #include "flecs.h"
+
+#include "scene.h"
 
 #include "settlement_core/Application.h"
 #include "rendering/Vulkan/settlement_vk.h"
@@ -13,7 +17,7 @@ namespace settlement
 	{
 		flecs::world world;
 		flecs::table windowTable;
-		vulkan_renderer renderer;
+		std::map<std::string, std::unique_ptr<Scene>> scenes;
 
 	protected:
 
@@ -31,6 +35,7 @@ namespace settlement
 		virtual bool Initialize(core::ApplicationConfig config);
 		virtual void Update();
 		virtual void Shutdown();
+		void CreateTestScene();
 
 		virtual cstring GetApplicationName() const { return "Settlement Engine Render Test"; }
 	};

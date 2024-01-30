@@ -26,6 +26,7 @@ bool RenderTest::InitializeSimulation()
 	SetMainWindow(window);
 
 	core::LogDebug("Main Window created!");
+
 	vulkan_renderer renderer;
 	if (!InitializeVulkanRenderer(window.get<components::Window>(), &renderer)) {
 		exitCode = -1;
@@ -33,6 +34,9 @@ bool RenderTest::InitializeSimulation()
 	}
 
 	this->windowTable = window.table();
+
+// Create test scene
+	CreateTestScene();
 
 	return true;
 }
@@ -113,6 +117,7 @@ bool RenderTest::Initialize(core::ApplicationConfig config)
 		core::LogError("Failed to initialize Simulation");
 		return false;
 	}
+
 }
 
 void RenderTest::Update()
@@ -128,4 +133,9 @@ void RenderTest::Shutdown()
 {
 	TerminateSimulation();
 	QuitSDL();
+}
+
+void RenderTest::CreateTestScene() 
+{
+	scenes.insert(std::make_pair("TestScene", std::make_unique<Scene>()));
 }

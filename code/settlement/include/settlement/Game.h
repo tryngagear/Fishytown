@@ -12,6 +12,7 @@ namespace settlement
 	{
 		flecs::world world;
 		flecs::table windowTable;
+		flecs::table sceneTable;
 
 	protected:
 

@@ -7,7 +7,7 @@
 
 #include "common.h"
 #include "math_common.h"
-#include <settlement_core/AssetLoading/shader_loader.h>
+#include "settlement_core/AssetLoading/shader_loader.h"
 
 #include <string>
 

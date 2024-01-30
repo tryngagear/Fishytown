@@ -66,6 +66,8 @@ namespace settlement
     flecs::entity CreateRendererEntity(flecs::world& world, cstring entityName, flecs::entity windowEntity);
     flecs::entity CreateRenderableEntity(flecs::world& world);
     flecs::entity CreateDrawObjectEntity(flecs::world& world, flecs::entity& material, flecs::entity& parent);
+
+    //TEST FUNCTIONS
 }
 
 #endif // SETTLEMENT_ECS_RENDER_H

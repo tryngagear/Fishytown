@@ -7,7 +7,7 @@
 #include <fstream>
 #include <sstream>
 #define STB_IMAGE_IMPLEMENTATION
-#include "third_party/stb_image.h"
+#include "stb_image.h"
 
 cstring load_shader(const cstring t_shader_path) //!TEMP!
 {
@@ -25,7 +25,7 @@ cstring load_shader(const cstring t_shader_path) //!TEMP!
 	catch (std::ifstream::failure& e)
 	{
 		printf("ERROR::SHADER::FILE_NOT_SUCCESFULLY_READ\n");
-		_shaderCode = FALL_BACK_SHADER_PATH;
+		//_shaderCode = FALL_BACK_SHADER_PATH;
 	}
 	const char* _shaderCodeCStr = _shaderCode.c_str();
 	return _shaderCodeCStr;
