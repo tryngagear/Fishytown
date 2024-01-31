@@ -39,7 +39,9 @@ namespace settlement
 		struct Material
 		{
 			TextureData textureData;
+			std::vector<u32> spirv;
 			u32 shaderProgram;
+			bool error;
 		};
 		
 		//for instanced materials, default behavior for now until deffered rendering is implemented

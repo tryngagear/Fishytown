@@ -4,7 +4,7 @@
 
 u32 settlement::CreateShader(cstring sPath, ShaderType sType)
 {
-	cstring shaderCode = load_shader(sPath);
-
+	//cstring shaderCode = load_shader(sPath);
+	
 	return 0;
 }

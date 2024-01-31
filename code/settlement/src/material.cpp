@@ -1,4 +1,5 @@
 #include "ecs/material.h"
+#include "rendering/Vulkan/settlement_vk_shader_compiler.h"
 
 flecs::entity settlement::CreateMaterialEntity(flecs::world& world, MaterialData& data)
 {
@@ -25,32 +26,35 @@ void settlement::LoadTextureData(flecs::entity e, components::Material& material
 //currently overcomplicated, due to eventual need to support multiple shader types
 u32 settlement::LoadShaderData(flecs::entity e, components::Material& material, cstring _ShaderPath, ShaderType type)
 {
-	return CreateShader(_ShaderPath, type);
+	std::string shader_glsl = load_shader(_ShaderPath);
+	glslang::TShader shader(EShLanguage::EShLangVertex);
+	if (!vk_create_shader(shader, type, shader_glsl.c_str(), material.spirv)) {
+		return -1;
+	}
+
+	auto temp = material;
+	return 0;
+	//return CreateShader(_ShaderPath, type);
 }
 
 void settlement::LinkShaderProgram(u32& shaderProgram, u32 vertexShader, u32 fragmentShader)
 {
-	shaderProgram = glCreateProgram();
-	glAttachShader(shaderProgram, vertexShader);
-	glAttachShader(shaderProgram, fragmentShader);
-	glLinkProgram(shaderProgram);
-	GLint success;
-	GLchar infoLog[1024];
-	glGetProgramiv(shaderProgram, GL_LINK_STATUS, &success);
-	if (!success)
-	{
-		glGetProgramInfoLog(shaderProgram, 1024, NULL, infoLog);
-	}
-	glDeleteShader(vertexShader);
-	glDeleteShader(fragmentShader);
+	
 }
 
 void settlement::LoadMaterialData(flecs::entity e, components::Material& material, MaterialData& data)
 {
 	u32 vert = LoadShaderData(e, material, data.vertexShaderPath, ShaderType::VERTEX);
-	u32 frag = LoadShaderData(e, material, data.fragmentShaderPath, ShaderType::FRAGMENT);
+	if (vert == -1) {
+		material.error = true;
+	}
+	else
+	{
+		material.error = false;
+	}
+	//u32 frag = LoadShaderData(e, material, data.fragmentShaderPath, ShaderType::FRAGMENT);
 	
-	LinkShaderProgram(material.shaderProgram,vert, frag);
+	//LinkShaderProgram(material.shaderProgram,vert, frag);
 	
 	if (data.texturePath)
 	{

@@ -9,7 +9,7 @@
 #define STB_IMAGE_IMPLEMENTATION
 #include "stb_image.h"
 
-cstring load_shader(const cstring t_shader_path) //!TEMP!
+std::string load_shader(const cstring t_shader_path) //!TEMP!
 {
 	std::ifstream _shaderFile;
 	std::string _shaderCode;
@@ -25,10 +25,11 @@ cstring load_shader(const cstring t_shader_path) //!TEMP!
 	catch (std::ifstream::failure& e)
 	{
 		printf("ERROR::SHADER::FILE_NOT_SUCCESFULLY_READ\n");
-		//_shaderCode = FALL_BACK_SHADER_PATH;
+		_shaderCode = "";
 	}
-	const char* _shaderCodeCStr = _shaderCode.c_str();
-	return _shaderCodeCStr;
+	//cstring shaderCodeCStr = _shaderCode.c_str();
+	return _shaderCode;
+	//return _shaderCodeCStr;
 }
 
 uchar* load_image(const cstring t_image_path, int* t_width, int* t_height, int* t_nrChannels)

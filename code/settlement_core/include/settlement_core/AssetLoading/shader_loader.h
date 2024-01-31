@@ -9,7 +9,7 @@
 
 #define FALL_BACK_SHADER_PATH NULL
 
-cstring load_shader(const cstring t_shader_path);
+std::string load_shader(const cstring t_shader_path);
 
 uchar* load_image(const cstring t_image_path, int* t_width, int* t_height, int* t_nrChannels);
 void free_image(uchar* t_image);

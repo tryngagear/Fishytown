@@ -1,5 +1,7 @@
 #include "rendering/Vulkan/settlement_vk_shader_compiler.h"
 
+#include<glslang/Include/intermediate.h>
+
 #define ENABLE_OPT 0// 1: enable optimization, 0: disable optimization
 #include<glslang/SPIRV/GlslangToSpv.h>
 
@@ -7,15 +9,12 @@ void initGlslang()
 {
 }
 
-glslang::TShader create_shader(settlement::ShaderType st, const char* shaderCode)
+bool vk_create_shader(glslang::TShader& shader ,settlement::ShaderType st, const char* shaderCode, std::vector<u32>& spirv)
 {
-	const char* glslang::GetEsslVersionString();
-	const char* glslang::GetGlslVersionString();
-	if(!glslang::InitializeProcess())
-	{
-		throw std::runtime_error("failed to initialize glslang!");
-	}
+	//const char* glslang::GetEsslVersionString();
+	//const char* glslang::GetGlslVersionString();
 	
+	auto spvVersion = glslang::EShTargetSpv_1_3;
 	EShLanguage shaderType;
 	switch(st)
 	{
@@ -38,21 +37,44 @@ glslang::TShader create_shader(settlement::ShaderType st, const char* shaderCode
 	
 	s32 shderLen = strlen(shaderCode);
 	const char *const *shader_source = &shaderCode;
-	glslang::TShader shader(shaderType);
-	shader.setStrings(&shaderCode, 1);
-	shader.setEnvInput(glslang::EShSourceGlsl, shaderType, glslang::EShClientVulkan, 100);
-	shader.setEnvClient(glslang::EShClientVulkan, glslang::EShTargetVulkan_1_0);
-	shader.setEnvTarget(glslang::EShTargetSpv, glslang::EShTargetSpv_1_0);
-	shader.setStringsWithLengths(shader_source, &shderLen, 0);
+
+	//glslang::TShader shader(shaderType);
+//	shader.setEnvInput(glslang::EShSourceGlsl, shaderType, glslang::EShClientVulkan, 100);
+	shader.setEnvClient(glslang::EShClient::EShClientVulkan, glslang::EShTargetVulkan_1_2);
+	shader.setEnvTarget(glslang::EShTargetSpv, glslang::EShTargetSpv_1_3);
+	shader.setStringsWithLengths(shader_source, &shderLen, 1);
+
+	shader.setSourceEntryPoint("main");
+	shader.setEntryPoint("main");
+
+	shader.getIntermediate()->setSource(glslang::EShSourceGlsl);
 	
 	EShMessages messages = (EShMessages)(EShMsgSpvRules | EShMsgVulkanRules);
 
-	bool shaderParsed = shader.parse(&DefaultTBuiltInResource, 100, false, EShMsgDefault);
+	bool shaderParsed = shader.parse(&DEFAULT_BUILT_IN_RESOURCE_NO_LIMIT, 
+		450,
+		ENoProfile,
+		false, 
+		false,
+		EShMsgDefault);
 
 	glslang::TProgram program;
+
 	program.addShader(&shader);
-	std::vector<u32> spirv;
+	auto programLinked = program.link(messages);
+	if (!programLinked) {
+		core::LogError("Failed to link shader program! Error Message: %s \n %s", shader.getInfoLog(), shader.getInfoDebugLog());
+		return false;
+	}
+
+	//glslang::SpvOptions spvOptions;
+	//spvOptions.generateDebugInfo = false;
+	//spvOptions.stripDebugInfo = true;
+	//spvOptions.disableOptimizer = false;
+	//auto p = &program;
 	glslang::GlslangToSpv(*program.getIntermediate(shaderType), spirv);
+	
+	return true;
 }
 
 void createShaderProgram(glslang::TShader& vertexShader, glslang::TShader& fragmentShader , glslang::TProgram& program)

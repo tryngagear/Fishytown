@@ -2,9 +2,10 @@
 #include <set>
 #include <vector>
 #include "rendering/Vulkan/settlement_vk.h"
+#include "rendering/Vulkan/settlement_vk_shader_compiler.h"
 
 bool InitializeVulkanRenderer(const settlement::components::Window* window ,vulkan_renderer* renderer) {
-    if (!vk_init_instance(window, renderer))
+	if (!vk_init_instance(window, renderer))
         return false;
     if (!vk_create_surface(window, renderer))
 		return false;
@@ -14,6 +15,8 @@ bool InitializeVulkanRenderer(const settlement::components::Window* window ,vulk
         return false;
     vk_create_swap_chain(renderer->surface, window, renderer);
 	if (!vk_create_image_views(renderer))
+		return false;
+	if (!glslang::InitializeProcess())
 		return false;
 	return true;
 }

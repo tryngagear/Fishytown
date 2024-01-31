@@ -27,8 +27,24 @@ bool RenderTest::InitializeSimulation()
 
 	core::LogDebug("Main Window created!");
 
+	MaterialData materialData = {
+		"TestMaterial",
+		"C:/RandomProjects/fishytown/code/tests/render_test/assets/gcos.jpg",
+		"C:/RandomProjects/fishytown/code/tests/render_test/assets/shaders/basic_vert.vert",
+		"C:/RandomProjects/fishytown/code/tests/render_test/assets/shaders/basic_frag.frag"
+	};
+
 	vulkan_renderer renderer;
 	if (!InitializeVulkanRenderer(window.get<components::Window>(), &renderer)) {
+		exitCode = -1;
+		return false;
+	}
+
+	auto material = CreateMaterialEntity(world, materialData);
+	auto tempmat = material.get<components::Material>();
+	if (material.get<components::Material>()->error)
+	{
+		core::LogError("Failed to load material");
 		exitCode = -1;
 		return false;
 	}
@@ -137,5 +153,6 @@ void RenderTest::Shutdown()
 
 void RenderTest::CreateTestScene() 
 {
-	scenes.insert(std::make_pair("TestScene", std::make_unique<Scene>()));
+
+	//scenes.insert(std::make_pair("TestScene", std::make_unique<Scene>()));
 }
