@@ -9,7 +9,6 @@
 #include "scene.h"
 
 #include "settlement_core/Application.h"
-#include "rendering/Vulkan/settlement_vk.h"
 
 namespace settlement
 {
@@ -17,6 +16,7 @@ namespace settlement
 	{
 		flecs::world world;
 		flecs::table windowTable;
+		vulkan_renderer renderer;
 		std::map<std::string, std::unique_ptr<Scene>> scenes;
 
 	protected:

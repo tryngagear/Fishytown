@@ -2,6 +2,9 @@
 #include "SDL2/SDL.h"
 #include <iostream>
 
+#include "rendering/Vulkan/settlement_vk.h"
+#include "rendering/Vulkan/settlement_vk_render_pipeline.h"
+
 #include "modules/window_module.h"
 #include "modules/render_module.h"
 #include "ecs/window.h"
@@ -34,20 +37,24 @@ bool RenderTest::InitializeSimulation()
 		"C:/RandomProjects/fishytown/code/tests/render_test/assets/shaders/basic_frag.frag"
 	};
 
-	vulkan_renderer renderer;
-	if (!InitializeVulkanRenderer(window.get<components::Window>(), &renderer)) {
+	//vulkan_renderer renderer;
+	if (!InitializeVulkanRenderer(window.get<components::Window>(), renderer)) {
 		exitCode = -1;
+		return false;
+	}
+	core::LogDebug("Vulkan Renderer initialized!");
+	auto material = CreateMaterialEntity(world, materialData);
+	auto tempmat = material.get<components::Material>();
+	
+	if (!vk_create_render_pass(renderer)) {
+		core::LogError("Failed to create render pass");
 		return false;
 	}
 
-	auto material = CreateMaterialEntity(world, materialData);
-	auto tempmat = material.get<components::Material>();
-	if (material.get<components::Material>()->error)
-	{
-		core::LogError("Failed to load material");
-		exitCode = -1;
-		return false;
-	}
+	VkShaderModule vertShaderModule = vk_create_shader_module(renderer.device, tempmat->vertexShader);
+	VkShaderModule fragShaderModule = vk_create_shader_module(renderer.device, tempmat->fragmentShader);
+
+	vk_create_render_pipeline(renderer, vertShaderModule, fragShaderModule);
 
 	this->windowTable = window.table();
 
@@ -148,6 +155,7 @@ void RenderTest::Update()
 void RenderTest::Shutdown()
 {
 	TerminateSimulation();
+	vk_destroy_renderer(renderer);
 	QuitSDL();
 }
 

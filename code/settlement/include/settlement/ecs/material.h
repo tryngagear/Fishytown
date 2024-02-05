@@ -36,10 +36,19 @@ namespace settlement
 			s32 width, height, channels;
 		};
 
+		struct ShaderData
+		{
+			u32 shaderSize;
+			u32 *shaderLiteral;
+		};
+
 		struct Material
 		{
 			TextureData textureData;
-			std::vector<u32> spirv;
+			//ShaderData vertexShader;
+			//ShaderData fragmentShader;
+			std::vector<u32> vertexShader;
+			std::vector<u32> fragmentShader;
 			u32 shaderProgram;
 			bool error;
 		};
@@ -56,7 +65,7 @@ namespace settlement
 	{
 		void MaterialUpdateSystem(flecs::entity e, components::Material material);
 		void MaterialUpdateInstanceSystem(flecs::entity e, components::MaterialInstance materialInstance);
-	
+
 		void MaterialOnEventSystem(flecs::iter& it, size_t event ,components::Material& material);
 	}
 
@@ -82,7 +91,7 @@ namespace settlement
 	
 	void LoadMaterialData(flecs::entity e, components::Material& material, MaterialData& data);
 	void LoadTextureData(flecs::entity e, components::Material& material, cstring texturePath);
-	u32 LoadShaderData(flecs::entity e, components::Material& material, cstring _ShaderPath, ShaderType type);
+	bool LoadShaderData(flecs::entity e, std::vector<u32> &shaderData, cstring _ShaderPath, ShaderType type);
 	void LinkShaderProgram(u32& shaderProgram, u32 vertexShader, u32 fragmentShader);
 }
 

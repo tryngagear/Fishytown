@@ -41,7 +41,7 @@ bool vk_create_shader(glslang::TShader& shader ,settlement::ShaderType st, const
 	//glslang::TShader shader(shaderType);
 //	shader.setEnvInput(glslang::EShSourceGlsl, shaderType, glslang::EShClientVulkan, 100);
 	shader.setEnvClient(glslang::EShClient::EShClientVulkan, glslang::EShTargetVulkan_1_2);
-	shader.setEnvTarget(glslang::EShTargetSpv, glslang::EShTargetSpv_1_3);
+	shader.setEnvTarget(glslang::EShTargetSpv, glslang::EShTargetSpv_1_2);
 	shader.setStringsWithLengths(shader_source, &shderLen, 1);
 
 	shader.setSourceEntryPoint("main");
@@ -77,28 +77,14 @@ bool vk_create_shader(glslang::TShader& shader ,settlement::ShaderType st, const
 	return true;
 }
 
-void createShaderProgram(glslang::TShader& vertexShader, glslang::TShader& fragmentShader , glslang::TProgram& program)
+std::vector<u32> createShaderProgram(settlement::ShaderType st, const char* shaderCode)
 {
-	//glslang::TProgram program;
-	program.addShader(&vertexShader);
-	program.addShader(&fragmentShader);
-	
-	bool programLinked = program.link(EShMsgDefault);
-	if(!programLinked)
-	{
-		throw std::runtime_error("failed to link shader program!");
+	EShLanguage shaderType = (st == settlement::ShaderType::VERTEX) ? EShLanguage::EShLangVertex : EShLanguage::EShLangFragment;
+	glslang::TShader shader(shaderType);
+	std::vector<u32> spirv;
+	if (!vk_create_shader(shader, st, shaderCode, spirv)) {
+		core::LogWarn("WARNING: failed to create shader");
+		return std::vector<u32>();
 	}
-}
-
-VkShaderModule createShaderModule(VkDevice device,cstring shaderCode) {
-	VkShaderModuleCreateInfo createInfo{};
-	createInfo.sType = VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO;
-	createInfo.codeSize = strlen(shaderCode);
-	createInfo.pCode = reinterpret_cast<const u32*>(shaderCode);
-
-	VkShaderModule shaderModule;
-	if (vkCreateShaderModule(device, &createInfo, nullptr, &shaderModule) != VK_SUCCESS) {
-		return NULL;
-	}
-	return shaderModule;
+	return spirv;
 }

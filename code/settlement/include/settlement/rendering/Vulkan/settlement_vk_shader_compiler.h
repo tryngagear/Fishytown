@@ -263,10 +263,8 @@ const TBuiltInResource DEFAULT_BUILT_IN_RESOURCE_NO_LIMIT = {
 
 void initGlslang();
 
-bool vk_create_shader(glslang::TShader& shader,settlement::ShaderType st, const char* shaderCode, std::vector<u32>& spirv);
+bool vk_create_shader(glslang::TShader& shader, settlement::ShaderType st, const char* shaderCode, std::vector<u32>& spirv);
 
-void createShaderProgram(glslang::TShader& vertexShader, glslang::TShader& fragmentShader, glslang::TProgram& program);
-
-VkShaderModule createShaderModule(VkDevice device, cstring shaderCode);
+std::vector<u32> createShaderProgram(settlement::ShaderType st, const char* shaderCode);
 
 #endif // !SETTLEMENT_SHADER_COMPILER_VK

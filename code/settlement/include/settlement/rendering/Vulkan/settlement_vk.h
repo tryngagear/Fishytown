@@ -44,21 +44,24 @@ struct vulkan_renderer
 	VkQueue graphicsQueue;
 	VkQueue presentQueue;
 	VkSurfaceKHR surface;
+	VkRenderPass renderPass;
+	VkPipelineLayout pipelineLayout;
+	VkPipeline graphicsPipeline;
 };
 
-bool InitializeVulkanRenderer(const settlement::components::Window* window,vulkan_renderer* renderer);
+bool InitializeVulkanRenderer(const settlement::components::Window* window,vulkan_renderer& renderer);
 
-bool vk_init_instance(const settlement::components::Window* window, vulkan_renderer* renderer);
+bool vk_init_instance(const settlement::components::Window* window, vulkan_renderer& renderer);
 
-bool vk_create_surface(const settlement::components::Window* window, vulkan_renderer* renderer);
+bool vk_create_surface(const settlement::components::Window* window, vulkan_renderer& renderer);
 
-bool vk_pick_physical_device(vulkan_renderer* renderer);
+bool vk_pick_physical_device(vulkan_renderer& renderer);
 
 bool is_device_suitable(VkPhysicalDevice device, const VkSurfaceKHR surface);
 
 bool vk_check_device_extension_support(VkPhysicalDevice device);
 
-bool vk_create_logical_device(vulkan_renderer* renderer);
+bool vk_create_logical_device(vulkan_renderer& renderer);
 
 vulkan_indices vk_find_queue_families(VkPhysicalDevice device, const VkSurfaceKHR surface);
 
@@ -70,9 +73,14 @@ VkPresentModeKHR vk_choose_swap_present_mode(const std::vector<VkPresentModeKHR>
 
 VkExtent2D vk_choose_swap_extent(const VkSurfaceCapabilitiesKHR& capabilities, const settlement::components::Window* window);
 
-void vk_create_swap_chain(const VkSurfaceKHR surface, const settlement::components::Window* window, vulkan_renderer* renderer);
+bool vk_create_swap_chain(const VkSurfaceKHR surface, const settlement::components::Window* window, vulkan_renderer& renderer);
 
-bool vk_create_image_views(vulkan_renderer* renderer);
+bool vk_create_image_views(vulkan_renderer& renderer);
 
-void vk_destroy_renderer(vulkan_renderer* renderer);
+bool vk_create_render_pass(vulkan_renderer& renderer);
+
+bool vk_create_render_pipeline(vulkan_renderer& renderer, VkShaderModule vertShader, VkShaderModule fragShader);
+
+void vk_destroy_renderer(vulkan_renderer& renderer);
+
 #endif // !SETTLEMENT_RENDER_VK

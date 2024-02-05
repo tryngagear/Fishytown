@@ -24,17 +24,13 @@ void settlement::LoadTextureData(flecs::entity e, components::Material& material
 }
 
 //currently overcomplicated, due to eventual need to support multiple shader types
-u32 settlement::LoadShaderData(flecs::entity e, components::Material& material, cstring _ShaderPath, ShaderType type)
+bool settlement::LoadShaderData(flecs::entity e, std::vector<u32> &shaderData, cstring _ShaderPath, ShaderType type)
 {
 	std::string shader_glsl = load_shader(_ShaderPath);
-	glslang::TShader shader(EShLanguage::EShLangVertex);
-	if (!vk_create_shader(shader, type, shader_glsl.c_str(), material.spirv)) {
-		return -1;
-	}
-
-	auto temp = material;
-	return 0;
-	//return CreateShader(_ShaderPath, type);
+	shaderData = createShaderProgram(type, shader_glsl.c_str());
+	//shaderData.shaderSize = shaderLiteral.size();
+	//shaderData.shaderLiteral = reinterpret_cast<u32*>(shaderLiteral.data());
+	return true;
 }
 
 void settlement::LinkShaderProgram(u32& shaderProgram, u32 vertexShader, u32 fragmentShader)
@@ -44,18 +40,10 @@ void settlement::LinkShaderProgram(u32& shaderProgram, u32 vertexShader, u32 fra
 
 void settlement::LoadMaterialData(flecs::entity e, components::Material& material, MaterialData& data)
 {
-	u32 vert = LoadShaderData(e, material, data.vertexShaderPath, ShaderType::VERTEX);
-	if (vert == -1) {
-		material.error = true;
-	}
-	else
-	{
-		material.error = false;
-	}
-	//u32 frag = LoadShaderData(e, material, data.fragmentShaderPath, ShaderType::FRAGMENT);
-	
-	//LinkShaderProgram(material.shaderProgram,vert, frag);
-	
+	material.error = !LoadShaderData(e, material.vertexShader, data.vertexShaderPath, ShaderType::VERTEX);
+	material.error = material.error || !LoadShaderData(e, material.fragmentShader, data.fragmentShaderPath, ShaderType::FRAGMENT);
+	if(material.error)
+		core::LogWarn("Material failed to load shaders");
 	if (data.texturePath)
 	{
 		LoadTextureData(e, material, data.texturePath);

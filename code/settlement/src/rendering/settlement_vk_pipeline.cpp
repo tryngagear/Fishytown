@@ -1,14 +1,16 @@
 #include "rendering/Vulkan/settlement_vk_render_pipeline.h"
 
-void vk_create_render_pipeline(vulkan_renderer& renderer) {
-	auto vert_shader_code = load_shader("blech");
-	auto frag_shader_code = load_shader("blech");
-	
-	//glslang::TShader vert = vk_create_shader(settlement::VERTEX, vert_shader_code);
-	//glslang::TShader frag = vk_create_shader(settlement::FRAGMENT, frag_shader_code);
-	//glslang::TProgram program;
-	//createShaderProgram(vert, frag, program);
-	
-	//VkShaderModule vert_shader_module = createShaderModule(renderer.device, program.);
+VkShaderModule vk_create_shader_module(VkDevice device, const std::vector<u32>& data)//u32* shaderLiteral, u32 shaderSize)
+{
+	VkShaderModuleCreateInfo createInfo{};
+	createInfo.sType = VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO;
+	createInfo.codeSize = data.size() * sizeof(u32);
+	createInfo.pCode = reinterpret_cast<const u32*>(data.data());
 
+	VkShaderModule shaderModule;
+	VkResult result = vkCreateShaderModule(device, &createInfo, nullptr, &shaderModule);
+	if (result != VK_SUCCESS) {
+		core::LogError("ERROR: Failed to create shader module! %d", result);
+	}
+	return shaderModule;
 }
