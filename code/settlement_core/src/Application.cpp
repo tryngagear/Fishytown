@@ -1,5 +1,6 @@
 #include "Application.h"
 #include "SDL2/SDL.h"
+#include "SDL2/SDL_vulkan.h"
 #include "GL/glew.h"
 #include "settlement_core/logger.h"
 
@@ -14,7 +15,11 @@ bool Application::InitSDL(u32 flags)
 		core::LogError("SDL_Init failed: %s", error);
 		return false;
 	}
-
+	if (SDL_Vulkan_LoadLibrary(nullptr))
+	{
+		core::LogError("Failed to load Vulkan library: %s", SDL_GetError());
+		return false;
+	}
 	//TODO: add ifdef for debug
 	SDL_LogSetAllPriority(SDL_LOG_PRIORITY_DEBUG);
 

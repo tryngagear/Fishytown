@@ -3,6 +3,7 @@
 #include <vector>
 #include "rendering/Vulkan/settlement_vk.h"
 #include "rendering/Vulkan/settlement_vk_shader_compiler.h"
+//#include "rendering/Vulkan/settlement_vk_render_pipeline.h"
 
 bool InitializeVulkanRenderer(const settlement::components::Window* window ,vulkan_renderer& renderer) {
 	if (!vk_init_instance(window, renderer))
@@ -16,10 +17,82 @@ bool InitializeVulkanRenderer(const settlement::components::Window* window ,vulk
     if (!vk_create_swap_chain(renderer.surface, window, renderer))
 		return false;
 	if (!vk_create_image_views(renderer))
-		return false;	
+		return false;
 	if (!glslang::InitializeProcess())
 		return false;
 	return true;
+}
+
+bool CreateGraphicsPipeline(vulkan_renderer& renderer, std::vector<u32> vertShader, std::vector<u32> fragShader) {
+	if (!vk_create_render_pass(renderer)) {
+		core::LogError("Failed to create render pass");
+		return false;
+	}
+	VkShaderModule vertShaderModule = vk_create_shader_module(renderer.device, vertShader);
+	VkShaderModule fragShaderModule = vk_create_shader_module(renderer.device, fragShader);
+	
+	if (!vk_create_render_pipeline(renderer, vertShaderModule, fragShaderModule))
+		return false;		//core::LogError("Failed to create render pipeline");
+	if (!vk_create_framebuffers(renderer))
+		return false;		//core::LogError("Failed to create framebuffers");
+	if (!vk_create_command_pool(renderer))
+		return false;		//core::LogError("Failed to create command pool");
+	if (!vk_create_command_buffer(renderer))
+		return false;		//core::LogError("Failed to create command buffers");
+	if (!vk_create_sync_objects(renderer))
+		return false;		//core::LogError("Failed to create sync objects");
+	return true;
+}
+
+void VulkanDrawFrame(vulkan_renderer& renderer) {
+	vkWaitForFences(renderer.device, 1, &renderer.inFlightFence, VK_TRUE, UINT64_MAX);
+	vkResetFences(renderer.device, 1, &renderer.inFlightFence);
+
+	u32 imageIndex;
+	vkAcquireNextImageKHR(renderer.device, renderer.swapChain, UINT64_MAX, renderer.imageAvailableSemaphore, VK_NULL_HANDLE, &imageIndex);
+	
+	vkResetCommandBuffer(renderer.commandBuffer, 0);
+	record_command_buffer(renderer, imageIndex);
+
+	VkSubmitInfo submitInfo{};
+	submitInfo.sType = VK_STRUCTURE_TYPE_SUBMIT_INFO;
+
+	VkSemaphore waitSemaphores[] = { renderer.imageAvailableSemaphore };
+	VkPipelineStageFlags waitStages[] = { VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT };
+	submitInfo.waitSemaphoreCount = 1;
+	submitInfo.pWaitSemaphores = waitSemaphores;
+	submitInfo.pWaitDstStageMask = waitStages;
+
+	submitInfo.commandBufferCount = 1;
+	submitInfo.pCommandBuffers = &renderer.commandBuffer;
+
+	VkSemaphore signalSemaphores[] = { renderer.renderFinishedSemaphore };
+	submitInfo.signalSemaphoreCount = 1;
+	submitInfo.pSignalSemaphores = signalSemaphores;
+	if(vkQueueSubmit(renderer.graphicsQueue, 1, &submitInfo, renderer.inFlightFence) != VK_SUCCESS)
+		core::LogError("Failed to submit draw command buffer");
+	/*
+	VkSubpassDependency dependency{}; //optional but good practice
+	dependency.srcSubpass = VK_SUBPASS_EXTERNAL;
+	dependency.dstSubpass = 0;
+	dependency.srcStageMask = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
+	dependency.srcAccessMask = 0;
+	dependency.dstStageMask = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
+	dependency.dstAccessMask = VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
+	*/
+	VkPresentInfoKHR presentInfo{};
+	presentInfo.sType = VK_STRUCTURE_TYPE_PRESENT_INFO_KHR;
+	presentInfo.waitSemaphoreCount = 1;
+	presentInfo.pWaitSemaphores = signalSemaphores;
+
+	VkSwapchainKHR swapChains[] = { renderer.swapChain };
+	presentInfo.swapchainCount = 1;
+	presentInfo.pSwapchains = swapChains;
+
+	presentInfo.pImageIndices = &imageIndex;
+
+
+	vkQueuePresentKHR(renderer.presentQueue, &presentInfo);
 }
 
 bool vk_init_instance(const settlement::components::Window* window, vulkan_renderer& renderer) {
@@ -229,7 +302,9 @@ VkExtent2D vk_choose_swap_extent(const VkSurfaceCapabilitiesKHR& capabilities, c
 	}
     int width, height;
     SDL_Vulkan_GetDrawableSize(window->handle, &width, &height);
-	VkExtent2D actualExtent = { width, height };
+	VkExtent2D actualExtent = { 
+		static_cast<u32>(width),
+		static_cast<u32>(height) };
 	actualExtent.width = std::max(capabilities.minImageExtent.width, std::min(capabilities.maxImageExtent.width, actualExtent.width));
 	actualExtent.height = std::max(capabilities.minImageExtent.height, std::min(capabilities.maxImageExtent.height, actualExtent.height));
 	return actualExtent;
@@ -331,12 +406,22 @@ bool vk_create_render_pass(vulkan_renderer& renderer)
 	subpass.colorAttachmentCount = 1;
 	subpass.pColorAttachments = &colorAttachmentRef;
 
+	VkSubpassDependency dependency{};
+	dependency.srcSubpass = VK_SUBPASS_EXTERNAL;
+	dependency.dstSubpass = 0;
+	dependency.srcStageMask = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
+	dependency.srcAccessMask = 0;
+	dependency.dstStageMask = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
+	dependency.dstAccessMask = VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
+
 	VkRenderPassCreateInfo renderPassInfo{};
 	renderPassInfo.sType = VK_STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO;
 	renderPassInfo.attachmentCount = 1;
 	renderPassInfo.pAttachments = &colorAttachment;
 	renderPassInfo.subpassCount = 1;
 	renderPassInfo.pSubpasses = &subpass;
+	renderPassInfo.dependencyCount = 1;
+	renderPassInfo.pDependencies = &dependency;
 
 	if (vkCreateRenderPass(renderer.device, &renderPassInfo, nullptr, &renderer.renderPass) != VK_SUCCESS) {
 		core::LogError("Failed to create render pass");
@@ -415,11 +500,39 @@ bool vk_create_render_pipeline(vulkan_renderer& renderer, VkShaderModule vertSha
 	rasterizer.rasterizerDiscardEnable = VK_FALSE;
 	rasterizer.polygonMode = VK_POLYGON_MODE_FILL;
 	rasterizer.lineWidth = 1.0f;
-	rasterizer.cullMode = VK_CULL_MODE_BACK_BIT;
+	rasterizer.cullMode = VK_CULL_MODE_NONE;
 	rasterizer.frontFace = VK_FRONT_FACE_CLOCKWISE;
+	rasterizer.depthBiasEnable = VK_FALSE;
 	//multi sample would go here
 	//depth stencil would go here
 	//color blending would go here
+	VkPipelineMultisampleStateCreateInfo multisampling{};
+	multisampling.sType = VK_STRUCTURE_TYPE_PIPELINE_MULTISAMPLE_STATE_CREATE_INFO;
+	multisampling.sampleShadingEnable = VK_FALSE;
+	multisampling.rasterizationSamples = VK_SAMPLE_COUNT_1_BIT;
+
+	VkPipelineColorBlendAttachmentState colorBlendAttachment{};
+	colorBlendAttachment.colorWriteMask = VK_COLOR_COMPONENT_R_BIT | VK_COLOR_COMPONENT_G_BIT | VK_COLOR_COMPONENT_B_BIT | VK_COLOR_COMPONENT_A_BIT;
+	colorBlendAttachment.blendEnable = VK_FALSE;
+
+	VkPipelineColorBlendStateCreateInfo colorBlending{};
+	colorBlending.sType = VK_STRUCTURE_TYPE_PIPELINE_COLOR_BLEND_STATE_CREATE_INFO;
+	colorBlending.logicOpEnable = VK_FALSE;
+	colorBlending.logicOp = VK_LOGIC_OP_COPY;
+	colorBlending.attachmentCount = 1;
+	colorBlending.pAttachments = &colorBlendAttachment;
+	colorBlending.blendConstants[0] = 0.0f;
+	colorBlending.blendConstants[1] = 0.0f;
+	colorBlending.blendConstants[2] = 0.0f;
+	colorBlending.blendConstants[3] = 0.0f;
+
+	std::vector<VkDynamicState> dynamicStateEnables = { VK_DYNAMIC_STATE_VIEWPORT, VK_DYNAMIC_STATE_SCISSOR };
+
+	VkPipelineDynamicStateCreateInfo dynamicState{};
+	dynamicState.sType = VK_STRUCTURE_TYPE_PIPELINE_DYNAMIC_STATE_CREATE_INFO;
+	dynamicState.pDynamicStates = dynamicStateEnables.data();
+	dynamicState.dynamicStateCount = static_cast<u32>(dynamicStateEnables.size());
+
 	VkPipelineLayoutCreateInfo pipelineLayoutInfo{};
 	pipelineLayoutInfo.sType = VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO;
 	pipelineLayoutInfo.setLayoutCount = 0;
@@ -440,23 +553,148 @@ bool vk_create_render_pipeline(vulkan_renderer& renderer, VkShaderModule vertSha
 	pipelineInfo.pInputAssemblyState = &inputAssembly;
 	pipelineInfo.pViewportState = &viewportState;
 	pipelineInfo.pRasterizationState = &rasterizer;
-	pipelineInfo.pMultisampleState = nullptr;
-	pipelineInfo.pDepthStencilState = nullptr;
-	pipelineInfo.pColorBlendState = nullptr;
-	pipelineInfo.pDynamicState = &dynamicStateCreateInfo;
+	//pipelineInfo.pMultisampleState = &multisampling;
+	//pipelineInfo.pDepthStencilState = &depthStencil;
+	pipelineInfo.pColorBlendState = &colorBlending;
+	pipelineInfo.pDynamicState = &dynamicState;
 	pipelineInfo.layout = renderer.pipelineLayout;
 	pipelineInfo.renderPass = renderer.renderPass;
 	pipelineInfo.subpass = 0;
+	pipelineInfo.basePipelineHandle = VK_NULL_HANDLE;
 
 	if (vkCreateGraphicsPipelines(renderer.device, VK_NULL_HANDLE, 1, &pipelineInfo, nullptr, &renderer.graphicsPipeline) != VK_SUCCESS) {
 		core::LogError("Failed to create graphics pipeline");
 		return false;
 	}
+	vkDestroyShaderModule(renderer.device, vertShader, nullptr);
+	vkDestroyShaderModule(renderer.device, fragShader, nullptr);
 
 	return true;
 }
 
-void vk_destroy_renderer(vulkan_renderer& renderer) {
+bool vk_create_framebuffers(vulkan_renderer& renderer)
+{
+	renderer.swapChainFramebuffers.resize(renderer.swapChainImageViews.size());
+	for (u32 i = 0; i < renderer.swapChainImageViews.size(); i++) {
+		VkImageView attachments[] = {
+			renderer.swapChainImageViews[i]
+		};
+		VkFramebufferCreateInfo framebufferInfo{};
+		framebufferInfo.sType = VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO;
+		framebufferInfo.renderPass = renderer.renderPass;
+		framebufferInfo.attachmentCount = 1;
+		framebufferInfo.pAttachments = attachments;
+		framebufferInfo.width = renderer.swapChainExtent.width;
+		framebufferInfo.height = renderer.swapChainExtent.height;
+		framebufferInfo.layers = 1;
+		if (vkCreateFramebuffer(renderer.device, &framebufferInfo, nullptr, &renderer.swapChainFramebuffers[i]) != VK_SUCCESS) {
+			core::LogError("Failed to create framebuffer");
+			return false;
+		}
+	}
+}
+
+bool vk_create_command_pool(vulkan_renderer& renderer)
+{
+	vulkan_indices queueFamilyIndices = vk_find_queue_families(renderer.physicalDevice, renderer.surface);
+
+	VkCommandPoolCreateInfo poolInfo{};
+	poolInfo.sType = VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO;
+	poolInfo.queueFamilyIndex = queueFamilyIndices.graphicsFamily.value();
+	poolInfo.flags = 0; // Optional
+
+	if (vkCreateCommandPool(renderer.device, &poolInfo, nullptr, &renderer.commandPool) != VK_SUCCESS) {
+		core::LogError("Failed to create command pool");
+		return false;
+	}
+	return true;
+}
+
+bool vk_create_command_buffer(vulkan_renderer& renderer)
+{
+	VkCommandBufferAllocateInfo allocInfo{};
+	allocInfo.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO;
+	allocInfo.commandPool = renderer.commandPool;
+	allocInfo.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY;
+	allocInfo.commandBufferCount = 1;
+
+	if (vkAllocateCommandBuffers(renderer.device, &allocInfo, &renderer.commandBuffer) != VK_SUCCESS) {
+		core::LogError("Failed to allocate command buffers");
+		return false;
+	}
+	return true;
+}
+
+bool vk_create_sync_objects(vulkan_renderer& renderer)
+{
+	VkSemaphoreCreateInfo semaphoreInfo{};
+	semaphoreInfo.sType = VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO;
+
+	VkFenceCreateInfo fenceInfo{};
+	fenceInfo.sType = VK_STRUCTURE_TYPE_FENCE_CREATE_INFO;
+	fenceInfo.flags = VK_FENCE_CREATE_SIGNALED_BIT;
+
+	if (vkCreateSemaphore(renderer.device, &semaphoreInfo, nullptr, &renderer.imageAvailableSemaphore) != VK_SUCCESS ||
+		vkCreateSemaphore(renderer.device, &semaphoreInfo, nullptr, &renderer.renderFinishedSemaphore) != VK_SUCCESS ||
+		vkCreateFence(renderer.device, &fenceInfo, nullptr, &renderer.inFlightFence) != VK_SUCCESS) {
+		core::LogError("Failed to create semaphores");
+		return false;
+	}
+	return true;
+}
+
+bool record_command_buffer(vulkan_renderer& renderer, u32 imageIndex) {
+	VkCommandBufferBeginInfo beginInfo{};
+	beginInfo.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
+	if (vkBeginCommandBuffer(renderer.commandBuffer, &beginInfo) != VK_SUCCESS) {
+		core::LogError("Failed to begin recording command buffer");
+		return false;
+	}
+
+	VkRenderPassBeginInfo renderPassInfo{};
+	renderPassInfo.sType = VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO;
+	renderPassInfo.renderPass = renderer.renderPass;
+	renderPassInfo.framebuffer = renderer.swapChainFramebuffers[imageIndex];
+	renderPassInfo.renderArea.offset = { 0, 0 };
+	renderPassInfo.renderArea.extent = renderer.swapChainExtent;
+	//renderer.clearColorR += 0.01;
+	VkClearValue clearColor = { {{renderer.clearColorR, 0.0f, 0.0f, 1.0f}} };
+	renderPassInfo.clearValueCount = 1;
+	renderPassInfo.pClearValues = &clearColor;
+
+	vkCmdBeginRenderPass(renderer.commandBuffer, &renderPassInfo, VK_SUBPASS_CONTENTS_INLINE);
+		vkCmdBindPipeline(renderer.commandBuffer, VK_PIPELINE_BIND_POINT_GRAPHICS, renderer.graphicsPipeline);
+		
+		VkViewport viewport{};
+		viewport.x = 0.0f;
+		viewport.y = 0.0f;
+		viewport.width = static_cast<float>(renderer.swapChainExtent.width);
+		viewport.height = static_cast<float>(renderer.swapChainExtent.height);
+		viewport.minDepth = 0.0f;
+		viewport.maxDepth = 1.0f;
+		vkCmdSetViewport(renderer.commandBuffer, 0, 1, &viewport);
+
+		VkRect2D scissor{};
+		scissor.offset = { 0, 0 };
+		scissor.extent = renderer.swapChainExtent;
+		vkCmdSetScissor(renderer.commandBuffer, 0, 1, &scissor);
+
+		vkCmdDraw(renderer.commandBuffer, 3, 1, 0, 0);
+	vkCmdEndRenderPass(renderer.commandBuffer);
+	if (vkEndCommandBuffer(renderer.commandBuffer) != VK_SUCCESS) {
+		core::LogError("Failed to record command buffer");
+		return false;
+	}
+}
+
+void vk_destroy_renderer(vulkan_renderer& renderer) 
+{
+	vkDestroySemaphore(renderer.device, renderer.renderFinishedSemaphore, nullptr);
+	vkDestroySemaphore(renderer.device, renderer.imageAvailableSemaphore, nullptr);
+	vkDestroyFence(renderer.device, renderer.inFlightFence, nullptr);
+	for (auto framebuffer : renderer.swapChainFramebuffers) {
+		vkDestroyFramebuffer(renderer.device, framebuffer, nullptr);
+	}
 	vkDestroyPipeline(renderer.device, renderer.graphicsPipeline, nullptr);
 	vkDestroyPipelineLayout(renderer.device, renderer.pipelineLayout, nullptr);
 	vkDestroyRenderPass(renderer.device, renderer.renderPass, nullptr);

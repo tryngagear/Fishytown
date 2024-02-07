@@ -267,4 +267,6 @@ bool vk_create_shader(glslang::TShader& shader, settlement::ShaderType st, const
 
 std::vector<u32> createShaderProgram(settlement::ShaderType st, const char* shaderCode);
 
+VkShaderModule vk_create_shader_module(VkDevice device, const std::vector<u32>& data); //u32* shaderLiteral, u32 shaderSize);
+
 #endif // !SETTLEMENT_SHADER_COMPILER_VK

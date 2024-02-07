@@ -3,7 +3,7 @@
 #include <iostream>
 
 #include "rendering/Vulkan/settlement_vk.h"
-#include "rendering/Vulkan/settlement_vk_render_pipeline.h"
+//#include "rendering/Vulkan/settlement_vk_render_pipeline.h"
 
 #include "modules/window_module.h"
 #include "modules/render_module.h"
@@ -45,7 +45,7 @@ bool RenderTest::InitializeSimulation()
 	core::LogDebug("Vulkan Renderer initialized!");
 	auto material = CreateMaterialEntity(world, materialData);
 	auto tempmat = material.get<components::Material>();
-	
+	/*
 	if (!vk_create_render_pass(renderer)) {
 		core::LogError("Failed to create render pass");
 		return false;
@@ -55,6 +55,12 @@ bool RenderTest::InitializeSimulation()
 	VkShaderModule fragShaderModule = vk_create_shader_module(renderer.device, tempmat->fragmentShader);
 
 	vk_create_render_pipeline(renderer, vertShaderModule, fragShaderModule);
+	*/
+
+	if (!CreateGraphicsPipeline(renderer, tempmat->vertexShader, tempmat->fragmentShader)) {
+		core::LogError("Failed to create graphics pipeline");
+		return false;
+	}
 
 	this->windowTable = window.table();
 
@@ -149,6 +155,7 @@ void RenderTest::Update()
 	{
 		PoolEvents();
 		world.progress();
+		VulkanDrawFrame(renderer);
 	}
 }
 

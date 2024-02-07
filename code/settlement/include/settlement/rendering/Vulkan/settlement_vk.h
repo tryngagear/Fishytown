@@ -39,17 +39,35 @@ struct vulkan_renderer
 	VkSwapchainKHR swapChain;
 	std::vector<VkImage> swapChainImages;
 	std::vector<VkImageView> swapChainImageViews;
+	std::vector<VkFramebuffer> swapChainFramebuffers;
 	VkFormat swapChainImageFormat;
 	VkExtent2D swapChainExtent;
 	VkQueue graphicsQueue;
 	VkQueue presentQueue;
 	VkSurfaceKHR surface;
+
 	VkRenderPass renderPass;
 	VkPipelineLayout pipelineLayout;
 	VkPipeline graphicsPipeline;
+	VkCommandPool commandPool;
+	VkCommandBuffer commandBuffer;
+	
+	VkSemaphore imageAvailableSemaphore;
+	VkSemaphore renderFinishedSemaphore;
+	VkFence inFlightFence;
+
+	float clearColorR = 0.0f;
 };
 
+struct vulkan_pipeline {};//for later
+struct vulkan_semaphore {};//for later;
+struct vulkan_shader_module {};//for later
+
 bool InitializeVulkanRenderer(const settlement::components::Window* window,vulkan_renderer& renderer);
+
+bool CreateGraphicsPipeline(vulkan_renderer& renderer, std::vector<u32> vertShader, std::vector<u32> fragShader); //basic implementation
+
+void VulkanDrawFrame(vulkan_renderer& renderer);
 
 bool vk_init_instance(const settlement::components::Window* window, vulkan_renderer& renderer);
 
@@ -80,6 +98,16 @@ bool vk_create_image_views(vulkan_renderer& renderer);
 bool vk_create_render_pass(vulkan_renderer& renderer);
 
 bool vk_create_render_pipeline(vulkan_renderer& renderer, VkShaderModule vertShader, VkShaderModule fragShader);
+
+bool vk_create_framebuffers(vulkan_renderer& renderer);
+
+bool vk_create_command_pool(vulkan_renderer& renderer);
+
+bool vk_create_command_buffer(vulkan_renderer& renderer);
+
+bool vk_create_sync_objects(vulkan_renderer& renderer);
+
+bool record_command_buffer(vulkan_renderer& renderer, u32 imageIndex);
 
 void vk_destroy_renderer(vulkan_renderer& renderer);
 
