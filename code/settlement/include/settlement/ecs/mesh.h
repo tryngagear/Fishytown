@@ -8,6 +8,8 @@
 #include "math_common.h"
 #include "geometry_common.h"
 
+#include "headers/_vertex.h"
+
 namespace settlement 
 {
 	enum MeshFlag
@@ -18,12 +20,7 @@ namespace settlement
 	{	/*
 		* Vertex Struct for Mesh Component
 		*/
-		struct Vertex
-		{
-			settlement::math::Vec3f position;
-			settlement::math::Vec3f normal;
-			settlement::math::Vec2f texCoords;
-		};
+
 		/*
 		* Mesh Component
 		* Contains the vertices, indices, and material reference of a mesh

@@ -82,7 +82,7 @@ void oglMaterialInit(settlement::components::Material& m)
 }
 
 
-
+/*
 void oglMeshInit(settlement::components::Mesh& m)
 {
 	glGenVertexArrays(1, &m.vao);
@@ -142,3 +142,4 @@ void ogl_draw_mesh(flecs::entity e)
 	//glDrawArrays(GL_TRIANGLES, 0, 36);
 	glBindVertexArray(0);
 }
+*/

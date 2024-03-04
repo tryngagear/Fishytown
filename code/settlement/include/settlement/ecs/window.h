@@ -4,8 +4,8 @@
 #include "SDL2/SDL.h"
 #include "flecs.h"
 
-#include "common.h"
-#include "event.h"
+#include "settlement/common.h"
+#include "settlement/event.h"
 
 namespace settlement
 {

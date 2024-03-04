@@ -11,10 +11,14 @@ endif()
 
 project (fishytown)
 
-set (CMAKE_CXX_STANDARD 17)
+set (CMAKE_CXX_STANDARD 20)
 
 # Add includes to all projects
 include_directories ("code/3rdparty/include")
+include_directories ("code/3rdparty/VulkanMemoryAllocator/include")
+# 3rd party
+add_subdirectory ("code/3rdparty/physfs")
+add_subdirectory ("code/3rdparty/VulkanMemoryAllocator")
 
 # Include sub-projects.
 add_subdirectory ("code/settlement_core")
@@ -25,6 +29,5 @@ add_subdirectory ("code/game") # Game code
 add_subdirectory ("code/tests/file_test")
 add_subdirectory ("code/tests/render_test")
 
-# 3rd party
-add_subdirectory ("code/3rdparty/physfs")
+
 

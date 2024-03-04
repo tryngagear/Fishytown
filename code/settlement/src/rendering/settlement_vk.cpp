@@ -1,10 +1,31 @@
 #include <map>
 #include <set>
 #include <vector>
+
+#include <tiny_obj_loader.h>
+
+#define VMA_IMPLEMENTATION
+#define VMA_STATS_STRING_ENABLED 0
+#include "vk_mem_alloc.h"
 #include "rendering/Vulkan/settlement_vk.h"
 #include "rendering/Vulkan/settlement_vk_shader_compiler.h"
-//#include "rendering/Vulkan/settlement_vk_render_pipeline.h"
 
+
+
+//#include "rendering/Vulkan/settlement_vk_render_pipeline.h"
+/*
+bool InitializeVulkanDevice(const settlement::components::Window* window, vulkan_device& device) {
+	if (!vk_init_instance(window, device))
+		return false;
+	if (!vk_create_surface(window, device))
+		return false;
+	if (!vk_pick_physical_device(device))
+		return false;
+	if (!vk_create_logical_device(device))
+		return false;
+	return true;
+}
+*/
 bool InitializeVulkanRenderer(const settlement::components::Window* window ,vulkan_renderer& renderer) {
 	if (!vk_init_instance(window, renderer))
         return false;
@@ -18,10 +39,13 @@ bool InitializeVulkanRenderer(const settlement::components::Window* window ,vulk
 		return false;
 	if (!vk_create_image_views(renderer))
 		return false;
+	if (!vk_init_vma_allocator(renderer))
+		return false;
 	if (!glslang::InitializeProcess())
 		return false;
 	return true;
 }
+
 
 bool CreateGraphicsPipeline(vulkan_renderer& renderer, std::vector<u32> vertShader, std::vector<u32> fragShader) {
 	if (!vk_create_render_pass(renderer)) {
@@ -45,31 +69,40 @@ bool CreateGraphicsPipeline(vulkan_renderer& renderer, std::vector<u32> vertShad
 }
 
 void VulkanDrawFrame(vulkan_renderer& renderer) {
-	vkWaitForFences(renderer.device, 1, &renderer.inFlightFence, VK_TRUE, UINT64_MAX);
-	vkResetFences(renderer.device, 1, &renderer.inFlightFence);
+	vkWaitForFences(renderer.device, 1, &renderer.inFlightFence[renderer.currentFrame], VK_TRUE, UINT64_MAX);
 
 	u32 imageIndex;
-	vkAcquireNextImageKHR(renderer.device, renderer.swapChain, UINT64_MAX, renderer.imageAvailableSemaphore, VK_NULL_HANDLE, &imageIndex);
+	VkResult res = vkAcquireNextImageKHR(renderer.device, renderer.swapChain, UINT64_MAX, renderer.imageAvailableSemaphore[renderer.currentFrame], VK_NULL_HANDLE, &imageIndex);
+	if (res == VK_ERROR_OUT_OF_DATE_KHR) {
+		//recreate swap chain
+		vk_recreate_swap_chain(renderer);
+		return;
+	}
+	else if (res != VK_SUCCESS && res != VK_SUBOPTIMAL_KHR) {
+		core::LogError("Failed to acquire swap chain image");
+	}
 	
-	vkResetCommandBuffer(renderer.commandBuffer, 0);
-	record_command_buffer(renderer, imageIndex);
+	vkResetFences(renderer.device, 1, &renderer.inFlightFence[renderer.currentFrame]);
+
+	vkResetCommandBuffer(renderer.commandBuffer[renderer.currentFrame], 0);
+	record_command_buffer(renderer.commandBuffer[renderer.currentFrame], renderer, imageIndex);
 
 	VkSubmitInfo submitInfo{};
 	submitInfo.sType = VK_STRUCTURE_TYPE_SUBMIT_INFO;
 
-	VkSemaphore waitSemaphores[] = { renderer.imageAvailableSemaphore };
+	VkSemaphore waitSemaphores[] = { renderer.imageAvailableSemaphore[renderer.currentFrame] };
 	VkPipelineStageFlags waitStages[] = { VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT };
 	submitInfo.waitSemaphoreCount = 1;
 	submitInfo.pWaitSemaphores = waitSemaphores;
 	submitInfo.pWaitDstStageMask = waitStages;
 
 	submitInfo.commandBufferCount = 1;
-	submitInfo.pCommandBuffers = &renderer.commandBuffer;
+	submitInfo.pCommandBuffers = &renderer.commandBuffer[renderer.currentFrame];
 
-	VkSemaphore signalSemaphores[] = { renderer.renderFinishedSemaphore };
+	VkSemaphore signalSemaphores[] = { renderer.renderFinishedSemaphore[renderer.currentFrame]};
 	submitInfo.signalSemaphoreCount = 1;
 	submitInfo.pSignalSemaphores = signalSemaphores;
-	if(vkQueueSubmit(renderer.graphicsQueue, 1, &submitInfo, renderer.inFlightFence) != VK_SUCCESS)
+	if(vkQueueSubmit(renderer.graphicsQueue, 1, &submitInfo, renderer.inFlightFence[renderer.currentFrame]) != VK_SUCCESS)
 		core::LogError("Failed to submit draw command buffer");
 	/*
 	VkSubpassDependency dependency{}; //optional but good practice
@@ -93,6 +126,8 @@ void VulkanDrawFrame(vulkan_renderer& renderer) {
 
 
 	vkQueuePresentKHR(renderer.presentQueue, &presentInfo);
+	
+	renderer.currentFrame = (renderer.currentFrame + 1) % MAX_FRAMES_IN_FLIGHT;
 }
 
 bool vk_init_instance(const settlement::components::Window* window, vulkan_renderer& renderer) {
@@ -134,6 +169,48 @@ bool vk_init_instance(const settlement::components::Window* window, vulkan_rende
 		core::LogError("Failed to create Vulkan instance! Error Code: %i", error);
         return false;
     }
+	return true;
+}
+
+bool vk_init_instance(const settlement::components::Window* window, vulkan_device& device) {
+	VkApplicationInfo appInfo{};
+	appInfo.sType = VK_STRUCTURE_TYPE_APPLICATION_INFO;
+	appInfo.pApplicationName = "Settlement Name";
+	appInfo.applicationVersion = VK_MAKE_VERSION(1, 0, 0);
+	appInfo.pEngineName = "No Engine";
+	appInfo.engineVersion = VK_MAKE_VERSION(1, 0, 0);
+	appInfo.apiVersion = VK_API_VERSION_1_0;
+
+	u32 extensionCount = 0;
+	const char** extensions = NULL;
+
+	auto SDL_error = SDL_Vulkan_GetInstanceExtensions(window->handle, &extensionCount, nullptr);
+
+	if (!SDL_error) {
+		core::LogError("Failed to get SDL Vulkan extension size! Error Code: %i");
+		return false;
+	}
+	extensions = new const char* [extensionCount];
+	SDL_error = SDL_Vulkan_GetInstanceExtensions(window->handle, &extensionCount, extensions);
+	if (!SDL_error) {
+		core::LogError("Failed to get SDL Vulkan extensions! Error Code: %i");
+		return false;
+	}
+
+	VkInstanceCreateInfo createInfo{};
+	createInfo.sType = VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO,	//sType
+		//createInfo.pNext = nullptr;									//pNext
+		//createInfo.flags = 0;										//flags
+		createInfo.pApplicationInfo = &appInfo;						//pApplicationInfo
+	createInfo.enabledLayerCount = 0;							//enabledLayerCount
+	createInfo.ppEnabledLayerNames = nullptr;					//ppEnabledLayerNames
+	createInfo.enabledExtensionCount = extensionCount;			//enabledExtensionCount
+	createInfo.ppEnabledExtensionNames = extensions;			//ppEnabledExtensionNames
+	auto error = vkCreateInstance(&createInfo, nullptr, &device.instance);
+	if (error != VK_SUCCESS) {
+		core::LogError("Failed to create Vulkan instance! Error Code: %i", error);
+		return false;
+	}
 	return true;
 }
 
@@ -193,6 +270,15 @@ bool vk_check_device_extension_support(VkPhysicalDevice device) {
 	}
 
     return requiredExtensions.empty();
+}
+
+bool vk_init_vma_allocator(vulkan_renderer& renderer) 
+{
+	VmaAllocatorCreateInfo allocatorInfo = {};
+	allocatorInfo.physicalDevice = renderer.physicalDevice;
+	allocatorInfo.device = renderer.device;
+	allocatorInfo.instance = renderer.instance;
+	vmaCreateAllocator(&allocatorInfo, &renderer.allocator);
 }
 
 bool vk_create_logical_device(vulkan_renderer& renderer) {
@@ -612,13 +698,14 @@ bool vk_create_command_pool(vulkan_renderer& renderer)
 
 bool vk_create_command_buffer(vulkan_renderer& renderer)
 {
+	renderer.commandBuffer.resize(MAX_FRAMES_IN_FLIGHT);
 	VkCommandBufferAllocateInfo allocInfo{};
 	allocInfo.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO;
 	allocInfo.commandPool = renderer.commandPool;
 	allocInfo.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY;
-	allocInfo.commandBufferCount = 1;
+	allocInfo.commandBufferCount = (u32) renderer.commandBuffer.size();
 
-	if (vkAllocateCommandBuffers(renderer.device, &allocInfo, &renderer.commandBuffer) != VK_SUCCESS) {
+	if (vkAllocateCommandBuffers(renderer.device, &allocInfo, renderer.commandBuffer.data()) != VK_SUCCESS) {
 		core::LogError("Failed to allocate command buffers");
 		return false;
 	}
@@ -627,6 +714,10 @@ bool vk_create_command_buffer(vulkan_renderer& renderer)
 
 bool vk_create_sync_objects(vulkan_renderer& renderer)
 {
+	renderer.imageAvailableSemaphore.resize(MAX_FRAMES_IN_FLIGHT);
+	renderer.renderFinishedSemaphore.resize(MAX_FRAMES_IN_FLIGHT);
+	renderer.inFlightFence.resize(MAX_FRAMES_IN_FLIGHT);
+
 	VkSemaphoreCreateInfo semaphoreInfo{};
 	semaphoreInfo.sType = VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO;
 
@@ -634,19 +725,22 @@ bool vk_create_sync_objects(vulkan_renderer& renderer)
 	fenceInfo.sType = VK_STRUCTURE_TYPE_FENCE_CREATE_INFO;
 	fenceInfo.flags = VK_FENCE_CREATE_SIGNALED_BIT;
 
-	if (vkCreateSemaphore(renderer.device, &semaphoreInfo, nullptr, &renderer.imageAvailableSemaphore) != VK_SUCCESS ||
-		vkCreateSemaphore(renderer.device, &semaphoreInfo, nullptr, &renderer.renderFinishedSemaphore) != VK_SUCCESS ||
-		vkCreateFence(renderer.device, &fenceInfo, nullptr, &renderer.inFlightFence) != VK_SUCCESS) {
-		core::LogError("Failed to create semaphores");
-		return false;
+	for (u32 i = 0; i < MAX_FRAMES_IN_FLIGHT; i++) {
+		if (vkCreateSemaphore(renderer.device, &semaphoreInfo, nullptr, &renderer.imageAvailableSemaphore[i]) != VK_SUCCESS ||
+			vkCreateSemaphore(renderer.device, &semaphoreInfo, nullptr, &renderer.renderFinishedSemaphore[i]) != VK_SUCCESS ||
+			vkCreateFence(renderer.device, &fenceInfo, nullptr, &renderer.inFlightFence[i]) != VK_SUCCESS) {
+			core::LogError("Failed to create semaphores");
+			return false;
+		}
 	}
+
 	return true;
 }
 
-bool record_command_buffer(vulkan_renderer& renderer, u32 imageIndex) {
+bool record_command_buffer(VkCommandBuffer& commandBuffer ,vulkan_renderer& renderer, u32 imageIndex) {
 	VkCommandBufferBeginInfo beginInfo{};
 	beginInfo.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
-	if (vkBeginCommandBuffer(renderer.commandBuffer, &beginInfo) != VK_SUCCESS) {
+	if (vkBeginCommandBuffer(commandBuffer, &beginInfo) != VK_SUCCESS) {
 		core::LogError("Failed to begin recording command buffer");
 		return false;
 	}
@@ -662,8 +756,8 @@ bool record_command_buffer(vulkan_renderer& renderer, u32 imageIndex) {
 	renderPassInfo.clearValueCount = 1;
 	renderPassInfo.pClearValues = &clearColor;
 
-	vkCmdBeginRenderPass(renderer.commandBuffer, &renderPassInfo, VK_SUBPASS_CONTENTS_INLINE);
-		vkCmdBindPipeline(renderer.commandBuffer, VK_PIPELINE_BIND_POINT_GRAPHICS, renderer.graphicsPipeline);
+	vkCmdBeginRenderPass(commandBuffer, &renderPassInfo, VK_SUBPASS_CONTENTS_INLINE);
+		vkCmdBindPipeline(commandBuffer, VK_PIPELINE_BIND_POINT_GRAPHICS, renderer.graphicsPipeline);
 		
 		VkViewport viewport{};
 		viewport.x = 0.0f;
@@ -672,26 +766,61 @@ bool record_command_buffer(vulkan_renderer& renderer, u32 imageIndex) {
 		viewport.height = static_cast<float>(renderer.swapChainExtent.height);
 		viewport.minDepth = 0.0f;
 		viewport.maxDepth = 1.0f;
-		vkCmdSetViewport(renderer.commandBuffer, 0, 1, &viewport);
+		vkCmdSetViewport(commandBuffer, 0, 1, &viewport);
 
 		VkRect2D scissor{};
 		scissor.offset = { 0, 0 };
 		scissor.extent = renderer.swapChainExtent;
-		vkCmdSetScissor(renderer.commandBuffer, 0, 1, &scissor);
+		vkCmdSetScissor(commandBuffer, 0, 1, &scissor);
 
-		vkCmdDraw(renderer.commandBuffer, 3, 1, 0, 0);
-	vkCmdEndRenderPass(renderer.commandBuffer);
-	if (vkEndCommandBuffer(renderer.commandBuffer) != VK_SUCCESS) {
+		vkCmdDraw(commandBuffer, 3, 1, 0, 0);
+	vkCmdEndRenderPass(commandBuffer);
+	if (vkEndCommandBuffer(commandBuffer) != VK_SUCCESS) {
 		core::LogError("Failed to record command buffer");
 		return false;
 	}
 }
 
+void vk_recreate_swap_chain(vulkan_renderer& renderer)
+{
+	vkDeviceWaitIdle(renderer.device);
+	vk_cleanup_swap_chain(renderer);
+
+	if (!vk_create_swap_chain(renderer.surface, nullptr, renderer)) {
+		core::LogError("Failed to recreate swap chain");
+	}
+	if (!vk_create_image_views(renderer)) {
+		core::LogError("Failed to recreate image views");
+	}
+	if (!vk_create_render_pass(renderer)) {
+		core::LogError("Failed to recreate render pass");
+	}
+
+}
+
+void vk_cleanup_swap_chain(vulkan_renderer& renderer)
+{
+	for (size_t i = 0; i < renderer.swapChainFramebuffers.size(); i++) {
+		vkDestroyFramebuffer(renderer.device, renderer.swapChainFramebuffers[i], nullptr);
+	}
+
+	for (size_t i = 0; i < renderer.swapChainImageViews.size(); i++) {
+		vkDestroyImageView(renderer.device, renderer.swapChainImageViews[i], nullptr);
+	}
+
+	vkDestroySwapchainKHR(renderer.device, renderer.swapChain, nullptr);
+
+}
+
 void vk_destroy_renderer(vulkan_renderer& renderer) 
 {
-	vkDestroySemaphore(renderer.device, renderer.renderFinishedSemaphore, nullptr);
-	vkDestroySemaphore(renderer.device, renderer.imageAvailableSemaphore, nullptr);
-	vkDestroyFence(renderer.device, renderer.inFlightFence, nullptr);
+	vk_cleanup_swap_chain(renderer);
+
+	for (size_t i = 0; i < MAX_FRAMES_IN_FLIGHT; i++) {
+		vkDestroySemaphore(renderer.device, renderer.imageAvailableSemaphore[i], nullptr);
+		vkDestroySemaphore(renderer.device, renderer.renderFinishedSemaphore[i], nullptr);
+		vkDestroyFence(renderer.device, renderer.inFlightFence[i], nullptr);
+	}
 	for (auto framebuffer : renderer.swapChainFramebuffers) {
 		vkDestroyFramebuffer(renderer.device, framebuffer, nullptr);
 	}
@@ -705,4 +834,79 @@ void vk_destroy_renderer(vulkan_renderer& renderer)
 	vkDestroyDevice(renderer.device, nullptr);
     vkDestroySurfaceKHR(renderer.instance, renderer.surface, nullptr);
 	vkDestroyInstance(renderer.instance, nullptr);
+}
+
+//vertex buffer
+VkVertexInputBindingDescription get_binding_description(vertex_test vertex) {
+	VkVertexInputBindingDescription bindingDescription{};
+	bindingDescription.binding = 0;
+	bindingDescription.stride = sizeof(vertex);
+	bindingDescription.inputRate = VK_VERTEX_INPUT_RATE_VERTEX;
+	return bindingDescription;
+}
+
+std::array<VkVertexInputAttributeDescription,2> get_attribute_description(vertex_test vertex) 
+{
+	std::array<VkVertexInputAttributeDescription, 2> attributeDescriptions{};
+	attributeDescriptions[0].binding = 0;
+	attributeDescriptions[0].location = 0;
+	attributeDescriptions[0].format = VK_FORMAT_R32G32B32_SFLOAT;
+	attributeDescriptions[0].offset = offsetof(vertex_test, pos);
+	attributeDescriptions[1].binding = 0;
+	attributeDescriptions[1].location = 1;
+	attributeDescriptions[1].format = VK_FORMAT_R32G32B32_SFLOAT;
+	attributeDescriptions[1].offset = offsetof(vertex_test, color);
+
+	return attributeDescriptions;
+}
+
+bool vk_create_vertex_buffer(vulkan_buffer buffer ,VmaAllocator allocator,size_t allocSize, VkBufferUsageFlags usage, VmaMemoryUsage memoryUsage)
+{
+	VkBufferCreateInfo bufferInfo;
+	bufferInfo.sType = VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO;
+	bufferInfo.pNext = nullptr;
+	bufferInfo.size = allocSize;
+	bufferInfo.usage = usage;
+
+	VmaAllocationCreateInfo allocInfo;
+	allocInfo.usage = memoryUsage;
+	allocInfo.flags = VMA_ALLOCATION_CREATE_MAPPED_BIT;
+
+if (vmaCreateBuffer(allocator, &bufferInfo, &allocInfo, &buffer.buffer, &buffer.allocation, nullptr) != VK_SUCCESS) {
+		core::LogError("Failed to create vertex buffer");
+		return false;
+	}
+}
+
+void vk_destroy_vertex_buffer(VmaAllocator allocator, vulkan_buffer& buffer) {
+	vmaDestroyBuffer(allocator, buffer.buffer, buffer.allocation);
+}
+
+
+
+//mesh loading
+
+bool vk_upload_mesh(gpu_mesh_buffer& g,VkDevice device, VmaAllocator allocator ,std::span<u32> indices, std::span<vertex_test> vertices) 
+{
+	const size_t vertexBufferSize = sizeof(vertex_test) * vertices.size();
+	const size_t indexBufferSize= sizeof(u32) * indices.size();
+
+	if(!vk_create_vertex_buffer(g.vertexBuffer, allocator, vertexBufferSize, VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, VMA_MEMORY_USAGE_CPU_TO_GPU) != VK_SUCCESS)
+		return false;
+	VkBufferDeviceAddressInfo bufferDeviceAI{};
+	bufferDeviceAI.sType = VK_STRUCTURE_TYPE_BUFFER_DEVICE_ADDRESS_INFO;
+	bufferDeviceAI.buffer = g.vertexBuffer.buffer;
+
+	VkDeviceAddress vertexBufferDeviceAddress = vkGetBufferDeviceAddress(device, &bufferDeviceAI);
+	g.vertexBufferAddress = vertexBufferDeviceAddress;
+
+	if(!vk_create_vertex_buffer(g.indexBuffer, allocator, indexBufferSize, VK_BUFFER_USAGE_INDEX_BUFFER_BIT, VMA_MEMORY_USAGE_CPU_TO_GPU) != VK_SUCCESS)
+		return false;
+
+	return true;
+}
+
+bool mesh_test::load_from_obj(const char* fileName) {
+	tinyobj::attrib_t attrib;
+	return true;
 }

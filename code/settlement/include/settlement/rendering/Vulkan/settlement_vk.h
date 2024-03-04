@@ -1,17 +1,28 @@
 #ifndef SETTLEMENT_RENDER_VK
 #define SETTLEMENT_RENDER_VK
 
+#include <algorithm>
 #include <optional>
+#include <span>
+//#include<>
 
 #include "vulkan/vulkan.hpp"
-#include "ecs/window.h"
+#include "settlement/ecs/window.h"
+#include "settlement/headers/_vertex.h"
 #include "SDL2/SDL_vulkan.h"
+#include "vk_mem_alloc.h"
+
+#include "settlement_vk_types.h"
+#include "settlement_vk_mesh.h"
 
 #ifdef _WIN32
 #pragma comment(linker, "/subsystem:windows")
 #define VK_USE_PLATFORM_WIN32_KHR
 #define PLATFORM_SURFACE_EXTENSION_NAME VK_KHR_WIN32_SURFACE_EXTENSION_NAME
 #endif
+//guranteed minimum memory for ubo = 16kb
+//
+const int MAX_FRAMES_IN_FLIGHT = 2;
 
 const std::vector<const char*> deviceExtensions = {
 	VK_KHR_SWAPCHAIN_EXTENSION_NAME
@@ -24,6 +35,7 @@ struct vulkan_indices
 
 	bool isComplete() { return graphicsFamily.has_value() && presentFamily.has_value();}
 };
+
 
 struct swap_chain_support_details {
 	VkSurfaceCapabilitiesKHR capabilities;
@@ -50,18 +62,22 @@ struct vulkan_renderer
 	VkPipelineLayout pipelineLayout;
 	VkPipeline graphicsPipeline;
 	VkCommandPool commandPool;
-	VkCommandBuffer commandBuffer;
+	std::vector<VkCommandBuffer> commandBuffer;
 	
-	VkSemaphore imageAvailableSemaphore;
-	VkSemaphore renderFinishedSemaphore;
-	VkFence inFlightFence;
+	std::vector<VkSemaphore> imageAvailableSemaphore;
+	std::vector<VkSemaphore> renderFinishedSemaphore;
+	std::vector<VkFence> inFlightFence;
 
 	float clearColorR = 0.0f;
+	u32 currentFrame = 0;
+
+	VmaAllocator allocator;
 };
 
-struct vulkan_pipeline {};//for later
-struct vulkan_semaphore {};//for later;
-struct vulkan_shader_module {};//for later
+bool InitializeVulkanDevice(const settlement::components::Window* window, vulkan_device& device);
+bool InitializeVulkanSwapChain(const settlement::components::Window* window, vulkan_device& device, vulkan_swap_chain& swapChain);
+bool InitializeVulkanPipeline(vulkan_device& device, vulkan_swap_chain& swapChain, vulkan_pipeline& pipeline);
+bool InitializeVulkanFrame(vulkan_device& device, vulkan_swap_chain& swapChain, vulkan_frame& frame);
 
 bool InitializeVulkanRenderer(const settlement::components::Window* window,vulkan_renderer& renderer);
 
@@ -70,16 +86,22 @@ bool CreateGraphicsPipeline(vulkan_renderer& renderer, std::vector<u32> vertShad
 void VulkanDrawFrame(vulkan_renderer& renderer);
 
 bool vk_init_instance(const settlement::components::Window* window, vulkan_renderer& renderer);
+//bool vk_init_instance(const settlement::components::Window* window, vulkan_device& device);
 
 bool vk_create_surface(const settlement::components::Window* window, vulkan_renderer& renderer);
+//bool vk_create_surface(const settlement::components::Window* window, vulkan_device& device);
 
 bool vk_pick_physical_device(vulkan_renderer& renderer);
+//bool vk_pick_physical_device(vulkan_device& device);
+
+bool vk_create_logical_device(vulkan_renderer& renderer);
+//bool vk_create_logical_device(vulkan_device& device);
 
 bool is_device_suitable(VkPhysicalDevice device, const VkSurfaceKHR surface);
 
 bool vk_check_device_extension_support(VkPhysicalDevice device);
 
-bool vk_create_logical_device(vulkan_renderer& renderer);
+bool vk_init_vma_allocator(vulkan_renderer&);
 
 vulkan_indices vk_find_queue_families(VkPhysicalDevice device, const VkSurfaceKHR surface);
 
@@ -107,8 +129,21 @@ bool vk_create_command_buffer(vulkan_renderer& renderer);
 
 bool vk_create_sync_objects(vulkan_renderer& renderer);
 
-bool record_command_buffer(vulkan_renderer& renderer, u32 imageIndex);
+bool record_command_buffer(VkCommandBuffer& commandBuffer ,vulkan_renderer& renderer, u32 imageIndex);
 
 void vk_destroy_renderer(vulkan_renderer& renderer);
 
+void vk_recreate_swap_chain(vulkan_renderer& renderer);
+
+void vk_cleanup_swap_chain(vulkan_renderer& renderer);
+//vertex operations
+VkVertexInputBindingDescription getBindingDescription(vertex_test);
+
+std::array<VkVertexInputAttributeDescription,2> getAttributeDescriptions(vertex_test);
+//buffer operations
+bool vk_create_buffer(VmaAllocator ,size_t , VkBufferUsageFlags , VmaMemoryUsage , vulkan_buffer&);
+
+void vk_destroy_buffer(VmaAllocator ,vulkan_buffer&);
+
+bool vk_upload_mesh(gpu_mesh_buffer&,VkDevice,VmaAllocator, std::span<u32>, std::span<vertex_test>);
 #endif // !SETTLEMENT_RENDER_VK
