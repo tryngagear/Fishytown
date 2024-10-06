@@ -2,15 +2,13 @@
 #include <set>
 #include <vector>
 
-#include <tiny_obj_loader.h>
-
 #define VMA_IMPLEMENTATION
 #define VMA_STATS_STRING_ENABLED 0
 #include "vk_mem_alloc.h"
 #include "rendering/Vulkan/settlement_vk.h"
 #include "rendering/Vulkan/settlement_vk_shader_compiler.h"
-
-
+#include "files/mesh_loader.h"
+//#include "settlement_core/AssetLoading/mesh_loader.h"
 
 //#include "rendering/Vulkan/settlement_vk_render_pipeline.h"
 /*
@@ -65,6 +63,7 @@ bool CreateGraphicsPipeline(vulkan_renderer& renderer, std::vector<u32> vertShad
 		return false;		//core::LogError("Failed to create command buffers");
 	if (!vk_create_sync_objects(renderer))
 		return false;		//core::LogError("Failed to create sync objects");
+	vk_test_data_populate(renderer, renderer.testMeshBuffer, renderer.meshBuffers);
 	return true;
 }
 
@@ -279,6 +278,8 @@ bool vk_init_vma_allocator(vulkan_renderer& renderer)
 	allocatorInfo.device = renderer.device;
 	allocatorInfo.instance = renderer.instance;
 	vmaCreateAllocator(&allocatorInfo, &renderer.allocator);
+
+	return true;
 }
 
 bool vk_create_logical_device(vulkan_renderer& renderer) {
@@ -737,6 +738,36 @@ bool vk_create_sync_objects(vulkan_renderer& renderer)
 	return true;
 }
 
+void vk_test_data_populate(vulkan_renderer& renderer, gpu_mesh_buffer& one, std::vector<std::shared_ptr<MeshDataTransferUnit>>& two) {
+	std::array<vertex_test, 4> vertices = {
+		vertex_test{{0.0f, -0.5f}, {1.0f, 0.0f, 0.0f}},
+		vertex_test{{0.5f, 0.5f}, {0.0f, 1.0f, 0.0f}},
+		vertex_test{{-0.5f, 0.5f}, {0.0f, 0.0f, 1.0f}},
+		vertex_test{{0.0f, 0.5f}, {1.0f, 1.0f, 1.0f}}
+	};
+	std::array<u32, 6> indices = { 0, 1, 2, 2, 3, 0 };
+
+	//vk_upload
+	vk_upload_mesh(one, renderer.device, renderer.allocator,indices,vertices);
+	//std::vector<std::shared_ptr<MeshDataTransferUnit>> *mt = new std::vector<std::shared_ptr<MeshDataTransferUnit>>();
+	load_mesh("../../../tests/render_test/assets/teapot.gltf", two, renderer.device, renderer.allocator);
+	
+}
+
+void vk_test_draw_frame(vulkan_renderer& renderer, gpu_mesh_buffer& meshBuffer, VkCommandBuffer& commandBuffer) {
+	vkCmdBindPipeline(commandBuffer, VK_PIPELINE_BIND_POINT_GRAPHICS, renderer.graphicsPipeline);
+
+	//world matrix constant
+	//settlement::math::Mat4f worldMatrix = settlement::math::MAT4F_IDENTITY;//70% chance this is wrong
+	gpu_constraints constraints = {
+		GLM_MAT4_IDENTITY_INIT,
+		meshBuffer.vertexBufferAddress
+	};
+	//constraints.worldMatrix = GLM_MAT4_IDENTITY_INIT;
+	//mat4 worldMatrix = GLM_MAT4_IDENTITY_INIT;
+	
+}
+
 bool record_command_buffer(VkCommandBuffer& commandBuffer ,vulkan_renderer& renderer, u32 imageIndex) {
 	VkCommandBufferBeginInfo beginInfo{};
 	beginInfo.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
@@ -860,7 +891,7 @@ std::array<VkVertexInputAttributeDescription,2> get_attribute_description(vertex
 	return attributeDescriptions;
 }
 
-bool vk_create_vertex_buffer(vulkan_buffer buffer ,VmaAllocator allocator,size_t allocSize, VkBufferUsageFlags usage, VmaMemoryUsage memoryUsage)
+bool vk_create_buffer(VmaAllocator allocator, size_t allocSize, VkBufferUsageFlags usage, VmaMemoryUsage memoryUsage, vulkan_buffer& buffer)
 {
 	VkBufferCreateInfo bufferInfo;
 	bufferInfo.sType = VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO;
@@ -868,14 +899,15 @@ bool vk_create_vertex_buffer(vulkan_buffer buffer ,VmaAllocator allocator,size_t
 	bufferInfo.size = allocSize;
 	bufferInfo.usage = usage;
 
-	VmaAllocationCreateInfo allocInfo;
+	VmaAllocationCreateInfo allocInfo = {};
 	allocInfo.usage = memoryUsage;
 	allocInfo.flags = VMA_ALLOCATION_CREATE_MAPPED_BIT;
 
-if (vmaCreateBuffer(allocator, &bufferInfo, &allocInfo, &buffer.buffer, &buffer.allocation, nullptr) != VK_SUCCESS) {
+if (vmaCreateBuffer(allocator, &bufferInfo, &allocInfo, &buffer.buffer, &buffer.allocation, &buffer.info) != VK_SUCCESS) {
 		core::LogError("Failed to create vertex buffer");
 		return false;
 	}
+	return true;
 }
 
 void vk_destroy_vertex_buffer(VmaAllocator allocator, vulkan_buffer& buffer) {
@@ -891,7 +923,7 @@ bool vk_upload_mesh(gpu_mesh_buffer& g,VkDevice device, VmaAllocator allocator ,
 	const size_t vertexBufferSize = sizeof(vertex_test) * vertices.size();
 	const size_t indexBufferSize= sizeof(u32) * indices.size();
 
-	if(!vk_create_vertex_buffer(g.vertexBuffer, allocator, vertexBufferSize, VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, VMA_MEMORY_USAGE_CPU_TO_GPU) != VK_SUCCESS)
+	if(!vk_create_buffer(allocator, vertexBufferSize, VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, VMA_MEMORY_USAGE_CPU_TO_GPU, g.vertexBuffer) != VK_SUCCESS)
 		return false;
 	VkBufferDeviceAddressInfo bufferDeviceAI{};
 	bufferDeviceAI.sType = VK_STRUCTURE_TYPE_BUFFER_DEVICE_ADDRESS_INFO;
@@ -900,13 +932,25 @@ bool vk_upload_mesh(gpu_mesh_buffer& g,VkDevice device, VmaAllocator allocator ,
 	VkDeviceAddress vertexBufferDeviceAddress = vkGetBufferDeviceAddress(device, &bufferDeviceAI);
 	g.vertexBufferAddress = vertexBufferDeviceAddress;
 
-	if(!vk_create_vertex_buffer(g.indexBuffer, allocator, indexBufferSize, VK_BUFFER_USAGE_INDEX_BUFFER_BIT, VMA_MEMORY_USAGE_CPU_TO_GPU) != VK_SUCCESS)
+	if(!vk_create_buffer(allocator, indexBufferSize, VK_BUFFER_USAGE_INDEX_BUFFER_BIT, VMA_MEMORY_USAGE_CPU_TO_GPU, g.indexBuffer) != VK_SUCCESS)
 		return false;
-
+	vulkan_buffer stagingBuffer = {};
+	if(!vk_create_buffer(allocator, vertexBufferSize + indexBufferSize, VK_BUFFER_USAGE_TRANSFER_SRC_BIT, VMA_MEMORY_USAGE_CPU_ONLY, stagingBuffer) != VK_SUCCESS)
+		return false;
 	return true;
 }
+/*
+bool mesh_test::upload_mesh(std::vector<u32> indicies, std::vector<u32> verticies) {
+	const size_t vertexBufferSize = sizeof(vertex_test) * verticies.size();
+	const size_t indexBufferSize = sizeof(u32) * indicies.size();
+	
+	gpu_mesh_buffer g;
 
-bool mesh_test::load_from_obj(const char* fileName) {
-	tinyobj::attrib_t attrib;
+	if (!vk_create_buffer(allocator, vertexBufferSize, VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, VMA_MEMORY_USAGE_CPU_TO_GPU, g.vertexBuffer))
+		return false;
+}
+*/
+bool mesh_test::load_from_gltf(const char* fileName) {
+
 	return true;
 }

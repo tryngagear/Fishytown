@@ -25,8 +25,8 @@ struct mesh_test {
 	std::vector<vertex_test> vertices;
 	
 	vulkan_buffer vertexBuffer;
-
-	bool load_from_obj(const char*);
+	bool upload_mesh(std::vector<u32>, std::vector<u32>);
+	bool load_from_gltf(const char*);
 };
 
 struct mesh_geometry {

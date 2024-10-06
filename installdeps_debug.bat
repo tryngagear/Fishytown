@@ -1,1 +1,1 @@
-conan install . --output-folder=build/Debug --build=missing --settings=build_type=Debug
+conan install . -s compiler.cppstd=17 --output-folder=build/Debug --build=missing --settings=build_type=Debug

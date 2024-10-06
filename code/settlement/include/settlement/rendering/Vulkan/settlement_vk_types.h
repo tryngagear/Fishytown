@@ -65,6 +65,15 @@ struct gpu_constraints {
 };
 
 struct vulkan_shader_module {};
+
+struct vulkan_scene_data {
+	settlement::math::Mat4f view;
+	settlement::math::Mat4f proj;
+	settlement::math::Mat4f viewProj;
+	settlement::math::Vec4f ambient;
+	settlement::math::Vec4f sunDirection;
+	settlement::math::Vec4f sunColor;
+};
 /*
 struct vulkan_renderer
 {

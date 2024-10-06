@@ -12,6 +12,7 @@
 #include "SDL2/SDL_vulkan.h"
 #include "vk_mem_alloc.h"
 
+#include "settlement/files/mesh_loader.h"
 #include "settlement_vk_types.h"
 #include "settlement_vk_mesh.h"
 
@@ -72,6 +73,9 @@ struct vulkan_renderer
 	u32 currentFrame = 0;
 
 	VmaAllocator allocator;
+	
+	std::vector<std::shared_ptr<MeshDataTransferUnit>> meshBuffers;
+	gpu_mesh_buffer testMeshBuffer; //both of these are jsut for testing
 };
 
 bool InitializeVulkanDevice(const settlement::components::Window* window, vulkan_device& device);
@@ -146,4 +150,10 @@ bool vk_create_buffer(VmaAllocator ,size_t , VkBufferUsageFlags , VmaMemoryUsage
 void vk_destroy_buffer(VmaAllocator ,vulkan_buffer&);
 
 bool vk_upload_mesh(gpu_mesh_buffer&,VkDevice,VmaAllocator, std::span<u32>, std::span<vertex_test>);
+
+void vk_test_draw_frame(vulkan_renderer& renderer);
+
+void vk_draw_test(vulkan_renderer& renderer, gpu_mesh_buffer& meshBuffer, VkCommandBuffer& commandBuffer);
+
+void vk_test_data_populate(vulkan_renderer&, gpu_mesh_buffer&, std::vector<std::shared_ptr<gpu_mesh_buffer>>&);
 #endif // !SETTLEMENT_RENDER_VK

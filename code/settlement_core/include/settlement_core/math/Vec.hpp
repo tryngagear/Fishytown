@@ -6,6 +6,7 @@
 #include "settlement_core/types.h"
 #define CGLM_USE_ANONYMOUS_STRUCT
 #include "cglm/cglm.h"
+#include "cglm/quat.h"
 //#include "cglm/types-struct.h"
 #define VEC3_ZERO	GLM_VEC3_ZERO_INIT
 #define VEC3_ONE	GLM_VEC3_ONE_INIT
@@ -108,6 +109,11 @@ namespace settlement
 			Vec4i operator *=(Vec3i a) { glm_ivec4_mul(raw, a.raw, raw); return *this; }
 		};
 
+		typedef struct Mat4f {
+			mat4 raw;// for now a wrapper
+		};
+	
+	const struct Mat4f MAT4F_IDENTITY = { GLM_MAT4_IDENTITY_INIT };
 	using RGBAf = Vec4f;
 	using RGBAi = Vec4i;
 	/************************************/
@@ -190,6 +196,8 @@ namespace settlement
 		/*****vec4 Functions*****/
 	}
 }
+
+
 
 #ifdef OLD_VEC
 #define VEC3F_ZERO settlement::math::Vec3f{0.0f, 0.0f, 0.0f}

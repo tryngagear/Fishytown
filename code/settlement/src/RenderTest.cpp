@@ -152,7 +152,7 @@ bool RenderTest::Initialize(core::ApplicationConfig config)
 void RenderTest::Update()
 {
 	while (!exitRequested)
-	{
+	{	
 		PoolEvents();
 		world.progress();
 		VulkanDrawFrame(renderer);
